@@ -1,0 +1,50 @@
+package com.websinfotech.nonbrokerageadmin.Fragment
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.GridLayoutManager
+import com.websinfotech.nonbrokerageadmin.Adapter.LatestUsersAdapter
+import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.R
+import com.websinfotech.nonbrokerageadmin.databinding.FragmentLatestUserBinding
+
+class LatestUserFragment : BaseFragment<FragmentLatestUserBinding>() {
+
+    private val latestUsersAdapter by lazy {
+        LatestUsersAdapter()
+    }
+    private var demoList = ArrayList<DemoModel>().apply {
+        add(DemoModel(""))
+        add(DemoModel(""))
+        add(DemoModel(""))
+        add(DemoModel(""))
+    }
+
+    override fun getFragmentBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?
+    ): FragmentLatestUserBinding = FragmentLatestUserBinding.inflate(layoutInflater)
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+
+
+
+        setLatestUserAdapter()
+    }
+
+    private fun setLatestUserAdapter() {
+        binding.rvLatestUser.apply {
+            adapter = latestUsersAdapter
+            layoutManager = GridLayoutManager(requireContext(), 2)
+        }
+        latestUsersAdapter.submitList(demoList)
+    }
+
+}

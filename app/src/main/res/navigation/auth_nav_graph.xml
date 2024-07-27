@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/auth_nav_graph.xml"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_topUserFragment"
+            app:destination="@id/topUserFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_latestUserFragment"
+            app:destination="@id/latestUserFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/topUserFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.TopUserFragment"
+        android:label="fragment_top_user"
+        tools:layout="@layout/fragment_top_user" />
+    <fragment
+        android:id="@+id/latestUserFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.LatestUserFragment"
+        android:label="fragment_latest_user"
+        tools:layout="@layout/fragment_latest_user" />
+</navigation>
