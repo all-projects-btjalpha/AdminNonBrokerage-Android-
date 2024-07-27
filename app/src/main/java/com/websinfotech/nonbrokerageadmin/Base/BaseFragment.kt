@@ -30,7 +30,7 @@ abstract class BaseFragment<B : ViewBinding> : Fragment() {
         // Initialize Firebase Auth
 
 
-    //    dialogShow()
+        //    dialogShow()
         return binding.root
     }
 
@@ -57,12 +57,21 @@ abstract class BaseFragment<B : ViewBinding> : Fragment() {
 
     fun showErrorSnackBar(message: String, errorMessage: Boolean) {
         val snackBar =
-            Snackbar.make((requireActivity().findViewById(android.R.id.content)), message, Snackbar.LENGTH_LONG)
+            Snackbar.make(
+                (requireActivity().findViewById(android.R.id.content)),
+                message,
+                Snackbar.LENGTH_LONG
+            )
         val snackBarView = snackBar.view
 
         if (errorMessage) {
-            snackBarView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorSnackBarError))
-        }else{
+            snackBarView.setBackgroundColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.colorSnackBarError
+                )
+            )
+        } else {
             snackBarView.setBackgroundColor(
                 ContextCompat.getColor(
                     requireContext(),
