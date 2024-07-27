@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:gravity="center"
+    android:background="@color/white"
     android:layout_height="wrap_content">
 
 
     <androidx.cardview.widget.CardView
 
-        android:layout_width="@dimen/_100sdp"
-        android:layout_height="wrap_content">
+        android:layout_width="@dimen/_130sdp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#F5F4F8"
+        app:cardCornerRadius="@dimen/_20sdp">
 
         <LinearLayout
             android:padding="@dimen/_10sdp"
@@ -19,15 +23,18 @@
 
 
             <androidx.cardview.widget.CardView
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/_32sdp"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/green">
+                android:backgroundTint="@color/green"
+                app:cardCornerRadius="@dimen/_8sdp">
+
                 <TextView
-                    android:padding="@dimen/_5sdp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:padding="@dimen/_5sdp"
                     android:text="# 1"
-                    android:fontFamily="@font/poppins_bold"
+                    android:textAlignment="center"
                     android:textColor="@color/white" />
 
 
@@ -41,24 +48,40 @@
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/user_image"/>
+                    android:src="@drawable/user_image"
+                   android:layout_marginStart="@dimen/_15sdp"  />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Amanda"/>
+                    android:text="Amanda"
+                    android:gravity="center"
+                    android:textColor="#252B5C"
+                    android:fontFamily="@font/poppins_medium"
+                    android:layout_marginStart="@dimen/_9sdp"
+                    android:layout_gravity="center"
+                    />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:layout_marginStart="@dimen/_10sdp">
+
                     <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/home_icon"/>
+                        android:layout_width="@dimen/_19sdp"
+                        android:layout_height="@dimen/_8sdp"
+                        android:src="@drawable/home_icon"
+                        />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="112"/>
+                        android:text="112"
+                        android:textSize="@dimen/_9sdp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:textColor="#53587A"/>
                 </LinearLayout>
 
 
