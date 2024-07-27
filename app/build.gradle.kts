@@ -69,6 +69,7 @@ dependencies {
     //sdp
     implementation("com.intuit.sdp:sdp-android:1.1.0")
 
+
     // Navigation components
     val nav_version = "2.7.5"
     implementation("androidx.navigation:navigation-compose:$nav_version")
