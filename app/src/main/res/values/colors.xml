@@ -6,4 +6,5 @@
     <color name="colorSnackBarError">#F72400</color>
     <color name="green">#8BC83F</color>
     <color name="stroke">#ECEDF3</color>
+    <color name="backgroundColor">#F5F4F8</color>
 </resources>

@@ -21,10 +21,23 @@
         android:id="@+id/topUserFragment"
         android:name="com.websinfotech.nonbrokerageadmin.Fragment.TopUserFragment"
         android:label="fragment_top_user"
-        tools:layout="@layout/fragment_top_user" />
+        tools:layout="@layout/fragment_top_user" >
+        <action
+            android:id="@+id/action_topUserFragment_to_userProfileFragment"
+            app:destination="@id/userProfileFragment" />
+    </fragment>
     <fragment
         android:id="@+id/latestUserFragment"
         android:name="com.websinfotech.nonbrokerageadmin.Fragment.LatestUserFragment"
         android:label="fragment_latest_user"
-        tools:layout="@layout/fragment_latest_user" />
+        tools:layout="@layout/fragment_latest_user" >
+        <action
+            android:id="@+id/action_latestUserFragment_to_userProfileFragment"
+            app:destination="@id/userProfileFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/userProfileFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.UserProfileFragment"
+        android:label="fragment_user_profile"
+        tools:layout="@layout/fragment_user_profile" />
 </navigation>
