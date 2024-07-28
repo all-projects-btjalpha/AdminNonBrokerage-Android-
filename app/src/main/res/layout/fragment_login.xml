@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    tools:context=".Fragment.LoginFragment">
+
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/undraw_city_life_gnpr_1"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginLeft="@dimen/_30sdp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_22sdp"
+            android:textColor="#1F4C6B"
+            android:fontFamily="@font/poppins"
+            android:text="Let's"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_22sdp"
+            android:text="Login"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:textColorHighlight="#252B5C"
+           android:fontFamily="@font/poppins_semibold"
+            android:textColor="#1F4C6B"/>
+    </LinearLayout>
+
+
+    <EditText
+        android:id="@+id/et_email_address"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+       android:layout_marginStart="@dimen/_22sdp"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:layout_marginRight="@dimen/_25sdp"
+        android:layout_marginEnd="@dimen/_22sdp"
+        android:background="@drawable/loginbackground"
+        android:ems="90"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:padding="@dimen/_19sdp" />
+
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_22sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginRight="@dimen/_25sdp"
+        android:layout_marginEnd="@dimen/_22sdp"
+        android:background="@drawable/loginbackground"
+        android:ems="90"
+        android:hint="Password"
+        android:inputType="text"
+        android:padding="@dimen/_19sdp" />
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginTop="@dimen/_12sdp">
+
+
+    <TextView
+        android:id="@+id/tv_forgot_pwd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Forgot Password?"
+        android:fontFamily="@font/poppins_semibold"
+        android:textColor="#1F4C6B"
+        android:textSize="@dimen/_11sdp"
+        android:layout_marginStart="@dimen/_24sdp"/>
+
+    <TextView
+        android:id="@+id/tv_show_pwd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show password"
+        android:fontFamily="@font/poppins_semibold"
+        android:textColor="#1F4C6B"
+        android:textSize="@dimen/_11sdp"
+        android:layout_marginStart="@dimen/_84sdp"/>
+</LinearLayout>
+    <TextView
+        android:id="@+id/tv_login_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/signupback"
+        android:backgroundTint="#8BC83F"
+        android:textColor="@color/white"
+        android:ems="8"
+        android:layout_marginTop="@dimen/_39sdp"
+        android:layout_gravity="center"
+        android:padding="@dimen/_10sdp"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:text="Login" />
+
+
+
+
+
+</LinearLayout>
