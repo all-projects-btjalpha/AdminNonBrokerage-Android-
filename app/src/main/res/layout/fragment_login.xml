@@ -51,7 +51,8 @@
         android:layout_marginEnd="@dimen/_22sdp"
         android:background="@drawable/loginbackground"
         android:ems="90"
-        android:hint="Email"
+        android:hint=" Email"
+        android:drawableStart="@drawable/email"
         android:inputType="textEmailAddress"
         android:padding="@dimen/_19sdp" />
 
@@ -65,7 +66,8 @@
         android:layout_marginEnd="@dimen/_22sdp"
         android:background="@drawable/loginbackground"
         android:ems="90"
-        android:hint="Password"
+        android:hint=" Password"
+        android:drawableStart="@drawable/lock"
         android:inputType="text"
         android:padding="@dimen/_19sdp" />
 <LinearLayout
