@@ -1,5 +1,7 @@
 package com.websinfotech.nonbrokerageadmin.MVVM
 
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
@@ -7,6 +9,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.HTTP
 import retrofit2.http.POST
 
 object RequestBuilder {
@@ -24,5 +27,10 @@ object RequestBuilder {
 
 
 interface Service {
+
+    @HTTP(method = "POST", path = "login_email.php", hasBody = true)
+    fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
+
+
 
 }
