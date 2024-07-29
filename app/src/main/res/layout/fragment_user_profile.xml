@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:text="235"
                     android:textColor="#252B5C"
-                    android:fontFamily="@font/poppins_semibold"/>
+                    android:fontFamily="@font/poppins_bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -120,7 +120,7 @@
                     android:layout_height="wrap_content"
                     android:text="112"
                     android:textColor="#252B5C"
-                    android:fontFamily="@font/poppins_semibold"/>
+                    android:fontFamily="@font/poppins_bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -145,7 +145,7 @@
                     android:text="Delete User"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_11sdp"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:fontFamily="@font/poppins_semibold"/>
 
 
             </LinearLayout>
