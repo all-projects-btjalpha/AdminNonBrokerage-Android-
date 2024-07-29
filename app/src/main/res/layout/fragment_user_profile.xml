@@ -3,27 +3,43 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Fragment.UserProfileFragment">
 
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        >
 
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Profile"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Amanda"/>
+            android:text="Profile"
+            android:layout_marginTop="@dimen/_29sdp"
+            android:textColor="#252B5C"
+            android:layout_gravity="center"
+            android:textSize="@dimen/_14sdp"
+            android:fontFamily="@font/poppins_semibold"/>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="amanda.trust@email.com"/>
+            android:text="Amanda"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_gravity="center"
+            android:textColor="#252B5C"
+            android:textSize="@dimen/_13sdp"
+            android:fontFamily="@font/poppins_semibold"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="amanda.trust@email.com"
+            android:layout_gravity="center"
+            android:textColor="#53587A"
+            android:fontFamily="@font/poppins_medium"/>
 
 
         <RelativeLayout
@@ -34,17 +50,24 @@
             <de.hdodenhof.circleimageview.CircleImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/user_image"/>
+                android:foregroundGravity="center"
+                android:src="@drawable/user_image"
+                android:layout_centerHorizontal="true"
+                android:layout_marginHorizontal="@dimen/_117sdp"/>
             <androidx.cardview.widget.CardView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/green">
+                android:layout_height="@dimen/_26sdp"
+                android:backgroundTint="@color/green"
+                android:layout_alignParentBottom="true"
+                app:cardCornerRadius="@dimen/_9sdp"
+                android:layout_marginHorizontal="@dimen/_169sdp"
+               >
                 <TextView
                     android:padding="@dimen/_5sdp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="# 1"
-                    android:fontFamily="@font/poppins_bold"
+                    android:fontFamily="@font/poppins_semibold"
                     android:textColor="@color/white" />
 
 
@@ -64,58 +87,67 @@
                 android:padding="@dimen/_10sdp"
                 android:layout_margin="@dimen/_10sdp"
                 android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/_70sdp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:orientation="vertical"
                 android:background="@drawable/background_options"
-                android:layout_height="wrap_content">
+                android:layout_height="@dimen/_60sdp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="112"/>
+                    android:text="235"
+                    android:textColor="#252B5C"
+                    android:fontFamily="@font/poppins_semibold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sold"/>
+                    android:text="Reviews"
+                    android:textColor="#53587A"
+                    android:fontFamily="@font/poppins_medium"/>
             </LinearLayout>
             <LinearLayout
                 android:padding="@dimen/_10sdp"
                 android:layout_margin="@dimen/_10sdp"
                 android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/_70sdp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:orientation="vertical"
                 android:background="@drawable/background_options"
-                android:layout_height="wrap_content">
+                android:layout_height="@dimen/_60sdp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="112"/>
+                    android:text="112"
+                    android:textColor="#252B5C"
+                    android:fontFamily="@font/poppins_semibold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sold"/>
+                    android:text="Sold"
+                    android:textColor="#53587A"
+                    android:fontFamily="@font/poppins_medium"/>
             </LinearLayout>
             <LinearLayout
                 android:padding="@dimen/_10sdp"
                 android:layout_margin="@dimen/_10sdp"
                 android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/_70sdp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:orientation="vertical"
                 android:background="@drawable/background_options"
-                android:layout_height="wrap_content">
+                android:layout_height="@dimen/_60sdp"
+                android:backgroundTint="#FD5F4A">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="112"/>
+                    android:text="Delete User"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/_11sdp"
+                    android:fontFamily="@font/poppins_medium"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Sold"/>
+
             </LinearLayout>
 
 
@@ -128,23 +160,32 @@
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_49sdp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="140"/>
+                android:text="140"
+                android:textColor="#252B5C"
+                android:fontFamily="@font/poppins_bold"/>
             <TextView
                 android:text="listings"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:textColor="#252B5C"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/poppins"/>
 
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvListing"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_15sdp"/>
 
 
 
