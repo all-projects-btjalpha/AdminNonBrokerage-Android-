@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.Repository.MainRepo
@@ -26,5 +27,12 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     fun approveAndDisapproveLiveData(body : ApproveOrDisapproveRequest){
         repo.approveAndDisapproveFun(body)
     }
+
+    val viewPropertiesLiveData:LiveData<ViewPropertiesResponse> get() = repo.viewPropertiesLiveData
+
+    fun viewProperties() {
+        repo.viewPropertiesFun()
+    }
+
 
 }

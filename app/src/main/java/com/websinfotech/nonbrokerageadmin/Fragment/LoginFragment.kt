@@ -52,8 +52,6 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>() {
                 }
             }
 
-
-
         }
 
     }

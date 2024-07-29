@@ -2,6 +2,7 @@ package com.websinfotech.nonbrokerageadmin.MVVM
 
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import okhttp3.OkHttpClient
@@ -19,7 +20,7 @@ object RequestBuilder {
         this.level = HttpLoggingInterceptor.Level.BODY
     }
     private val client = OkHttpClient.Builder().apply { this.addInterceptor(intercepter) }.build()
-    private const val BASE_URL = "https://carfashionhubs.in/api/"
+    private const val BASE_URL = "https://carfashionhubs.in/non_brokerage/api/"
 
     val retrofit: Retrofit =
         Retrofit.Builder().baseUrl(BASE_URL).client(client)
@@ -34,9 +35,11 @@ interface Service {
     fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
 
 
-    @GET("apr_disapr_property.php")
+    @POST("apr_disapr_property.php")
     fun approveOrDisapprove(@Body approveOrDisapproveRequest: ApproveOrDisapproveRequest) : Call<ApproveOrDisapproveResponse>
 
+    @POST("view_property.php")
+    fun viewProperty() : Call<ViewPropertiesResponse>
 
 
 }

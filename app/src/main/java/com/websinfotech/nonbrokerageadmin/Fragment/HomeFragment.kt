@@ -12,18 +12,25 @@ import com.websinfotech.nonbrokerageadmin.Adapter.LatestUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.PropertyListingAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.TopUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.Model.DemoModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentHomeBinding
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
+
+    @Inject
+    lateinit var viewModel: MainViewModel
 
     private val propertyListingAdapter by lazy { PropertyListingAdapter(
         onClick = {
-            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
+            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it)
+            findNavController().navigate(action)
         }
-    ) }
+    )}
     private val topUsersAdapter by lazy { TopUsersAdapter(
         onClick = {
             findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
@@ -54,6 +61,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
 
+        viewModel.viewProperties()
+
+        viewModel.viewPropertiesLiveData.observe(viewLifecycleOwner) {
+            if(it.status == "success") {
+                propertyListingAdapter.submitList(it.properties)
+            }
+        }
+
+
 
     }
 
@@ -62,14 +78,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = propertyListingAdapter
             layoutManager = GridLayoutManager(requireContext(), 2)
         }
-        propertyListingAdapter.submitList(demoList)
+
     }
 
     private fun setTopUsersAdapter() {
         binding.rvTopUser.apply {
             adapter = topUsersAdapter
-            layoutManager =
-                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
         topUsersAdapter.submitList(demoList)
     }

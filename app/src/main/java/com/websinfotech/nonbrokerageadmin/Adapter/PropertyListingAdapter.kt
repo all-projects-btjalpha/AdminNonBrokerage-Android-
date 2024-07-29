@@ -2,19 +2,30 @@ package com.websinfotech.nonbrokerageadmin.Adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.text.resolveDefaults
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.Property
+import com.websinfotech.nonbrokerageadmin.R
+
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemPropertyBinding
 
-class PropertyListingAdapter(val onClick : () -> Unit)  : ListAdapter<DemoModel,PropertyListingAdapter.MyViewHolder>(Diff) {
+class PropertyListingAdapter(val onClick : (Property) -> Unit)  : ListAdapter<Property,PropertyListingAdapter.MyViewHolder>(Diff) {
  inner class MyViewHolder( private val binding: LayoutItemPropertyBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item : DemoModel){
+        fun bind(item : Property){
             itemView.setOnClickListener {
-                onClick()
-
+                onClick(item)
+            }
+            if(item.status.toInt() == 1) {
+                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_active))
+            }
+            else {
+                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_deactive))
             }
         }
     }
@@ -28,12 +39,12 @@ class PropertyListingAdapter(val onClick : () -> Unit)  : ListAdapter<DemoModel,
 
     }
 
-    object Diff : DiffUtil.ItemCallback<DemoModel>() {
-        override fun areItemsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+    object Diff : DiffUtil.ItemCallback<Property>() {
+        override fun areItemsTheSame(oldItem: Property, newItem: Property): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+        override fun areContentsTheSame(oldItem: Property, newItem: Property): Boolean {
             return  oldItem == newItem
         }
     }

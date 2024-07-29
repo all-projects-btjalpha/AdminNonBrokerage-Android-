@@ -8,6 +8,7 @@
 
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cv_building_bg"
         android:layout_margin="@dimen/_5sdp"
         android:layout_gravity="center"
         android:layout_width="@dimen/_120sdp"
