@@ -419,7 +419,7 @@
         android:layout_height="wrap_content"
         android:text="Location &amp; Public Facilities"
         android:textSize="@dimen/_16sdp"
-        android:textStyle="bold"
+      android:fontFamily="@font/poppins_semibold"
         android:layout_marginLeft="@dimen/_15sdp"
         android:layout_marginTop="@dimen/_20sdp"
         android:layout_marginStart="@dimen/_25sdp"
@@ -435,6 +435,7 @@
             android:layout_height="@dimen/_45sdp"
             app:cardCornerRadius="@dimen/_25sdp"
             app:cardBackgroundColor="#F5F4F8"
+            android:layout_marginStart="@dimen/_22sdp"
             app:cardElevation="0dp"
             android:layout_marginLeft="@dimen/_15sdp"
             android:layout_marginTop="@dimen/_10sdp">
@@ -465,7 +466,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Selatan Indonesia 12770"
+                android:text="Selatan, Indonesia 12770"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:textSize="@dimen/_12sdp"
                 android:textColor="#53587A"/>
@@ -480,15 +481,18 @@
             android:layout_marginLeft="@dimen/_15sdp"
             android:layout_marginTop="@dimen/_15sdp"
             android:text="Cost of Living"
-            android:textSize="@dimen/_15sdp"
+            android:textSize="@dimen/_16sdp"
             android:textStyle="bold"
-            android:textColor="#252B5C"/>
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="#252B5C"
+            android:layout_marginStart="@dimen/_25sdp"/>
 
     <androidx.cardview.widget.CardView
         android:layout_width="@dimen/_280sdp"
         android:layout_height="@dimen/_60sdp"
         app:cardBackgroundColor="#F5F4F8"
         app:cardElevation="0dp"
+        android:layout_marginStart="@dimen/_22sdp"
         android:layout_marginTop="@dimen/_15sdp"
         android:layout_marginLeft="@dimen/_18sdp"
         app:cardCornerRadius="@dimen/_15sdp">
@@ -563,14 +567,15 @@
         android:layout_width="@dimen/_132sdp"
         android:layout_height="@dimen/_50sdp"
         android:textSize="15dp"
-        android:layout_marginLeft="@dimen/_15sdp"
+        android:layout_marginLeft="@dimen/_3sdp"
         android:layout_marginTop="@dimen/_15sdp"
-        android:layout_gravity="center_horizontal"
+        android:layout_gravity="center"
         android:textStyle="bold"
         android:gravity="center"
         android:background="@drawable/signupback"
         android:textColor="@color/white"
-        android:text="Mark Feature"/>
+        android:text="Mark Feature"
+        android:layout_marginBottom="@dimen/_200sdp"/>
 
 
 </LinearLayout>
