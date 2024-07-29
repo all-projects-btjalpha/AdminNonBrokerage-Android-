@@ -23,24 +23,26 @@
                 android:id="@+id/rvToolbar"
                 android:layout_marginTop="@dimen/_25sdp"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_45sdp">
+                android:layout_height="@dimen/_45sdp"
+                >
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
-                    android:layout_centerVertical="true"
-                    android:fontFamily="@font/poppins_bold"
+                   android:layout_marginStart="@dimen/_29sdp"
+                    android:fontFamily="@font/poppins_semibold"
                     android:textSize="@dimen/_12sdp"
+
                     android:text="Admin Real Estate" />
 
                 <ImageView
                     android:layout_alignParentEnd="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/notifications"/>
+                    android:src="@drawable/notification"/>
 
             </RelativeLayout>
+
 
             <androidx.recyclerview.widget.RecyclerView
                 android:scrollbars="none"
@@ -62,13 +64,20 @@
                 android:layout_width="0dp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:layout_height="wrap_content"
-                android:text="Latest Application Users"/>
+                android:text="Latest Application Users"
+                android:textColor="#252B5C"
+                android:textSize="@dimen/_15sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:layout_marginStart="@dimen/_15sdp"/>
 
             <TextView
                 android:id="@+id/tvLatestExplore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="explore"/>
+                android:fontFamily="@font/poppins_medium"
+                android:text="explore"
+                android:layout_marginEnd="@dimen/_23sdp"
+                android:textColor="#234F68" />
 
 
         </LinearLayout>
@@ -88,13 +97,20 @@
                 android:layout_width="0dp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:layout_height="wrap_content"
-                android:text="Top Application Users"/>
+                android:text="Top Application Users"
+                android:textSize="@dimen/_15sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="#252B5C"
+                android:layout_marginStart="@dimen/_15sdp"/>
 
             <TextView
                 android:id="@+id/tvTopExplore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="explore"/>
+                android:text="explore"
+                android:textColor="#234F68"
+                android:fontFamily="@font/poppins_medium"
+                android:layout_marginEnd="@dimen/_23sdp"/>
 
 
         </LinearLayout>

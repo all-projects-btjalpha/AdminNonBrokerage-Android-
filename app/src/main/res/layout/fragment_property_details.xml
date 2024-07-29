@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Fragment.PropertyDetailsFragment">
 
@@ -14,77 +15,113 @@
     android:layout_height="wrap_content">
 
     <androidx.cardview.widget.CardView
+        android:backgroundTint="@color/white"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardElevation="0dp">
 
         <RelativeLayout
-            android:padding="@dimen/_10sdp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/shape234"/>
+                android:src="@drawable/shape234"
+                android:padding="@dimen/_4sdp"
 
+                />
             <ImageView
-                android:layout_margin="@dimen/_10sdp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/back_btn_icon"/>
-            
-            <ImageView
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginLeft="@dimen/_235sdp"
-                android:layout_marginTop="@dimen/_245sdp"
-                android:src="@drawable/gallery_img1"/>
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:src="@drawable/back_btn_icon"
+                 android:padding="@dimen/_22sdp"
+                />
+         <LinearLayout
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:orientation="vertical"
+             android:layout_marginTop="@dimen/_225sdp"
+             >
+             <androidx.cardview.widget.CardView
+                 android:layout_width="@dimen/_45sdp"
+                 android:layout_height="wrap_content"
+                 android:background="@drawable/gallery_img1"
+                 app:cardCornerRadius="@dimen/_15sdp"
 
-            <ImageView
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginLeft="@dimen/_235sdp"
-                android:layout_marginTop="@dimen/_290sdp"
-                android:src="@drawable/shape"/>
+                 android:layout_marginStart="@dimen/_235sdp" >
 
+               <ImageView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:src="@drawable/gallery_img1" />
+               </androidx.cardview.widget.CardView>
 
-            <ImageView
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginLeft="@dimen/_235sdp"
-                android:layout_marginTop="@dimen/_335sdp"
-                android:src="@drawable/add_more_img"/>
+             <androidx.cardview.widget.CardView
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:background="@drawable/gallery_img1"
+                 app:cardCornerRadius="@dimen/_15sdp"
+                 android:layout_marginTop="@dimen/_5sdp"
+                 android:layout_marginStart="@dimen/_235sdp" >
+
+                 <ImageView
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:src="@drawable/shape" />
+             </androidx.cardview.widget.CardView>
+                <RelativeLayout
+                     android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginStart="@dimen/_235sdp" >
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/add_more_img" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+3"
+                            android:textSize="@dimen/_18sdp"
+                            android:textColor="@color/white"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/poppins"/>
+                    </androidx.cardview.widget.CardView>
+                </RelativeLayout>
+
+         </LinearLayout>
+
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_347sdp"
-                android:layout_marginLeft="@dimen/_242sdp"
-                android:text="more"/>
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="@dimen/_80sdp"
+                android:layout_width="@dimen/_90sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:layout_marginTop="@dimen/_335sdp"
-                android:layout_marginLeft="@dimen/_30sdp"
-                app:cardCornerRadius="@dimen/_20sdp"
-                app:cardElevation="0dp"
-                app:cardBackgroundColor="#234F68" >
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/white"
-                    android:layout_gravity="center"
-                    android:fontFamily="@font/poppins_medium"
-                    android:text="Apartment"/>
-
-
-            </androidx.cardview.widget.CardView>
+                android:background="@drawable/apartmentbackground"
+                android:text="Apartment"
+                android:textColor="@color/white"
+                android:gravity="center"
+               android:layout_marginStart="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_330sdp"
+                />
 
         </RelativeLayout>
+
+
+
+
+
+
+
+
+
+
+
 
     </androidx.cardview.widget.CardView>
 
@@ -102,17 +139,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#252B5C"
-            android:textSize="@dimen/_15sdp"
+            android:textSize="@dimen/_20sdp"
             android:textStyle="bold"
+            android:layout_marginStart="@dimen/_7sdp"
             android:text="Wings Tower"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#252B5C"
-            android:textSize="@dimen/_15sdp"
+            android:textSize="@dimen/_20sdp"
             android:textStyle="bold"
-            android:layout_marginLeft="@dimen/_150sdp"
+            android:layout_marginLeft="@dimen/_110sdp"
             android:text="$ 220"/>
 
     </LinearLayout>
@@ -129,21 +167,24 @@
             android:layout_width="@dimen/_10sdp"
             android:layout_height="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:src="@drawable/location_icon"/>
+            android:src="@drawable/location_icon"
+            android:layout_marginStart="@dimen/_7sdp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_10sdp"
             android:textColor="#53587A"
-            android:text="Jakarta, Indonesia"/>
+            android:text="Jakarta, Indonesia"
+            android:layout_marginLeft="@dimen/_3sdp"
+          />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_10sdp"
             android:textColor="#53587A"
-            android:layout_marginLeft="@dimen/_145sdp"
+            android:layout_marginLeft="@dimen/_133sdp"
             android:text="per month"/>
 
     </LinearLayout>
@@ -155,12 +196,13 @@
         android:layout_marginLeft="@dimen/_15sdp"
         android:layout_marginRight="@dimen/_15sdp"
         android:layout_marginBottom="@dimen/_10sdp"
-        android:layout_marginTop="@dimen/_10sdp">
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_22sdp">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_rent"
             android:layout_width="@dimen/_60sdp"
-            android:layout_height="@dimen/_35sdp"
+            android:layout_height="@dimen/_40sdp"
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/green"
             app:cardCornerRadius="@dimen/_15sdp">
@@ -170,6 +212,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Rent"
+                android:fontFamily="@font/poppins_medium"
                 android:layout_gravity="center"
                 android:textColor="@color/white"/>
 
@@ -223,6 +266,11 @@
                     android:textColor="#53587A"
                     android:textSize="@dimen/_10sdp"
                     android:text="Real Estate Agent"/>
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/chat"
+                    android:layout_marginEnd="@dimen/_100sdp"/>
 
             </LinearLayout>
 
@@ -245,7 +293,8 @@
                 android:layout_height="@dimen/_45sdp"
                 app:cardCornerRadius="@dimen/_25sdp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#F5F4F8">
+                app:cardBackgroundColor="#F5F4F8"
+                android:layout_marginStart="@dimen/_7sdp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -254,8 +303,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/_25sdp"
-                        android:layout_height="@dimen/_25sdp"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_22sdp"
                         android:layout_marginRight="@dimen/_10sdp"
                         android:src="@drawable/bedroom_icon"/>
 
@@ -263,6 +312,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="2 Bedroom"
+                        android:fontFamily="@font/poppins"
                         android:textColor="#53587A"
                         android:textSize="@dimen/_12sdp" />
 
@@ -284,8 +334,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/_25sdp"
-                        android:layout_height="@dimen/_25sdp"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_22sdp"
                         android:layout_marginRight="@dimen/_10sdp"
                         android:src="@drawable/bathroom_icon" />
 
@@ -294,7 +344,8 @@
                         android:layout_height="wrap_content"
                         android:text="1 Bathroom"
                         android:textColor="#53587A"
-                        android:textSize="@dimen/_12sdp" />
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/poppins"/>
 
                 </LinearLayout>
 
@@ -314,8 +365,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="@dimen/_25sdp"
-                        android:layout_height="@dimen/_25sdp"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
                         android:layout_marginRight="@dimen/_10sdp"
                         android:src="@drawable/badroom_icon2"/>
 
@@ -324,7 +375,8 @@
                         android:layout_height="wrap_content"
                         android:text="2 Bedroom"
                         android:textColor="#53587A"
-                        android:textSize="@dimen/_12sdp"/>
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/poppins"/>
 
                 </LinearLayout>
 
@@ -367,10 +419,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Location &amp; Public Facilities"
-        android:textSize="@dimen/_15sdp"
+        android:textSize="@dimen/_16sdp"
         android:textStyle="bold"
         android:layout_marginLeft="@dimen/_15sdp"
         android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginStart="@dimen/_25sdp"
         android:textColor="#252B5C"/>
 
     <LinearLayout
