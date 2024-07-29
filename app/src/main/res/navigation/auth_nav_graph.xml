@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_homeFragment_to_latestUserFragment"
             app:destination="@id/latestUserFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_userProfileFragment"
+            app:destination="@id/userProfileFragment" />
     </fragment>
     <fragment
         android:id="@+id/topUserFragment"

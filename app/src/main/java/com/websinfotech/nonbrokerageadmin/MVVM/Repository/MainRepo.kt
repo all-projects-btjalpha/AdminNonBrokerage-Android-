@@ -5,6 +5,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.RequestBuilder
 import com.websinfotech.nonbrokerageadmin.MVVM.Service
 import dagger.hilt.android.qualifiers.ActivityContext
@@ -23,7 +25,6 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
     val loginLiveData : LiveData<LoginResponse>
         get() = _login
 
-
     fun loginFun(body: LoginRequest) {
         val result = request.loginServices(body)
         result.enqueue(object : Callback<LoginResponse?> {
@@ -37,6 +38,28 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<LoginResponse?>, t: Throwable) {
+
+            }
+        })
+    }
+
+    private val  _approveOrDisapprove = MutableLiveData<ApproveOrDisapproveResponse>()
+    val approveOrDisapproveLiveData : LiveData<ApproveOrDisapproveResponse>
+        get() = _approveOrDisapprove
+
+    fun approveAndDisapproveFun(body : ApproveOrDisapproveRequest){
+        val result = request.approveOrDisapprove(body)
+        result.enqueue(object : Callback<ApproveOrDisapproveResponse?> {
+            override fun onResponse(
+                call: Call<ApproveOrDisapproveResponse?>,
+                response: Response<ApproveOrDisapproveResponse?>
+            ) {
+                if(response.code()==200){
+                    _approveOrDisapprove.postValue(response.body())
+                }
+            }
+
+            override fun onFailure(call: Call<ApproveOrDisapproveResponse?>, t: Throwable) {
 
             }
         })

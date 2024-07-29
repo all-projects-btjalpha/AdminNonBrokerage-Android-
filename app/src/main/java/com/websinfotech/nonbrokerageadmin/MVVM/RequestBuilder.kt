@@ -2,6 +2,8 @@ package com.websinfotech.nonbrokerageadmin.MVVM
 
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
@@ -30,6 +32,10 @@ interface Service {
 
     @HTTP(method = "POST", path = "login_email.php", hasBody = true)
     fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
+
+
+    @GET("apr_disapr_property.php")
+    fun approveOrDisapprove(@Body approveOrDisapproveRequest: ApproveOrDisapproveRequest) : Call<ApproveOrDisapproveResponse>
 
 
 
