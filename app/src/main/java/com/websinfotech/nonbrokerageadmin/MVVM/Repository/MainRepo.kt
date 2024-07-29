@@ -1,9 +1,18 @@
 package com.websinfotech.nonbrokerageadmin.MVVM.Repository
 
 import android.content.Context
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.RequestBuilder
 import com.websinfotech.nonbrokerageadmin.MVVM.Service
 import dagger.hilt.android.qualifiers.ActivityContext
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import javax.inject.Inject
 
 class MainRepo @Inject constructor(@ActivityContext val context: Context) {
@@ -12,5 +21,48 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
 
 
 
+    private val _login   = MutableLiveData<LoginResponse>()
+    val loginLiveData : LiveData<LoginResponse>
+        get() = _login
+
+    fun loginFun(body: LoginRequest) {
+        val result = request.loginServices(body)
+        result.enqueue(object : Callback<LoginResponse?> {
+            override fun onResponse(
+                call: Call<LoginResponse?>,
+                response: Response<LoginResponse?>
+            ) {
+                if(response.code()==200){
+                    _login.postValue(response.body())
+                }
+            }
+
+            override fun onFailure(call: Call<LoginResponse?>, t: Throwable) {
+
+            }
+        })
+    }
+
+    private val  _approveOrDisapprove = MutableLiveData<ApproveOrDisapproveResponse>()
+    val approveOrDisapproveLiveData : LiveData<ApproveOrDisapproveResponse>
+        get() = _approveOrDisapprove
+
+    fun approveAndDisapproveFun(body : ApproveOrDisapproveRequest){
+        val result = request.approveOrDisapprove(body)
+        result.enqueue(object : Callback<ApproveOrDisapproveResponse?> {
+            override fun onResponse(
+                call: Call<ApproveOrDisapproveResponse?>,
+                response: Response<ApproveOrDisapproveResponse?>
+            ) {
+                if(response.code()==200){
+                    _approveOrDisapprove.postValue(response.body())
+                }
+            }
+
+            override fun onFailure(call: Call<ApproveOrDisapproveResponse?>, t: Throwable) {
+
+            }
+        })
+    }
 
 }
