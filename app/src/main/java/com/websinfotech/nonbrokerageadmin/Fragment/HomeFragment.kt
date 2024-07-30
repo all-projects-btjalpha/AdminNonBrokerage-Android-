@@ -35,7 +35,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         onClick = {
             findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
-    ) }
+    )}
     private val latestUsersAdapter by lazy { LatestUsersAdapter() }
     private var demoList = ArrayList<DemoModel>().apply {
         add(DemoModel(""))
@@ -68,9 +68,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 propertyListingAdapter.submitList(it.properties)
             }
         }
-
-
-
     }
 
     private fun setPropertyListingAdapter() {

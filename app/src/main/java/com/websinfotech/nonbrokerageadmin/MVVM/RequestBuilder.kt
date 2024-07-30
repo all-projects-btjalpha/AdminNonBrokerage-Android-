@@ -34,7 +34,6 @@ interface Service {
     @HTTP(method = "POST", path = "login_email.php", hasBody = true)
     fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
 
-
     @POST("apr_disapr_property.php")
     fun approveOrDisapprove(@Body approveOrDisapproveRequest: ApproveOrDisapproveRequest) : Call<ApproveOrDisapproveResponse>
 

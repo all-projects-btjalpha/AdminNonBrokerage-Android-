@@ -25,6 +25,7 @@ abstract class BaseFragment<B : ViewBinding> : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         binding = getFragmentBinding(inflater, container)
+        dialogShow()
         //dialogShow()
 
         // Initialize Firebase Auth
@@ -40,6 +41,12 @@ abstract class BaseFragment<B : ViewBinding> : Fragment() {
 //        loader.setContentView(R.layout.layout_loader)
 //        loader.setCancelable(true)
 //    }
+fun dialogShow() {
+    loader = Dialog(requireContext())
+    loader.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    loader.setContentView(R.layout.layout_loader)
+    loader.setCancelable(true)
+}
 
     abstract fun getFragmentBinding(inflater: LayoutInflater, container: ViewGroup?): B
 

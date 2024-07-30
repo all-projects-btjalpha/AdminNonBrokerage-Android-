@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.Property
 import com.websinfotech.nonbrokerageadmin.R
 
@@ -27,6 +28,18 @@ class PropertyListingAdapter(val onClick : (Property) -> Unit)  : ListAdapter<Pr
             else {
                 binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_deactive))
             }
+
+            if(item.property_images.size >= 4) {
+                Glide.with(binding.root.context).load(item.property_images[0]).into(binding.buildingImage)
+            }
+
+            if(item.pr_name.isNotEmpty()) {
+                binding.buildingName.text = item.pr_name
+            }
+            if(item.address.isNotEmpty()) {
+                binding.buildingLocation.text = item.address
+            }
+
         }
     }
 

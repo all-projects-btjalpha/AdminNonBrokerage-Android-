@@ -1,3 +1,6 @@
 package com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove
 
-data class ApproveOrDisapproveResponse(val  id : String)
+data class ApproveOrDisapproveResponse(
+    val msg: String,
+    val status: String
+)
