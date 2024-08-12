@@ -3,13 +3,20 @@ package com.websinfotech.nonbrokerageadmin.MVVM.Repository
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.RequestBuilder
 import com.websinfotech.nonbrokerageadmin.MVVM.Service
+import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel
 import dagger.hilt.android.qualifiers.ActivityContext
 import retrofit2.Call
 import retrofit2.Callback
@@ -80,6 +87,105 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
 
             override fun onFailure(call: Call<ViewPropertiesResponse?>, t: Throwable) {
 
+            }
+        })
+    }
+
+    private val _deleteUser = MutableLiveData<DeleteUserResponse>()
+    val deleteUserLiveData : LiveData<DeleteUserResponse>
+        get() = _deleteUser
+    fun deleteUser(body : DeleteUserRequest){
+        val result = request.deleteUser(body)
+        result.enqueue(object : Callback<DeleteUserResponse?>{
+            override fun onResponse(
+                call: Call<DeleteUserResponse?>,
+                response: Response<DeleteUserResponse?>
+            ) {
+                _deleteUser.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<DeleteUserResponse?>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
+
+    private val _getUserProfile = MutableLiveData<UserDetailResponse>()
+    val getUserProfileLiveData : LiveData<UserDetailResponse>
+        get() = _getUserProfile
+    fun getUserProfile(body: DeleteUserRequest){
+        val result = request.getUserProfile(body)
+//        result.enqueue(object : Callback<UserDetailResponse?>{})
+        result.enqueue(object : Callback<UserDetailResponse>{
+            override fun onResponse(
+                call: Call<UserDetailResponse>,
+                response: Response<UserDetailResponse>
+            ) {
+            _getUserProfile.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<UserDetailResponse>, t: Throwable) {
+//                TODO("Not yet implemented")
+            }
+        })
+    }
+
+    private val _homePageadmin = MutableLiveData<AdminHomePageModel>()
+    val adminHomePageModelLiveData : LiveData<AdminHomePageModel>
+        get() = _homePageadmin
+    fun homePageadmin(){
+        val result = request.homePageadmin()
+        result.enqueue(object : Callback<AdminHomePageModel?>{
+            override fun onResponse(
+                call: Call<AdminHomePageModel?>,
+                response: Response<AdminHomePageModel?>
+            ) {
+                _homePageadmin.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<AdminHomePageModel?>, t: Throwable) {
+//                TODO("Not yet implemented")
+            }
+        })
+    }
+
+
+    private val _latestUserApi = MutableLiveData<LatestUserResponse>()
+    val latestUserApiLiveData : LiveData<LatestUserResponse>
+        get() = _latestUserApi
+    fun latestUserApi(body :LatestUserRequest ){
+        val result = request.latestUserApi(body)
+        result.enqueue(object :Callback<LatestUserResponse?>{
+            override fun onResponse(
+                call: Call<LatestUserResponse?>,
+                response: Response<LatestUserResponse?>
+            ) {
+                _latestUserApi.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<LatestUserResponse?>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
+
+
+
+    private val _topUserExplore = MutableLiveData<TopUserExploreResponse>()
+    val topUserExploreLiveData : LiveData<TopUserExploreResponse>
+        get() = _topUserExplore
+    fun topUserExplore(body :LatestUserRequest ){
+        val result = request.topUserExplore(body)
+        result.enqueue(object :Callback<TopUserExploreResponse>{
+            override fun onResponse(
+                call: Call<TopUserExploreResponse?>,
+                response: Response<TopUserExploreResponse?>
+            ) {
+                _topUserExplore.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<TopUserExploreResponse?>, t: Throwable) {
+                TODO("Not yet implemented")
             }
         })
     }

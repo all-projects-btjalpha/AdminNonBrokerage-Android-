@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/auth_nav_graph.xml"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/splashFragment">
 
     <fragment
         android:id="@+id/homeFragment"
@@ -18,7 +18,11 @@
             app:destination="@id/latestUserFragment" />
         <action
             android:id="@+id/action_homeFragment_to_userProfileFragment"
-            app:destination="@id/userProfileFragment" />
+            app:destination="@id/userProfileFragment" >
+            <argument
+                android:name="uid"
+                app:argType="string" />
+        </action>
         <action
             android:id="@+id/action_homeFragment_to_propertyDetailsFragment"
             app:destination="@id/propertyDetailsFragment" />
@@ -45,7 +49,14 @@
         android:id="@+id/userProfileFragment"
         android:name="com.websinfotech.nonbrokerageadmin.Fragment.UserProfileFragment"
         android:label="fragment_user_profile"
-        tools:layout="@layout/fragment_user_profile" />
+        tools:layout="@layout/fragment_user_profile" >
+        <argument
+            android:name="uid"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_userProfileFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.websinfotech.nonbrokerageadmin.Fragment.SplashFragment"

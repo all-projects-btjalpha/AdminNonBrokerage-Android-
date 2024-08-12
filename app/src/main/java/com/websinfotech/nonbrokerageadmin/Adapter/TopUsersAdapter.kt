@@ -7,17 +7,32 @@ import androidx.constraintlayout.motion.widget.MotionScene.Transition.Transition
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel.TopUser
 import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemUsersBinding
 
-class TopUsersAdapter(val onClick: (DemoModel) -> Unit) :
-    ListAdapter<DemoModel, TopUsersAdapter.MyViewHolder>(Diff) {
+class TopUsersAdapter(val onClick: (TopUser) -> Unit ) :
+    ListAdapter<TopUser, TopUsersAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(private val binding: LayoutItemUsersBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: DemoModel) {
+        fun bind(item: TopUser) {
+            binding.tvName.text = item.name.toString()
+            try {
+
+                Glide.with(binding.root.context)
+                    .load(item.profileimg)
+                    .error(R.drawable.user_image)
+                    .placeholder(R.drawable.user_image)
+                    .into(binding.userImage)
+            }catch (e:Exception){
+                //
+            }
             itemView.setOnClickListener {
                 onClick(item)
+//                onUserClickListener.userId(item.uid)
             }
         }
     }
@@ -40,13 +55,17 @@ class TopUsersAdapter(val onClick: (DemoModel) -> Unit) :
 
     }
 
-    object Diff : DiffUtil.ItemCallback<DemoModel>() {
-        override fun areItemsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+    object Diff : DiffUtil.ItemCallback<TopUser>() {
+        override fun areItemsTheSame(oldItem: TopUser, newItem: TopUser): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+        override fun areContentsTheSame(oldItem: TopUser, newItem: TopUser): Boolean {
             return oldItem == newItem
         }
+    }
+
+    interface onClickUserIdTokeTopUserInterface{
+        fun userId(userId : String)
     }
 }

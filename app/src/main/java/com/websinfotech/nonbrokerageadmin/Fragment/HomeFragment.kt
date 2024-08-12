@@ -8,12 +8,14 @@ import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.websinfotech.nonbrokerageadmin.Adapter.HomeFilterOptionsAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.LatestUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.PropertyListingAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.TopUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.Model.HomeFilterModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -24,6 +26,27 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     @Inject
     lateinit var viewModel: MainViewModel
+    lateinit var uid : String
+
+
+    private val homeFilterList = ArrayList<HomeFilterModel>().apply {
+        add(HomeFilterModel("House"))
+        add(HomeFilterModel("Apartment"))
+        add(HomeFilterModel("House"))
+        add(HomeFilterModel("Villa"))
+        add(HomeFilterModel("Cottage"))
+    }
+    private val homeFilterOptionsAdapter by lazy {
+        HomeFilterOptionsAdapter(onClick = {
+//            if (it == "Pay rent") {
+//                findNavController().navigate(R.id.action_homeFragment_to_payRentFragment)
+//            }else{
+//
+//                val action = HomeFragmentDirections.actionHomeFragmentToSearchFragment(it)
+//                findNavController().navigate(action)
+//            }
+        })
+    }
 
     private val propertyListingAdapter by lazy { PropertyListingAdapter(
         onClick = {
@@ -33,16 +56,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     )}
     private val topUsersAdapter by lazy { TopUsersAdapter(
         onClick = {
-            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
+             val action = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
+            findNavController().navigate(action)
         }
     )}
     private val latestUsersAdapter by lazy { LatestUsersAdapter() }
     private var demoList = ArrayList<DemoModel>().apply {
-        add(DemoModel(""))
-        add(DemoModel(""))
-        add(DemoModel(""))
-        add(DemoModel(""))
+        add(DemoModel("",""))
+        add(DemoModel("",""))
+        add(DemoModel("",""))
+        add(DemoModel("",""))
     }
+
+
 
     override fun getFragmentBinding(
         inflater: LayoutInflater,
@@ -52,21 +78,51 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setHomeFilterAdapter()
         setPropertyListingAdapter()
         setTopUsersAdapter()
         setTopUsersAdapter()
         setLatestUsersAdapter()
 
+
+
+
         binding.rvToolbar.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
 
+        binding.tvLatestExplore.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
+        }
+
+        binding.tvTopExplore.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
+        }
+
         viewModel.viewProperties()
+        viewModel.homePageadmin()
+        viewModel.adminHomePageModelLiveData.observe(viewLifecycleOwner){
+          topUsersAdapter.submitList(it.top_users)
+          latestUsersAdapter.submitList(it.latest_user)
+
+        }
+
+
+        homeFilterOptionsAdapter.submitList(homeFilterList)
+
 
         viewModel.viewPropertiesLiveData.observe(viewLifecycleOwner) {
             if(it.status == "success") {
                 propertyListingAdapter.submitList(it.properties)
             }
+        }
+    }
+
+    private fun setHomeFilterAdapter() {
+        binding.rvHomeFilter.apply {
+            layoutManager =
+                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            adapter = homeFilterOptionsAdapter
         }
     }
 
@@ -83,7 +139,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = topUsersAdapter
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
-        topUsersAdapter.submitList(demoList)
+
     }
 
     private fun setLatestUsersAdapter() {
@@ -92,7 +148,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             layoutManager =
                 LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
-        latestUsersAdapter.submitList(demoList)
+
     }
 
 }

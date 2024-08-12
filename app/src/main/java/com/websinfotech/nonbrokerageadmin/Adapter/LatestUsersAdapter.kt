@@ -5,14 +5,29 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel.LatestUser
 import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemUsersBinding
 
-class LatestUsersAdapter : ListAdapter<DemoModel, LatestUsersAdapter.MyViewHolder>(Diff) {
+class LatestUsersAdapter : ListAdapter<LatestUser, LatestUsersAdapter.MyViewHolder>(Diff) {
     class MyViewHolder(val binding: LayoutItemUsersBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: DemoModel) {
+        fun bind(item: LatestUser) {
+              binding.tvName.text = item.fullname
 
+
+               try {
+
+                   Glide.with(binding.root.context)
+                       .load(item.profileimg.firstOrNull())
+                       .error(R.drawable.user_image)
+                       .placeholder(R.drawable.user_image)
+                       .into(binding.userImage)
+               }catch (e:Exception){
+                   //
+               }
         }
 
     }
@@ -32,12 +47,12 @@ class LatestUsersAdapter : ListAdapter<DemoModel, LatestUsersAdapter.MyViewHolde
         holder.bind(getItem(position))
     }
 
-    object Diff : DiffUtil.ItemCallback<DemoModel>() {
-        override fun areItemsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+    object Diff : DiffUtil.ItemCallback<LatestUser>() {
+        override fun areItemsTheSame(oldItem: LatestUser, newItem: LatestUser): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: DemoModel, newItem: DemoModel): Boolean {
+        override fun areContentsTheSame(oldItem: LatestUser, newItem: LatestUser): Boolean {
             return oldItem == newItem
         }
     }

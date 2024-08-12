@@ -1,10 +1,17 @@
 package com.websinfotech.nonbrokerageadmin.MVVM
 
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
+import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
@@ -20,7 +27,7 @@ object RequestBuilder {
         this.level = HttpLoggingInterceptor.Level.BODY
     }
     private val client = OkHttpClient.Builder().apply { this.addInterceptor(intercepter) }.build()
-    private const val BASE_URL = "https://carfashionhubs.in/non_brokerage/api/"
+    private const val BASE_URL = "https://nonbrokerage.in/api/"
 
     val retrofit: Retrofit =
         Retrofit.Builder().baseUrl(BASE_URL).client(client)
@@ -31,7 +38,7 @@ object RequestBuilder {
 
 interface Service {
 
-    @HTTP(method = "POST", path = "login_email.php", hasBody = true)
+    @HTTP(method = "POST", path = "admin_login.php", hasBody = true)
     fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
 
     @POST("apr_disapr_property.php")
@@ -39,6 +46,24 @@ interface Service {
 
     @POST("view_property.php")
     fun viewProperty() : Call<ViewPropertiesResponse>
+
+
+    @POST("delete_user.php")
+    fun deleteUser(@Body deleteUserRequest : DeleteUserRequest) :  Call<DeleteUserResponse>
+
+     @GET("admin_home.php")
+     fun homePageadmin() : Call<AdminHomePageModel>
+
+     @POST("get_user_profile.php")
+     fun getUserProfile(@Body deleteUserRequest: DeleteUserRequest) : Call<UserDetailResponse>
+
+
+
+     @POST("latest_users.php")
+     fun latestUserApi(@Body latestUserRequest: LatestUserRequest) :Call<LatestUserResponse>
+
+     @POST("top_user_page.php")
+     fun topUserExplore(@Body latestUserRequest: LatestUserRequest) :Call<TopUserExploreResponse>
 
 
 }
