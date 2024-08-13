@@ -61,6 +61,8 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>() {
 
             viewModel.loginLiveData.observe(viewLifecycleOwner){
                 if(it.status=="success"){
+                    val sharedPrefs = MySharedPreferences(requireContext())
+                    sharedPrefs.setLoginStatus(true)
                     val navController = findNavController()
                     navController.navigate(R.id.action_loginFragment_to_homeFragment)
 

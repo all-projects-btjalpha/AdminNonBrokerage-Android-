@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.Base.MySharedPreferences
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentSplash2Binding
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -31,7 +32,14 @@ class SplashFragment : BaseFragment<FragmentSplash2Binding>() {
 
         GlobalScope.launch(Dispatchers.Main) {
             delay(2000)
-           findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+
+            val sharedPrefs = MySharedPreferences(requireContext())
+            val isLoggedIn = sharedPrefs.getLoginStatus()
+            if (isLoggedIn){
+                findNavController().navigate(R.id.action_splashFragment_to_homeFragment)
+            }else {
+                findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+            }
         }
 
 

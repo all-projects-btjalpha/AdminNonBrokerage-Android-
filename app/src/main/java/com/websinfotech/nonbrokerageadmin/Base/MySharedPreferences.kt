@@ -15,6 +15,14 @@ class MySharedPreferences(context: Context) {
         return sharedPreferences.getString("token", null)
     }
 
+
+    fun setLoginStatus(isLoggedIn: Boolean) {
+        sharedPreferences.edit().putBoolean("LOGIN_STATUS", isLoggedIn).apply()
+    }
+
+    fun getLoginStatus(): Boolean {
+        return sharedPreferences.getBoolean("LOGIN_STATUS", false)
+    }
     fun setUser(name : String? , number : String? , email: String?, userImage : String? ){
         editor.putString("name", name)
         editor.putString("number", number)
