@@ -53,6 +53,7 @@
                 android:layout_height="@dimen/_50sdp"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:paddingVertical="@dimen/_4sdp"
+                android:scrollbars="none"
                android:layout_below="@id/rvToolbar">
 
                 <LinearLayout

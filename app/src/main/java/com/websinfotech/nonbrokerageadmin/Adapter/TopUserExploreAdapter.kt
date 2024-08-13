@@ -19,12 +19,12 @@ class TopUserExploreAdapter : ListAdapter<TopUserExploreResponse.TopUser, TopUse
             binding.textView5.text = item.fullname.toString()
             binding.tvNumberSold.text = item.property_count.toString()
             try {
-
-                Glide.with(binding.root.context)
-                    .load(item.profileimg)
-                    .error(R.drawable.user_image)
-                    .placeholder(R.drawable.user_image)
-                    .into(binding.circleImageView)
+                Glide.with(binding.root.context).load(item.profileimg[0]).placeholder(R.drawable.user_img).into(binding.circleImageView)
+//                Glide.with(binding.root.context)
+//                    .load(item.profileimg)
+//                    .error(R.drawable.user_image)
+//                    .placeholder(R.drawable.user_image)
+//                    .into(binding.circleImageView)
             }catch (e:Exception){
                 //
             }

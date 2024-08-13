@@ -50,7 +50,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     private val propertyListingAdapter by lazy { PropertyListingAdapter(
         onClick = {
-            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it)
+            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
             findNavController().navigate(action)
         }
     )}
@@ -99,23 +99,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
         }
 
-        viewModel.viewProperties()
+//        viewModel.viewProperties()
         viewModel.homePageadmin()
         viewModel.adminHomePageModelLiveData.observe(viewLifecycleOwner){
           topUsersAdapter.submitList(it.top_users)
           latestUsersAdapter.submitList(it.latest_user)
-
+          propertyListingAdapter.submitList(it.properties)
         }
 
 
         homeFilterOptionsAdapter.submitList(homeFilterList)
 
 
-        viewModel.viewPropertiesLiveData.observe(viewLifecycleOwner) {
-            if(it.status == "success") {
-                propertyListingAdapter.submitList(it.properties)
-            }
-        }
+//        viewModel.viewPropertiesLiveData.observe(viewLifecycleOwner) {
+//            if(it.status == "success") {
+//                propertyListingAdapter.submitList(it.properties)
+//            }
+//        }
     }
 
     private fun setHomeFilterAdapter() {

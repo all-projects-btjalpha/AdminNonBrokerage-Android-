@@ -3,9 +3,16 @@ package com.websinfotech.nonbrokerageadmin.MVVM
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -65,5 +72,16 @@ interface Service {
      @POST("top_user_page.php")
      fun topUserExplore(@Body latestUserRequest: LatestUserRequest) :Call<TopUserExploreResponse>
 
+     @POST("admin_forgetpass.php")
+     fun adminForgetEmail(@Body adminForgetEmailRequest: AdminForgetEmailRequest) : Call<AdminForgetEmailResponse>
 
+     @POST("confirm_password.php")
+     fun adminForgetPassword(@Body adminConfirmPassRequest: AdminConfirmPassRequest) :Call<AdminConfirmPassResponse>
+
+
+     @POST("admin_get_property.php")
+     fun adminGetPropertyDetail(@Body getPropertyDetailRequest: GetPropertyDetailRequest) : Call<GetPropertyDetailResponse>
+
+     @POST("view_property.php")
+     fun ViewParticularUserProperty(@Body deleteUserRequest: DeleteUserRequest)  : Call<ViewParticularProperty>
 }

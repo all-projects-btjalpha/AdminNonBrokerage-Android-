@@ -6,9 +6,16 @@ import androidx.lifecycle.MutableLiveData
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -190,4 +197,81 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
         })
     }
 
+
+    private val _adminForgetEmail = MutableLiveData<AdminForgetEmailResponse>()
+    val adminForgetEmailLiveData : LiveData<AdminForgetEmailResponse>
+        get() = _adminForgetEmail
+    fun adminForgetEmail(body : AdminForgetEmailRequest){
+        val result = request.adminForgetEmail(body)
+        result.enqueue(object : Callback<AdminForgetEmailResponse>{
+            override fun onResponse(
+                call: Call<AdminForgetEmailResponse>,
+                response: Response<AdminForgetEmailResponse>
+            ) {
+                _adminForgetEmail.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<AdminForgetEmailResponse>, t: Throwable) {
+//                TODO("Not yet implemented")
+            }
+        })
+    }
+
+
+    private val _adminForgetPassword = MutableLiveData<AdminConfirmPassResponse>()
+    val adminForgetPasswordLiveData : LiveData<AdminConfirmPassResponse>
+        get() = _adminForgetPassword
+    fun adminForgetPassword(body : AdminConfirmPassRequest){
+        val result = request.adminForgetPassword(body)
+        result.enqueue(object :Callback<AdminConfirmPassResponse>{
+            override fun onResponse(
+                call: Call<AdminConfirmPassResponse>,
+                response: Response<AdminConfirmPassResponse>
+            ) {
+                _adminForgetPassword.postValue(response.body())
+            }
+            override fun onFailure(call: Call<AdminConfirmPassResponse>, t: Throwable) {
+//                TODO("Not yet implemented")
+            }
+        })
+    }
+
+     private val _adminGetPropertyDetail = MutableLiveData<GetPropertyDetailResponse>()
+    val adminGetPropertyDetailLiveData : LiveData<GetPropertyDetailResponse>
+        get() = _adminGetPropertyDetail
+    fun adminGetPropertyDetail(body : GetPropertyDetailRequest){
+        val result = request.adminGetPropertyDetail(body)
+        result.enqueue(object : Callback<GetPropertyDetailResponse>{
+            override fun onResponse(
+                call: Call<GetPropertyDetailResponse>,
+                response: Response<GetPropertyDetailResponse>
+            ) {
+                _adminGetPropertyDetail.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<GetPropertyDetailResponse>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
+
+
+    private val _ViewParticularUserProperty = MutableLiveData<ViewParticularProperty>()
+    val ViewParticularUserPropertyLiveData : LiveData<ViewParticularProperty>
+        get() = _ViewParticularUserProperty
+    fun ViewParticularUserProperty(body: DeleteUserRequest){
+        val result = request.ViewParticularUserProperty(body)
+        result.enqueue(object :Callback<ViewParticularProperty>{
+            override fun onResponse(
+                call: Call<ViewParticularProperty>,
+                response: Response<ViewParticularProperty>
+            ) {
+                _ViewParticularUserProperty.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<ViewParticularProperty>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
 }

@@ -18,14 +18,15 @@ class LatestUserExploreAdapter : ListAdapter<LatestUserResponse.User, LatestUser
 
         fun bind(item: LatestUserResponse.User) {
             binding.textView5.text = item.name.toString()
-            binding.tvNumberSold.text = item.profileimg.toString()
+            Glide.with(binding.root.context).load(item.profileimg[0]).placeholder(R.drawable.user_img).into(binding.circleImageView)
+//            binding.tvNumberSold.text = item.profileimg.toString()
             try {
 
-                Glide.with(binding.root.context)
-                    .load(item.profileimg)
-                    .error(R.drawable.user_image)
-                    .placeholder(R.drawable.user_image)
-                    .into(binding.circleImageView)
+//                Glide.with(binding.root.context)
+//                    .load(item.profileimg)
+//                    .error(R.drawable.user_image)
+//                    .placeholder(R.drawable.user_image)
+//                    .into(binding.circleImageView)
             }catch (e:Exception){
                 //
             }

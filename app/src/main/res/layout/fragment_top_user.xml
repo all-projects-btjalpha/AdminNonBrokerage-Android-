@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,6 +12,7 @@
         android:layout_height="wrap_content"
         android:src="@drawable/back___solid"
         android:layout_marginTop="@dimen/_10sdp"
+       android:visibility="gone"
         android:layout_marginStart="@dimen/_10sdp"/>
     <TextView
         android:layout_width="wrap_content"
@@ -18,6 +20,7 @@
         android:text="Top Users"
         android:textColor="#252B5C"
         android:textSize="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_30sdp"
         android:fontFamily="@font/poppins_semibold"
         android:layout_marginStart="@dimen/_10sdp"/>
     <TextView
@@ -26,10 +29,12 @@
         android:text="Find the best recommendations place to live"
         android:layout_marginStart="@dimen/_10sdp"
         android:textColor="#252B5C"
+        android:layout_marginTop="@dimen/_20sdp"
         android:fontFamily="@font/poppins"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_top_explore"
+        android:layout_marginTop="@dimen/_20sdp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 

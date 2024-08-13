@@ -36,8 +36,11 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>() {
 
 
         binding.tvForgotPwd.setOnClickListener {
-
+            findNavController().navigate(R.id.action_loginFragment_to_forgetPassword1Fragment)
         }
+
+
+
 
         binding.tvLoginBtn.setOnClickListener {
 
@@ -58,7 +61,9 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>() {
 
             viewModel.loginLiveData.observe(viewLifecycleOwner){
                 if(it.status=="success"){
-                    findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+                    val navController = findNavController()
+                    navController.navigate(R.id.action_loginFragment_to_homeFragment)
+
                 }
             }
 

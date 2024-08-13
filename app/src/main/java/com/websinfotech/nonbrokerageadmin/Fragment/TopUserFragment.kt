@@ -48,15 +48,10 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
 
 
         mainViewModel.topUserExplore(LatestUserRequest("1"))
-
         mainViewModel.topUserExploreLiveData.observe(viewLifecycleOwner){
-
             topUserExploreAdapter.submitList(it.top_users)
-
         }
         settopUserAdapter()
-
-
     }
 
     private fun settopUserAdapter() {

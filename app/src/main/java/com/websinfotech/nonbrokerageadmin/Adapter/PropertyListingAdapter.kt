@@ -11,14 +11,15 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.Property
+import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel
 import com.websinfotech.nonbrokerageadmin.R
 
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemPropertyBinding
 
-class PropertyListingAdapter(val onClick : (Property) -> Unit)  : ListAdapter<Property,PropertyListingAdapter.MyViewHolder>(Diff) {
+class PropertyListingAdapter(val onClick : (AdminHomePageModel.Property) -> Unit)  : ListAdapter<AdminHomePageModel.Property,PropertyListingAdapter.MyViewHolder>(Diff) {
  inner class MyViewHolder( private val binding: LayoutItemPropertyBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item : Property){
+        fun bind(item : AdminHomePageModel.Property){
             itemView.setOnClickListener {
                 onClick(item)
             }
@@ -29,8 +30,8 @@ class PropertyListingAdapter(val onClick : (Property) -> Unit)  : ListAdapter<Pr
                 binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_deactive))
             }
 
-            if(item.property_images.size >= 4) {
-                Glide.with(binding.root.context).load(item.property_images[0]).into(binding.buildingImage)
+            if(item.images.size >= 4) {
+                Glide.with(binding.root.context).load(item.images[0]).into(binding.buildingImage)
             }
 
             if(item.pr_name.isNotEmpty()) {
@@ -52,12 +53,12 @@ class PropertyListingAdapter(val onClick : (Property) -> Unit)  : ListAdapter<Pr
 
     }
 
-    object Diff : DiffUtil.ItemCallback<Property>() {
-        override fun areItemsTheSame(oldItem: Property, newItem: Property): Boolean {
+    object Diff : DiffUtil.ItemCallback<AdminHomePageModel.Property>() {
+        override fun areItemsTheSame(oldItem: AdminHomePageModel.Property, newItem: AdminHomePageModel.Property): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: Property, newItem: Property): Boolean {
+        override fun areContentsTheSame(oldItem: AdminHomePageModel.Property, newItem: AdminHomePageModel.Property): Boolean {
             return  oldItem == newItem
         }
     }

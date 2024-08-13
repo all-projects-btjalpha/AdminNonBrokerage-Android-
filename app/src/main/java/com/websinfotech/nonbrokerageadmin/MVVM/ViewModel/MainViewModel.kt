@@ -5,9 +5,16 @@ import androidx.lifecycle.ViewModel
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -66,5 +73,25 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     val topUserExploreLiveData : LiveData<TopUserExploreResponse> get() = repo.topUserExploreLiveData
     fun topUserExplore(body:LatestUserRequest){
         repo.topUserExplore(body)
+    }
+
+    val adminForgetEmailLiveData : LiveData<AdminForgetEmailResponse> get() = repo.adminForgetEmailLiveData
+    fun adminForgetEmail(body:AdminForgetEmailRequest){
+        repo.adminForgetEmail(body)
+    }
+
+    val adminForgetPasswordLiveData : LiveData<AdminConfirmPassResponse> get() = repo.adminForgetPasswordLiveData
+    fun adminForgetPassword(body : AdminConfirmPassRequest){
+        repo.adminForgetPassword(body)
+    }
+
+    val adminGetPropertyDetailLiveDate : LiveData<GetPropertyDetailResponse> get() = repo.adminGetPropertyDetailLiveData
+    fun adminGetPropertyDetail(body:GetPropertyDetailRequest){
+        repo.adminGetPropertyDetail(body)
+    }
+
+    val ViewParticularUserPropertyLiveData : LiveData<ViewParticularProperty> get() = repo.ViewParticularUserPropertyLiveData
+    fun ViewParticularUserProperty(body: DeleteUserRequest){
+        repo.ViewParticularUserProperty(body)
     }
 }

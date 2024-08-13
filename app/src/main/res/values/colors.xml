@@ -6,6 +6,9 @@
     <color name="colorSnackBarError">#F72400</color>
     <color name="green">#8BC83F</color>
     <color name="stroke">#ECEDF3</color>
+    <color name="tc">#000000</color>
+    <color name="textAcc">#234F68</color>
+    <color name="Darkgray1">#53587A</color>
     <color name="backgroundColor">#F5F4F8</color>
     <color name="grayRealEstate">#F5F4F8</color>
     <color name= "building_active">#8DFF00</color>

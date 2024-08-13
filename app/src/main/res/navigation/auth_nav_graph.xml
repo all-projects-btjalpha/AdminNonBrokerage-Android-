@@ -74,6 +74,9 @@
         <action
             android:id="@+id/action_loginFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_forgetPassword1Fragment"
+            app:destination="@id/forgetPassword1Fragment" />
     </fragment>
     <fragment
         android:id="@+id/propertyDetailsFragment"
@@ -81,7 +84,28 @@
         android:label="fragment_property_details"
         tools:layout="@layout/fragment_property_details" >
         <argument
-            android:name="property"
-            app:argType="com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.Property" />
+            android:name="property_id"
+            app:argType="string" />
+        <argument
+            android:name="uid"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/forgetPassword1Fragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.ForgetPassword1Fragment"
+        android:label="fragment_forget_password1"
+        tools:layout="@layout/fragment_forget_password1" >
+        <action
+            android:id="@+id/action_forgetPassword1Fragment_to_fogetPass2Fragment"
+            app:destination="@id/fogetPass2Fragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/fogetPass2Fragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.FogetPass2Fragment"
+        android:label="fragment_foget_pass2"
+        tools:layout="@layout/fragment_foget_pass2" >
+        <action
+            android:id="@+id/action_fogetPass2Fragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
     </fragment>
 </navigation>
