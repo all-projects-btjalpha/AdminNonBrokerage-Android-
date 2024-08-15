@@ -6,6 +6,11 @@ import androidx.lifecycle.MutableLiveData
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -274,4 +279,60 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
         })
     }
+
+    private val _adminExploreProperty = MutableLiveData<ExplorePropertyResponse>()
+    val adminExplorePropertyLiveData : LiveData<ExplorePropertyResponse>
+        get() = _adminExploreProperty
+    fun adminExploreProperty(){
+        val result = request.adminExploreProperty()
+        result.enqueue(object : Callback<ExplorePropertyResponse>{
+            override fun onResponse(
+                call: Call<ExplorePropertyResponse>,
+                response: Response<ExplorePropertyResponse>
+            ) { _adminExploreProperty.postValue(response.body()) }
+
+            override fun onFailure(call: Call<ExplorePropertyResponse>, t: Throwable) {
+//                TODO("Not yet implemented")
+            }
+        })
+    }
+
+    private val _adminAddFeature = MutableLiveData<AddFeatureResponse>()
+    val adminAddFeatureLiveData : LiveData<AddFeatureResponse>
+        get() = _adminAddFeature
+    fun adminAddFeature(body : AddFeatureRename){
+        val result = request.adminAddFeature(body)
+        result.enqueue(object : Callback<AddFeatureResponse>{
+            override fun onResponse(
+                call: Call<AddFeatureResponse>,
+                response: Response<AddFeatureResponse>
+            ) {
+                _adminAddFeature.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<AddFeatureResponse>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
+
+    private val _deleteProperty = MutableLiveData<DeletePropertyResponse>()
+    val deletePropertyLiveData : LiveData<DeletePropertyResponse>
+        get() = _deleteProperty
+    fun deleteProperty(body : DeletePropertyRequest){
+        val result = request.deleteProperty(body)
+        result.enqueue(object : Callback<DeletePropertyResponse>{
+            override fun onResponse(
+                call: Call<DeletePropertyResponse>,
+                response: Response<DeletePropertyResponse>
+            ) {
+              _deleteProperty.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<DeletePropertyResponse>, t: Throwable) {
+                TODO("Not yet implemented")
+            }
+        })
+    }
+
 }

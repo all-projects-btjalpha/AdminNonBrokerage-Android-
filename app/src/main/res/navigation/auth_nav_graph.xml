@@ -26,6 +26,9 @@
         <action
             android:id="@+id/action_homeFragment_to_propertyDetailsFragment"
             app:destination="@id/propertyDetailsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_explorePropertyFragment"
+            app:destination="@id/explorePropertyFragment" />
     </fragment>
     <fragment
         android:id="@+id/topUserFragment"
@@ -111,4 +114,9 @@
             android:id="@+id/action_fogetPass2Fragment_to_loginFragment"
             app:destination="@id/loginFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/explorePropertyFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.ExplorePropertyFragment"
+        android:label="fragment_explore_property"
+        tools:layout="@layout/fragment_explore_property" />
 </navigation>

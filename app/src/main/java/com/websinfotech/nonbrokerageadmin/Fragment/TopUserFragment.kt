@@ -35,8 +35,6 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
         add(DemoModel("",""))
     }
 
-
-
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?

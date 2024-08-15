@@ -3,6 +3,11 @@ package com.websinfotech.nonbrokerageadmin.MVVM
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -84,4 +89,14 @@ interface Service {
 
      @POST("view_property.php")
      fun ViewParticularUserProperty(@Body deleteUserRequest: DeleteUserRequest)  : Call<ViewParticularProperty>
+
+
+     @GET("admin_view_property.php")
+     fun adminExploreProperty() : Call<ExplorePropertyResponse>
+
+     @POST("featured_property.php")
+     fun adminAddFeature(@Body addFeatureRename: AddFeatureRename) : Call<AddFeatureResponse>
+
+     @POST("delete_property.php")
+     fun deleteProperty(@Body deletePropertyRequest: DeletePropertyRequest) : Call<DeletePropertyResponse>
 }

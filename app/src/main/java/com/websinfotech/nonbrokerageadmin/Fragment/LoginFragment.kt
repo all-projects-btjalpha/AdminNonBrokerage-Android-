@@ -41,7 +41,6 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>() {
 
 
 
-
         binding.tvLoginBtn.setOnClickListener {
 
             val email = binding.etEmailAddress.text.toString()

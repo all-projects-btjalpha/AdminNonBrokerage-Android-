@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
@@ -43,6 +45,8 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
         viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId,args.uid))
 
+
+
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner){
             binding.propertName.text = it.property_details.pr_name.toString()
             binding.tvLocation.text = it.property_details.state +""+it.property_details.city+""+it.property_details.address.toString()
@@ -52,6 +56,18 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             binding.tvBedroom.text = it.property_details.bedroom.toString()+""+ "Bed Room"
             binding.tvBathroom.text = it.property_details.bathroom.toString()+""+ "BathRoom"
 //            binding.tvBathroom.text = it.property_details.bathroom.toString()+""+ "Bed Room"
+
+
+
+            if (it.property_details.status=="1"){
+                binding.tvApprove.visibility = View.GONE
+                binding.tvDisapprove.visibility = View.VISIBLE
+            }
+
+            if (it.property_details.status=="0"){
+                binding.tvDisapprove.visibility = View.GONE
+                binding.tvApprove.visibility = View.VISIBLE
+            }
 
 
             try {
@@ -81,6 +97,14 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(flagStatus,args.propertyId))
         }
 
+        binding.tvDeleteFeature.setOnClickListener {
+          viewModel.deleteProperty(DeletePropertyRequest(args.propertyId))
+            viewModel.deletePropertyLiveData.observe(viewLifecycleOwner){
+                if (it.status=="success"){
+                    showErrorSnackBar("Deleted Successfully",false)
+                }
+            }
+        }
 
         viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
             if(it.status == "success") {
@@ -90,24 +114,25 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             }
         }
         binding.tvMarkFeature.setOnClickListener {
-
+           viewModel.adminAddFeature(AddFeatureRename(args.propertyId,"Yes"))
+            viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner){
+                if (it.status.equals("success")){
+                    showErrorSnackBar("Property Featured Successfully",false)
+                }
+            }
         }
 
-//        if(property.property_images.size >= 4) {
-//            Glide.with(requireContext()).load(property.property_images[0]).into(binding.bigImage)
-//
-//        }
     }
 
     private fun showButtons(flagStatus: String) {
-        if(flagStatus == "1") {
-            binding.tvApprove.visibility = View.GONE
-            binding.tvDisapprove.visibility = View.VISIBLE
-        }
-        else {
-            binding.tvDisapprove.visibility = View.GONE
-            binding.tvApprove.visibility = View.VISIBLE
-        }
+//        if(flagStatus == "1") {
+//            binding.tvApprove.visibility = View.GONE
+//            binding.tvDisapprove.visibility = View.VISIBLE
+//        }
+//        else {
+//            binding.tvDisapprove.visibility = View.GONE
+//            binding.tvApprove.visibility = View.VISIBLE
+//        }
     }
 
 }

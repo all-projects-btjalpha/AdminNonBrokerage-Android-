@@ -31,6 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:src="@drawable/shape234"
+                android:scaleType="fitXY"
                 android:padding="@dimen/_4sdp"
                 />
 
@@ -63,6 +64,7 @@
                         android:id="@+id/small_image_1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:scaleType="fitXY"
                         android:src="@drawable/gallery_img1" />
                 </androidx.cardview.widget.CardView>
 
@@ -78,7 +80,8 @@
                         android:id="@+id/small_image_2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/shape" />
+                        android:src="@drawable/shape"
+                        android:scaleType="fitXY"/>
                 </androidx.cardview.widget.CardView>
 
                 <RelativeLayout
@@ -96,6 +99,7 @@
                             android:id="@+id/more_img"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:scaleType="fitXY"
                             android:src="@drawable/add_more_img" />
 
                         <TextView
@@ -591,8 +595,24 @@
         android:background="@drawable/signupback"
         android:textColor="@color/white"
         android:text="Mark Feature"
-        android:layout_marginBottom="@dimen/_200sdp"/>
+       />
 
+
+    <TextView
+        android:id="@+id/tv_delete_feature"
+        android:layout_width="@dimen/_272sdp"
+        android:layout_height="@dimen/_50sdp"
+        android:textSize="15dp"
+        android:layout_marginLeft="@dimen/_3sdp"
+       android:layout_marginTop="@dimen/_20sdp"
+        android:layout_gravity="center"
+        android:textStyle="bold"
+        android:backgroundTint="#FA2D2D"
+        android:gravity="center"
+        android:background="@drawable/signupback"
+        android:textColor="@color/white"
+        android:text="Delete Property"
+        android:layout_marginBottom="@dimen/_200sdp"/>
 
 </LinearLayout>
 </ScrollView>

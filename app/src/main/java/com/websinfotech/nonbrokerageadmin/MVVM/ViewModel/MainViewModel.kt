@@ -5,6 +5,11 @@ import androidx.lifecycle.ViewModel
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -43,7 +48,6 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     }
 
     val viewPropertiesLiveData:LiveData<ViewPropertiesResponse> get() = repo.viewPropertiesLiveData
-
     fun viewProperties() {
         repo.viewPropertiesFun()
     }
@@ -93,5 +97,19 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     val ViewParticularUserPropertyLiveData : LiveData<ViewParticularProperty> get() = repo.ViewParticularUserPropertyLiveData
     fun ViewParticularUserProperty(body: DeleteUserRequest){
         repo.ViewParticularUserProperty(body)
+    }
+
+    val adminExplorePropertyLiveData : LiveData<ExplorePropertyResponse> get() = repo.adminExplorePropertyLiveData
+    fun adminExploreProperty(){
+        repo.adminExploreProperty()
+    }
+
+    val adminAddFeatureLiveData : LiveData<AddFeatureResponse> get() = repo.adminAddFeatureLiveData
+    fun adminAddFeature(body : AddFeatureRename){
+        repo.adminAddFeature(body)
+    }
+    val deletePropertyLiveData : LiveData<DeletePropertyResponse> get() = repo.deletePropertyLiveData
+    fun deleteProperty(body: DeletePropertyRequest){
+        repo.deleteProperty(body)
     }
 }
