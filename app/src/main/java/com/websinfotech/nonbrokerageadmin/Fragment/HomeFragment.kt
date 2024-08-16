@@ -60,13 +60,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(action)
         }
     )}
-    private val latestUsersAdapter by lazy { LatestUsersAdapter() }
-    private var demoList = ArrayList<DemoModel>().apply {
-        add(DemoModel("",""))
-        add(DemoModel("",""))
-        add(DemoModel("",""))
-        add(DemoModel("",""))
-    }
+    private val latestUsersAdapter by lazy { LatestUsersAdapter(
+        onClicks = {
+            val actions = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
+            findNavController().navigate(actions)
+        }
+    ) }
+
 
 
 

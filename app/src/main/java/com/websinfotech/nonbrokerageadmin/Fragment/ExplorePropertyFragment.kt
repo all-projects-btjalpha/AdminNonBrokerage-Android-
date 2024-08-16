@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.ExplorePropertyAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.TopUserExploreAdapter
@@ -33,6 +34,11 @@ class ExplorePropertyFragment : BaseFragment<FragmentExplorePropertyBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
+        binding.imgBackBtn.setOnClickListener {
+            findNavController().navigate(R.id.action_explorePropertyFragment_to_homeFragment)
+        }
 
         mainViewModel.adminExploreProperty()
         mainViewModel.adminExplorePropertyLiveData.observe(viewLifecycleOwner) { response ->

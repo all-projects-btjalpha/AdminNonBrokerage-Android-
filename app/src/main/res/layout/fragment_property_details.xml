@@ -33,15 +33,19 @@
                 android:src="@drawable/shape234"
                 android:scaleType="fitXY"
                 android:padding="@dimen/_4sdp"
+                android:layout_marginTop="@dimen/_80sdp"
                 />
 
             <ImageView
+                android:id="@+id/img_back_btn"
                  android:layout_width="wrap_content"
                  android:layout_height="wrap_content"
                  android:src="@drawable/back_btn_icon"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                  android:padding="@dimen/_22sdp"
+
+
                 />
 
             <LinearLayout
@@ -107,7 +111,6 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:fontFamily="@font/poppins"
-                            android:text="+3"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_18sdp" />
                     </androidx.cardview.widget.CardView>
@@ -152,6 +155,7 @@
             android:text="Wings Tower"/>
 
         <TextView
+            android:id="@+id/price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#252B5C"
@@ -285,6 +289,8 @@
             </LinearLayout>
 
         </LinearLayout>
+
+
 
     </androidx.cardview.widget.CardView>
 
@@ -471,6 +477,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/location1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/_12sdp"
@@ -478,6 +485,7 @@
                 android:text="St. cikolo Timur, Kec, Pancoran, Jakarta"/>
 
             <TextView
+                android:id="@+id/location2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Selatan, Indonesia 12770"
@@ -519,6 +527,7 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/price_permonth"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#252B5C"

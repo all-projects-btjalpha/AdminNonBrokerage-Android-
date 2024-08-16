@@ -13,4 +13,5 @@
     <color name="grayRealEstate">#F5F4F8</color>
     <color name= "building_active">#8DFF00</color>
     <color name= "building_deactive">#FA2D2D</color>
+    <color name="Darkblue">#252B5C</color>
 </resources>

@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/white"
     tools:context=".Fragment.ExplorePropertyFragment">
 
     <ImageView
@@ -13,22 +14,50 @@
         android:layout_marginTop="@dimen/_10sdp"
         android:visibility="gone"
         android:layout_marginStart="@dimen/_10sdp"/>
-    <TextView
+
+
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Top Properties"
-        android:textColor="#252B5C"
-        android:textSize="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_30sdp"
-        android:fontFamily="@font/poppins_semibold"
-        android:layout_marginStart="@dimen/_10sdp"/>
+        android:orientation="horizontal"
+        android:gravity="center"
+        >
+
+        <ImageView
+            android:id="@+id/img_back_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:background="@drawable/chevronback"
+            android:elevation="@dimen/_1sdp"
+            android:padding="@dimen/_13sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/chevron"
+            android:layout_marginBottom="8sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="70dp"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginLeft="@dimen/_15sdp"
+            android:textSize="14sp"
+            android:elevation="@dimen/_1sdp"
+            android:layout_gravity="center"
+            android:padding="@dimen/_13sdp"
+            android:text="Top Properties"
+            android:textColor="@color/Darkblue"
+            android:textStyle="bold"
+            android:layout_marginBottom="8sp"/>
+    </LinearLayout>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Find the best recommendations place to live"
-        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_15sdp"
         android:textColor="#252B5C"
-        android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_30sdp"
         android:fontFamily="@font/poppins"/>
 
     <androidx.recyclerview.widget.RecyclerView

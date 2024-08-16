@@ -10,16 +10,46 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_20sdp"
         >
-        <TextView
+
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Profile"
-            android:layout_marginTop="@dimen/_29sdp"
-            android:textColor="#252B5C"
-            android:layout_gravity="center"
-            android:textSize="@dimen/_14sdp"
-            android:fontFamily="@font/poppins_semibold"/>
+            android:orientation="horizontal"
+            android:gravity="center"
+            >
+
+            <ImageView
+                android:id="@+id/img_back_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:background="@drawable/chevronback"
+                android:elevation="@dimen/_1sdp"
+                android:padding="@dimen/_13sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/chevron"
+                android:layout_marginBottom="8sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="70dp"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:layout_marginLeft="@dimen/_15sdp"
+                android:textSize="@dimen/_20sdp"
+                android:elevation="@dimen/_1sdp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_13sdp"
+                android:text="Profile"
+                android:textColor="@color/Darkblue"
+                android:textStyle="bold"
+                android:layout_marginBottom="8sp"/>
+        </LinearLayout>
+
 
         <TextView
             android:id="@+id/user_name"
@@ -149,9 +179,11 @@
             android:layout_marginStart="@dimen/_15sdp"
             android:layout_marginTop="@dimen/_49sdp">
             <TextView
+                android:id="@+id/tv_total_listing"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="140"
+
                 android:textColor="#252B5C"
                 android:fontFamily="@font/poppins_bold"/>
             <TextView
@@ -167,7 +199,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_20sdp"
-            android:layout_marginStart="@dimen/_15sdp"/>
+            android:layout_marginStart="@dimen/_15sdp"
+            />
 
     </LinearLayout>
 </ScrollView>
