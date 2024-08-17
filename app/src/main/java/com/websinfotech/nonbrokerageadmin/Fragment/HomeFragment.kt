@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.websinfotech.nonbrokerageadmin.Adapter.HomeFeaturedAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.HomeFilterOptionsAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.LatestUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.PropertyListingAdapter
@@ -15,6 +16,7 @@ import com.websinfotech.nonbrokerageadmin.Adapter.TopUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.Model.DemoModel
+import com.websinfotech.nonbrokerageadmin.Model.FeaturedProperty
 import com.websinfotech.nonbrokerageadmin.Model.HomeFilterModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentHomeBinding
@@ -45,8 +47,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 //                val action = HomeFragmentDirections.actionHomeFragmentToSearchFragment(it)
 //                findNavController().navigate(action)
 //            }
+
         })
     }
+
+    private val featuredAdapter = HomeFeaturedAdapter(onFavoriteClick = {
+
+    },
+        onPropertyClick = {
+
+        })
 
     private val propertyListingAdapter by lazy { PropertyListingAdapter(
         onClick = {
@@ -83,12 +93,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         setTopUsersAdapter()
         setTopUsersAdapter()
         setLatestUsersAdapter()
+        setFeaturedAdapter()
+
 
 
 
 
         binding.rvToolbar.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
+//            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
 
         binding.tvLatestExplore.setOnClickListener {
@@ -136,6 +148,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             layoutManager = GridLayoutManager(requireContext(), 2)
         }
 
+    }
+
+    private fun setFeaturedAdapter() {
+        binding.rvFeaturedScroll.apply {
+            adapter = featuredAdapter
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        }
     }
 
     private fun setTopUsersAdapter() {

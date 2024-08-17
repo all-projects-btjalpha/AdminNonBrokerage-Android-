@@ -67,6 +67,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
         binding.userName.text = name
 
         mainViewModel.getUserProfile(DeleteUserRequest(args.uid))
+
         mainViewModel.ViewParticularUserProperty(DeleteUserRequest(args.uid))
 
         mainViewModel.ViewParticularUserPropertyLiveData.observe(viewLifecycleOwner){

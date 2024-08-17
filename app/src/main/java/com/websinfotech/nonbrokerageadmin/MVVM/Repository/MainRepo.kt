@@ -275,7 +275,6 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<ViewParticularProperty>, t: Throwable) {
-                TODO("Not yet implemented")
             }
         })
     }
