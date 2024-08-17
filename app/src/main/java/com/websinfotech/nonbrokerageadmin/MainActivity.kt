@@ -1,21 +1,98 @@
 package com.websinfotech.nonbrokerageadmin
 
 import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.fragment.NavHostFragment
+import com.websinfotech.nonbrokerageadmin.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+    lateinit var icons: List<Int>
+    lateinit var circles: List<View>
+    lateinit var imageViews: List<ImageView>
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
+        icons = listOf(R.drawable.icc_home_outline,
+            R.drawable.ic_search,
+            R.drawable.icc_account)
+
+        circles = listOf(binding.homeIconCircle,binding.searchIconCircle,binding.profileIconCircle)
+        imageViews = listOf(binding.iccHome,binding.iccSearch,binding.iccAccount)
 
 
+        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navController = navHost.navController
+
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when (destination.id) {
+                R.id.homeFragment -> {
+                    binding.iccHome.setImageResource(R.drawable.home_filled)
+                    outlineOthers(R.drawable.icc_home_outline)
+                    binding.llbottomnav.visibility = View.VISIBLE
+                }
+                R.id.searchFragment -> {
+                    outlineOthers(R.drawable.ic_search)
+                    binding.iccSearch.setImageResource(R.drawable.icc_search_filled)
+                    binding.llbottomnav.visibility = View.GONE
+                }
+
+                R.id.profileFragment -> {
+                    binding.iccAccount.setImageResource(R.drawable.icc_account_filled)
+                    outlineOthers(R.drawable.icc_account)
+                    binding.llbottomnav.visibility = View.VISIBLE
+                }
+
+                else -> {
+                    binding.llbottomnav.visibility = View.GONE
+                }
+            }
+        }
+
+
+        binding.homeIcon.setOnClickListener {
+            if (navController.currentDestination?.id != R.id.homeFragment) {
+                navController.navigate(R.id.homeFragment)
+            }
+        }
+
+        binding.searchIcon.setOnClickListener {
+            if (navController.currentDestination?.id != R.id.searchFragment) {
+                navController.navigate(R.id.searchFragment)
+            }
+        }
+
+
+        binding.profileIcon.setOnClickListener {
+            if (navController.currentDestination?.id != R.id.profileFragment) {
+                navController.navigate(R.id.profileFragment)
+            }
+        }
+
+    }
+
+    fun outlineOthers(safeIcon:Int) {
+        for (i in 0..2) {
+            if(icons[i] != safeIcon) {
+                imageViews[i].setImageResource(icons[i])
+                circles[i].visibility = View.GONE
+            }
+            else {
+                circles[i].visibility = View.VISIBLE
+            }
+        }
     }
 }
