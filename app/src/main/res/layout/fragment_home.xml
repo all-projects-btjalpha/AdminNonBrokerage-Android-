@@ -24,8 +24,7 @@
                 android:id="@+id/rvToolbar"
                 android:layout_marginTop="@dimen/_25sdp"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_45sdp"
-                >
+                android:layout_height="@dimen/_45sdp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -33,7 +32,6 @@
                    android:layout_marginStart="@dimen/_29sdp"
                     android:fontFamily="@font/poppins_semibold"
                     android:textSize="@dimen/_12sdp"
-
                     android:text="Admin Real Estate" />
 
                 <ImageView
