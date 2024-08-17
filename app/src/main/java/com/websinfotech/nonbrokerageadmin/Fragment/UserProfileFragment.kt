@@ -40,7 +40,6 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 
     private val propertyOptionsAdapter by lazy { PropertyOptionsAdapter(
         onClick = {
-
             val actions = UserProfileFragmentDirections.actionUserProfileFragmentToPropertyDetailsFragment(it.property_id,it.uid)
             findNavController().navigate(actions)
         }
@@ -72,6 +71,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 
         mainViewModel.ViewParticularUserPropertyLiveData.observe(viewLifecycleOwner){
             propertyOptionsAdapter.submitList(it.properties)
+            propertyOptionsAdapter.notifyDataSetChanged()
         }
 
 
@@ -81,7 +81,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 //                Glide.with(requireContext()).load(image).placeholder(R.drawable.user_image)
 //                    .into(binding.userImage);
 
-                Glide.with(binding.root.context).load(it.user.profileimg[0]).placeholder(R.drawable.user_image).into(binding.userImage)
+                Glide.with(binding.root.context).load(it.user.profileimg).placeholder(R.drawable.user_image).into(binding.userImage)
                 binding.userSold.text = it.property_count.toString()
                 binding.userReview.text = it.review_count.toString()
 

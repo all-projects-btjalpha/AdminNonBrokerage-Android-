@@ -1,7 +1,7 @@
 package com.websinfotech.nonbrokerageadmin.Model
 
 data class AdminHomePageModel(
-    val latest_user: List<LatestUser>,
+    val latest_users: List<LatestUser>,
     val msg: String,
     val properties: List<Property>,
     val status: String,

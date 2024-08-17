@@ -31,7 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:src="@drawable/shape234"
-                android:scaleType="fitXY"
+                android:scaleType="centerCrop"
                 android:padding="@dimen/_4sdp"
                 android:layout_marginTop="@dimen/_80sdp"
                 />
@@ -68,7 +68,7 @@
                         android:id="@+id/small_image_1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:scaleType="fitXY"
+                        android:scaleType="centerCrop"
                         android:src="@drawable/gallery_img1" />
                 </androidx.cardview.widget.CardView>
 
@@ -85,7 +85,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:src="@drawable/shape"
-                        android:scaleType="fitXY"/>
+                        android:scaleType="centerCrop"/>
                 </androidx.cardview.widget.CardView>
 
                 <RelativeLayout
@@ -103,7 +103,7 @@
                             android:id="@+id/more_img"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:scaleType="fitXY"
+                            android:scaleType="centerCrop"
                             android:src="@drawable/add_more_img" />
 
                         <TextView

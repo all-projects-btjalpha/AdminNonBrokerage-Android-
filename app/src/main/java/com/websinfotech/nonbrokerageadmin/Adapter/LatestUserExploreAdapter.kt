@@ -10,7 +10,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRes
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.TopUserExploreBinding
 
-class LatestUserExploreAdapter : ListAdapter<LatestUserResponse.User, LatestUserExploreAdapter.MyViewHolder>(
+class LatestUserExploreAdapter(val onClick: (LatestUserResponse.User) -> Unit) : ListAdapter<LatestUserResponse.User, LatestUserExploreAdapter.MyViewHolder>(
     Diff
 ) {
 
@@ -18,17 +18,18 @@ class LatestUserExploreAdapter : ListAdapter<LatestUserResponse.User, LatestUser
 
         fun bind(item: LatestUserResponse.User) {
             binding.textView5.text = item.name.toString()
-            Glide.with(binding.root.context).load(item.profileimg[0]).placeholder(R.drawable.user_img).into(binding.circleImageView)
-//            binding.tvNumberSold.text = item.profileimg.toString()
+            if(item.profileimg != "") {
+                Glide.with(binding.root.context).load(item.profileimg).placeholder(R.drawable.user_img).into(binding.circleImageView)
+            }
+
             try {
 
-//                Glide.with(binding.root.context)
-//                    .load(item.profileimg)
-//                    .error(R.drawable.user_image)
-//                    .placeholder(R.drawable.user_image)
-//                    .into(binding.circleImageView)
             }catch (e:Exception){
                 //
+            }
+
+            binding.root.setOnClickListener {
+                onClick(item)
             }
         }
 
@@ -40,6 +41,7 @@ class LatestUserExploreAdapter : ListAdapter<LatestUserResponse.User, LatestUser
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.bind(getItem(position))
+        holder.binding.topUserNumber.text = "# "+(position+1).toString()
     }
 
     object Diff: DiffUtil.ItemCallback<LatestUserResponse.User>() {

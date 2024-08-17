@@ -7,7 +7,7 @@ data class ViewParticularProperty(
 ) {
     data class Property(
         val address: String,
-        val avg_rating: Int,
+        val avg_rating: String,
         val balcony: String,
         val bathroom: String,
         val bedroom: String,

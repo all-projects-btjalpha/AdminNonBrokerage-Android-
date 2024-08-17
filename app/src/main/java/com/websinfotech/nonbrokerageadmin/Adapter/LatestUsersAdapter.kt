@@ -13,15 +13,14 @@ import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemUsersBinding
 class LatestUsersAdapter(val onClicks: (LatestUser) -> Unit) :
     ListAdapter<LatestUser, LatestUsersAdapter.MyViewHolder>(Diff) {
 
-    class MyViewHolder(val binding: LayoutItemUsersBinding) :
-        RecyclerView.ViewHolder(binding.root) {
+    class MyViewHolder(val binding: LayoutItemUsersBinding) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: LatestUser, onClicks: (LatestUser) -> Unit) {
             binding.tvName.text = item.fullname
 
             try {
                 Glide.with(binding.root.context)
-                    .load(item.profileimg.firstOrNull())
+                    .load(item.profileimg)
                     .error(R.drawable.user_image)
                     .placeholder(R.drawable.user_image)
                     .into(binding.userImage)

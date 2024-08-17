@@ -91,6 +91,8 @@ interface Service {
      fun ViewParticularUserProperty(@Body deleteUserRequest: DeleteUserRequest)  : Call<ViewParticularProperty>
 
 
+
+
      @GET("admin_view_property.php")
      fun adminExploreProperty() : Call<ExplorePropertyResponse>
 

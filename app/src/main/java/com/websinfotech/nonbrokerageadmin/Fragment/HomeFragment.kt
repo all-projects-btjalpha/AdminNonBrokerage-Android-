@@ -78,8 +78,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     ) }
 
 
-
-
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -119,7 +117,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         viewModel.homePageadmin()
         viewModel.adminHomePageModelLiveData.observe(viewLifecycleOwner){
           topUsersAdapter.submitList(it.top_users)
-          latestUsersAdapter.submitList(it.latest_user)
+          latestUsersAdapter.submitList(it.latest_users)
           propertyListingAdapter.submitList(it.properties)
         }
 
@@ -168,8 +166,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private fun setLatestUsersAdapter() {
         binding.rvLatestUser.apply {
             adapter = latestUsersAdapter
-            layoutManager =
-                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
 
     }
