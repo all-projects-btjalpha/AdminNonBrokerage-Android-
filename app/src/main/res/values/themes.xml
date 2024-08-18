@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.NonBrokerageAdmin" parent="Base.Theme.NonBrokerageAdmin" />
+
+    <style name="cardview_back">
+        <item name="android:foreground">@drawable/button_gradient</item>
+
+    </style>
+
 </resources>
