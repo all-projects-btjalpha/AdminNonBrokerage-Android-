@@ -55,7 +55,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     },
         onPropertyClick = {
-
+            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
+            findNavController().navigate(action)
         })
 
     private val propertyListingAdapter by lazy { PropertyListingAdapter(
@@ -119,6 +120,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
           topUsersAdapter.submitList(it.top_users)
           latestUsersAdapter.submitList(it.latest_users)
           propertyListingAdapter.submitList(it.properties)
+            featuredAdapter.submitList(it.featured_properties)
         }
 
 
@@ -130,6 +132,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 //                propertyListingAdapter.submitList(it.properties)
 //            }
 //        }
+
+        binding.featuredStateViewAll.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_featuredPropertiesFragment2)
+        }
     }
 
     private fun setHomeFilterAdapter() {
@@ -160,7 +166,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = topUsersAdapter
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
-
     }
 
     private fun setLatestUsersAdapter() {

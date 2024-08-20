@@ -11,6 +11,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRes
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -335,5 +336,28 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
         })
     }
+
+    private val _featuredProperty = MutableLiveData<AllFeatureResponse>()
+    val featuredPropertyLiveData : LiveData<AllFeatureResponse>
+        get() = _featuredProperty
+
+    fun featuredProperty() {
+        val result = request.featuredProperty()
+        result.enqueue(object : Callback<AllFeatureResponse?> {
+            override fun onResponse(
+                call: Call<AllFeatureResponse?>,
+                response: Response<AllFeatureResponse?>
+            ) {
+                _featuredProperty.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<AllFeatureResponse?>, t: Throwable) {
+
+            }
+        })
+
+    }
+
+
 
 }

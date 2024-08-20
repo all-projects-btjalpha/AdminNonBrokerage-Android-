@@ -6,12 +6,13 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.adminhome.FeaturedPropertyModel
 import com.websinfotech.nonbrokerageadmin.Model.FeaturedProperty
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutFeaturedEstatesBinding
 
-class HomeFeaturedAdapter(val onFavoriteClick : (FeaturedProperty) -> Unit, val onPropertyClick : (FeaturedProperty) -> Unit) : ListAdapter<FeaturedProperty, HomeFeaturedAdapter.MyViewHolder>(Diff) {
+class HomeFeaturedAdapter(val onFavoriteClick : (FeaturedPropertyModel) -> Unit, val onPropertyClick : (FeaturedPropertyModel) -> Unit) : ListAdapter<FeaturedPropertyModel, HomeFeaturedAdapter.MyViewHolder>(Diff) {
     inner class MyViewHolder(val binding: LayoutFeaturedEstatesBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(model: FeaturedProperty) {
+        fun bind(model: FeaturedPropertyModel) {
             Glide.with(binding.root.context).load(model.images[0]).into(binding.buildingImage)
             binding.propertyName.text = model.pr_name
             binding.address.text = model.address
@@ -31,16 +32,16 @@ class HomeFeaturedAdapter(val onFavoriteClick : (FeaturedProperty) -> Unit, val 
     }
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
-//        holder.bind(getItem(position))
+        holder.bind(getItem(position))
     }
 
 
-    object Diff : DiffUtil.ItemCallback<FeaturedProperty>() {
-        override fun areItemsTheSame(oldItem: FeaturedProperty, newItem: FeaturedProperty): Boolean {
+    object Diff : DiffUtil.ItemCallback<FeaturedPropertyModel>() {
+        override fun areItemsTheSame(oldItem: FeaturedPropertyModel, newItem: FeaturedPropertyModel): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: FeaturedProperty, newItem: FeaturedProperty): Boolean {
+        override fun areContentsTheSame(oldItem: FeaturedPropertyModel, newItem: FeaturedPropertyModel): Boolean {
             return oldItem == newItem
         }
     }

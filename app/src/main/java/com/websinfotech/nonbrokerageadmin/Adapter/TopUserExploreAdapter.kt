@@ -6,27 +6,27 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUser
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
 
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.TopUserExploreBinding
 
-class TopUserExploreAdapter : ListAdapter<TopUserExploreResponse.TopUser, TopUserExploreAdapter.MyViewHolder>(Diff) {
+class TopUserExploreAdapter(val onClick: (TopUser) -> Unit) : ListAdapter<TopUser, TopUserExploreAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(val binding: TopUserExploreBinding): RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: TopUserExploreResponse.TopUser) {
+        fun bind(item: TopUser) {
             binding.textView5.text = item.fullname.toString()
             binding.tvNumberSold.text = item.property_count.toString()
             try {
-                Glide.with(binding.root.context).load(item.profileimg[0]).placeholder(R.drawable.user_img).into(binding.circleImageView)
-//                Glide.with(binding.root.context)
-//                    .load(item.profileimg)
-//                    .error(R.drawable.user_image)
-//                    .placeholder(R.drawable.user_image)
-//                    .into(binding.circleImageView)
+                Glide.with(binding.root.context).load(item.profileimg).placeholder(R.drawable.user_img).into(binding.circleImageView)
             }catch (e:Exception){
-                //
+
+            }
+
+            binding.root.setOnClickListener {
+                onClick(item)
             }
         }
 
@@ -41,12 +41,12 @@ class TopUserExploreAdapter : ListAdapter<TopUserExploreResponse.TopUser, TopUse
 
     }
 
-    object Diff: DiffUtil.ItemCallback<TopUserExploreResponse.TopUser>() {
-        override fun areItemsTheSame(oldItem: TopUserExploreResponse.TopUser, newItem: TopUserExploreResponse.TopUser): Boolean {
+    object Diff: DiffUtil.ItemCallback<TopUser>() {
+        override fun areItemsTheSame(oldItem: TopUser, newItem: TopUser): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: TopUserExploreResponse.TopUser, newItem: TopUserExploreResponse.TopUser): Boolean {
+        override fun areContentsTheSame(oldItem: TopUser, newItem: TopUser): Boolean {
             return oldItem==newItem
         }
 

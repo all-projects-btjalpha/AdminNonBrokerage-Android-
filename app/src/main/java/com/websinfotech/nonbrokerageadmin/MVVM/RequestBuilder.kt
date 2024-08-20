@@ -8,6 +8,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRes
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -91,8 +92,6 @@ interface Service {
      fun ViewParticularUserProperty(@Body deleteUserRequest: DeleteUserRequest)  : Call<ViewParticularProperty>
 
 
-
-
      @GET("admin_view_property.php")
      fun adminExploreProperty() : Call<ExplorePropertyResponse>
 
@@ -101,4 +100,8 @@ interface Service {
 
      @POST("delete_property.php")
      fun deleteProperty(@Body deletePropertyRequest: DeletePropertyRequest) : Call<DeletePropertyResponse>
+
+     @POST("featured_property_pages.php")
+     fun featuredProperty() : Call<AllFeatureResponse>
+
 }

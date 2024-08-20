@@ -77,7 +77,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 
         mainViewModel.getUserProfileLiveData.observe(viewLifecycleOwner) {
             if (it.status == "success") {
-                binding.userName.text = it.user.fullname
+                binding.tvProfile.text = it.user.fullname
 //                Glide.with(requireContext()).load(image).placeholder(R.drawable.user_image)
 //                    .into(binding.userImage);
 

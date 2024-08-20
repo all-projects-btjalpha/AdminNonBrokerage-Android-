@@ -1,11 +1,14 @@
 package com.websinfotech.nonbrokerageadmin.Model
 
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.adminhome.FeaturedPropertyModel
+
 data class AdminHomePageModel(
     val latest_users: List<LatestUser>,
     val msg: String,
     val properties: List<Property>,
     val status: String,
-    val top_users: List<TopUser>
+    val top_users: List<TopUser>,
+    val featured_properties:List<FeaturedPropertyModel>
 ) {
     data class LatestUser(
         val fullname: String,

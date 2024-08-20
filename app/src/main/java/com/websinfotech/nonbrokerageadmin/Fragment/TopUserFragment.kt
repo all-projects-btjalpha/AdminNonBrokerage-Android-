@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.LatestUsersAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.TopUserExploreAdapter
@@ -26,13 +27,10 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
 
 
     private val topUserExploreAdapter by lazy {
-       TopUserExploreAdapter()
-    }
-    private var demoList = ArrayList<DemoModel>().apply {
-        add(DemoModel("",""))
-        add(DemoModel("",""))
-        add(DemoModel("",""))
-        add(DemoModel("",""))
+       TopUserExploreAdapter(onClick = {
+           val action = TopUserFragmentDirections.actionTopUserFragmentToUserProfileFragment(it.uid)
+           findNavController().navigate(action)
+       })
     }
 
     override fun getFragmentBinding(

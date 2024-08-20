@@ -10,6 +10,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRes
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
@@ -112,4 +113,10 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     fun deleteProperty(body: DeletePropertyRequest){
         repo.deleteProperty(body)
     }
+
+    val featuredPropertyLiveData : LiveData<AllFeatureResponse> get() = repo.featuredPropertyLiveData
+    fun featuredPropertyVM(){
+        repo.featuredProperty()
+    }
+
 }

@@ -29,6 +29,9 @@
         <action
             android:id="@+id/action_homeFragment_to_explorePropertyFragment"
             app:destination="@id/explorePropertyFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_featuredPropertiesFragment2"
+            app:destination="@id/featuredPropertiesFragment2" />
     </fragment>
     <fragment
         android:id="@+id/topUserFragment"
@@ -133,13 +136,22 @@
             app:destination="@id/homeFragment" />
     </fragment>
     <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile" />
+    <fragment
         android:id="@+id/searchFragment"
         android:name="com.websinfotech.nonbrokerageadmin.Fragment.SearchFragment"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search" />
     <fragment
-        android:id="@+id/profileFragment"
-        android:name="com.websinfotech.nonbrokerageadmin.Fragment.ProfileFragment"
-        android:label="fragment_profile"
-        tools:layout="@layout/fragment_profile" />
+        android:id="@+id/featuredPropertiesFragment2"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.FeaturedPropertiesFragment"
+        android:label="fragment_featured_properties"
+        tools:layout="@layout/fragment_featured_properties" >
+        <action
+            android:id="@+id/action_featuredPropertiesFragment2_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
 </navigation>
