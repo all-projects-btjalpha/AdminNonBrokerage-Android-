@@ -116,6 +116,7 @@
                     android:layout_centerVertical="true"
                     android:fontFamily="@font/poppins_medium"
                     android:text="view all"
+                    android:visibility="invisible"
                     android:textColor="#808080"
                     android:textSize="@dimen/_12sdp" />
 

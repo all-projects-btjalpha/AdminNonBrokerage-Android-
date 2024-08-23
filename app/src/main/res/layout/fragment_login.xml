@@ -27,16 +27,16 @@
             android:textSize="@dimen/_22sdp"
             android:textColor="#1F4C6B"
             android:fontFamily="@font/poppins"
-            android:text="Let's"/>
+            android:text="Enter Your"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="@dimen/_22sdp"
-            android:text="Login"
+            android:text=" Credentials"
             android:layout_marginStart="@dimen/_3sdp"
             android:textColorHighlight="#252B5C"
-           android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/poppins_semibold"
             android:textColor="#1F4C6B"/>
     </LinearLayout>
 
@@ -45,9 +45,8 @@
         android:id="@+id/et_email_address"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-       android:layout_marginStart="@dimen/_22sdp"
+        android:layout_marginStart="@dimen/_22sdp"
         android:layout_marginTop="@dimen/_40sdp"
-        android:layout_marginRight="@dimen/_25sdp"
         android:layout_marginEnd="@dimen/_22sdp"
         android:background="@drawable/loginbackground"
         android:ems="90"
@@ -86,6 +85,7 @@
         android:text="Forgot Password?"
         android:fontFamily="@font/poppins_semibold"
         android:textColor="#1F4C6B"
+        android:visibility="invisible"
         android:textSize="@dimen/_11sdp"
         android:layout_marginStart="@dimen/_29sdp"/>
 
