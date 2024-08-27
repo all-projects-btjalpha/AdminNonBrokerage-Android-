@@ -69,13 +69,16 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.16.0")
     //sdp
     implementation("com.intuit.sdp:sdp-android:1.1.0")
-
+    //flextlayout
+    implementation("com.google.android.flexbox:flexbox:3.0.0")
 
     // Navigation components
     val nav_version = "2.7.5"
     implementation("androidx.navigation:navigation-compose:$nav_version")
     implementation("androidx.navigation:navigation-fragment:$nav_version")
     implementation("androidx.navigation:navigation-ui-ktx:$nav_version")
+    //flextlayout
+    implementation("com.google.android.flexbox:flexbox:3.0.0")
 
     //County code Piker
     implementation("com.hbb20:ccp:2.5.1")

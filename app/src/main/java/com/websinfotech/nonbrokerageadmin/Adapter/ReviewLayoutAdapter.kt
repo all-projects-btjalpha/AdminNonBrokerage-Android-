@@ -9,11 +9,12 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.databinding.LayoutReviewsUserDetailBinding
 
 class ReviewLayoutAdapter : ListAdapter<Review, ReviewLayoutAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(private val binding: LayoutReviewsUserDetailBinding): RecyclerView.ViewHolder(binding.root) {
-        fun bind(model: GetSinglePropertyResponse.PropertyDetails.Review) {
+        fun bind(model: Review) {
             Log.d("ReviewLayoutAdapter", "Binding review: ${model.msg}")
             binding.tvReviewDetail.text = model.comment.toString()
             try {
@@ -37,12 +38,12 @@ class ReviewLayoutAdapter : ListAdapter<Review, ReviewLayoutAdapter.MyViewHolder
         holder.bind(review)
     }
 
-    object Diff : DiffUtil.ItemCallback<GetSinglePropertyResponse.PropertyDetails.Review>() {
-        override fun areItemsTheSame(oldItem: GetSinglePropertyResponse.PropertyDetails.Review, newItem: GetSinglePropertyResponse.PropertyDetails.Review): Boolean {
+    object Diff : DiffUtil.ItemCallback<Review>() {
+        override fun areItemsTheSame(oldItem: Review, newItem: Review): Boolean {
             return oldItem.id == newItem.id
         }
 
-        override fun areContentsTheSame(oldItem: GetSinglePropertyResponse.PropertyDetails.Review, newItem: GetSinglePropertyResponse.PropertyDetails.Review): Boolean {
+        override fun areContentsTheSame(oldItem: Review, newItem:Review): Boolean {
             return oldItem == newItem
         }
     }

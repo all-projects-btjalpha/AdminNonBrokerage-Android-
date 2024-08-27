@@ -78,10 +78,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
         }
 
 
-             viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId,args.uid))
+        viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId,args.uid))
 
 
-        setLatestUserAdapter()
         setReviewAdapter()
 
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
