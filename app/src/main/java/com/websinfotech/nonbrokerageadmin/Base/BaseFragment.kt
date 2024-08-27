@@ -88,4 +88,7 @@ fun dialogShow() {
         }
         snackBar.show()
     }
+    fun uppercaseLowerCase( text : String) : String {
+        return   text.replaceFirstChar { it.uppercase() }.lowercase().replaceFirstChar { it.uppercase() }
+    }
 }

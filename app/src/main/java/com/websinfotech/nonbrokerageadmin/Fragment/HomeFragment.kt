@@ -102,9 +102,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 //            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
 
-        binding.tvLatestExplore.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
-        }
+//        binding.tvLatestExplore.setOnClickListener {
+//            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
+//        }
 
         binding.tvTopExplore.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)

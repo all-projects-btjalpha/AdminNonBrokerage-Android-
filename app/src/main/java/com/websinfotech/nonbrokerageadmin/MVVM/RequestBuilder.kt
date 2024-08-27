@@ -1,5 +1,7 @@
 package com.websinfotech.nonbrokerageadmin.MVVM
 
+import com.websinfotech.nonbrokerageadmin.MVVM.AllFeatured.AllFeaturedRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.AllFeatured.AllFeaturedResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
@@ -48,9 +50,7 @@ object RequestBuilder {
             .build()
 }
 
-
 interface Service {
-
     @HTTP(method = "POST", path = "admin_login.php", hasBody = true)
     fun loginServices( @Body loginRequest: LoginRequest): Call<LoginResponse>
 
@@ -60,7 +60,6 @@ interface Service {
     @POST("view_property.php")
     fun viewProperty() : Call<ViewPropertiesResponse>
 
-
     @POST("delete_user.php")
     fun deleteUser(@Body deleteUserRequest : DeleteUserRequest) :  Call<DeleteUserResponse>
 
@@ -69,8 +68,6 @@ interface Service {
 
      @POST("get_user_profile.php")
      fun getUserProfile(@Body deleteUserRequest: DeleteUserRequest) : Call<UserDetailResponse>
-
-
 
      @POST("latest_users.php")
      fun latestUserApi(@Body latestUserRequest: LatestUserRequest) :Call<LatestUserResponse>
@@ -90,7 +87,6 @@ interface Service {
 
      @POST("view_property.php")
      fun ViewParticularUserProperty(@Body deleteUserRequest: DeleteUserRequest)  : Call<ViewParticularProperty>
-
 
      @GET("admin_view_property.php")
      fun adminExploreProperty() : Call<ExplorePropertyResponse>
