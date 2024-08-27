@@ -22,10 +22,7 @@ import com.websinfotech.nonbrokerageadmin.Adapter.ReviewLayoutAdapter
 
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
 import com.websinfotech.nonbrokerageadmin.Base.MySharedPreferences
-import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
-import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
-import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentPropertyDetailsBinding
