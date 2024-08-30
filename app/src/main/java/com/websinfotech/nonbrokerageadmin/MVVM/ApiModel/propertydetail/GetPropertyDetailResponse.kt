@@ -5,11 +5,13 @@ data class GetPropertyDetailResponse(
     val msg: String,
     val property_details: PropertyDetails,
     val property_images: List<String>,
+    val reviews: List<Review>,
     val status: String,
     val user_details: UserDetails
 ) {
     data class PropertyDetails(
         val address: String,
+        val address2: String,
         val balcony: String,
         val bathroom: String,
         val bedroom: String,
@@ -17,15 +19,19 @@ data class GetPropertyDetailResponse(
         val city: String,
         val city_name: String,
         val date: String,
+        val email: String,
         val facing: String,
-        val featured: Any,
+        val featured: String,
+        val hall: String,
         val id: String,
+        val kitchen: String,
         val lats: String,
         val list_type: String,
         val longs: String,
         val phone_code: String,
         val phone_number: String,
         val pincode: String,
+        val plan_type: String,
         val pr_name: String,
         val price: String,
         val prop_desc: String,
@@ -34,9 +40,17 @@ data class GetPropertyDetailResponse(
         val state_name: String,
         val status: String,
         val time: String,
-        val total_rooms: String,
+        val total_rooms: Any,
         val trash: String,
         val uid: String
+    )
+
+    data class Review(
+        val comment: String,
+        val fullname: String,
+        val profileimg: String,
+        val rating: String,
+        val review_date: String
     )
 
     data class UserDetails(

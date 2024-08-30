@@ -9,18 +9,21 @@ import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutItemPropertyBinding
-import com.websinfotech.nonbrokerageadmin.databinding.TopUserExploreBinding
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse.Property
 
-class ExplorePropertyAdapter : ListAdapter<ExplorePropertyResponse.Property, ExplorePropertyAdapter.MyViewHolder>(Diff) {
+class ExplorePropertyAdapter (val onSearchClick:(Property)->Unit): ListAdapter<Property,   ExplorePropertyAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(val binding: LayoutItemPropertyBinding): RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: ExplorePropertyResponse.Property) {
-//            binding.textView5.text = item.pr_name.toString()
-//            binding.tvNumberSold.text = item.city.toString()
-
+        fun bind(item: Property) {
             binding.buildingName.text = item.pr_name
-            binding.buildingLocation.text = item.state.toString() +""+item.city.toString()
+            binding.buildingLocation.text = item.address
+            binding.tvLocationState.text = item.state
+            binding.ratingTv.text= item.avg_rating.toString()
+            // Handle clicks on the root view
+            binding.root.setOnClickListener {
+                onSearchClick(item)// Now this matches the expected type
+            }
             try {
                 Glide.with(binding.root.context).load(item.property_images[0]).placeholder(R.drawable.user_img).into(binding.buildingImage)
 //                Glide.with(binding.root.context)
@@ -35,6 +38,8 @@ class ExplorePropertyAdapter : ListAdapter<ExplorePropertyResponse.Property, Exp
 
     }
 
+
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         return MyViewHolder(LayoutItemPropertyBinding.inflate(LayoutInflater.from(parent.context),parent,false))
     }
@@ -44,12 +49,12 @@ class ExplorePropertyAdapter : ListAdapter<ExplorePropertyResponse.Property, Exp
 
     }
 
-    object Diff: DiffUtil.ItemCallback<ExplorePropertyResponse.Property>() {
-        override fun areItemsTheSame(oldItem: ExplorePropertyResponse.Property, newItem: ExplorePropertyResponse.Property): Boolean {
+    object Diff: DiffUtil.ItemCallback<Property>() {
+        override fun areItemsTheSame(oldItem:Property, newItem: Property): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem:ExplorePropertyResponse.Property, newItem: ExplorePropertyResponse.Property): Boolean {
+        override fun areContentsTheSame(oldItem:Property, newItem: Property): Boolean {
             return oldItem==newItem
         }
 

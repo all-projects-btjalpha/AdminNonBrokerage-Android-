@@ -7,7 +7,7 @@ data class ExplorePropertyResponse(
 ) {
     data class Property(
         val address: String,
-        val avg_rating: Int,
+        val avg_rating: Float,
         val balcony: String,
         val bathroom: String,
         val bedroom: String,

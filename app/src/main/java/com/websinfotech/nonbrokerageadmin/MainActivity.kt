@@ -8,8 +8,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.fragment.NavHostFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -17,13 +19,15 @@ class MainActivity : AppCompatActivity() {
     lateinit var icons: List<Int>
     lateinit var circles: List<View>
     lateinit var imageViews: List<ImageView>
+    lateinit var uid : String
+    @Inject
+    lateinit var viewModel: MainViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
 
         icons = listOf(R.drawable.icc_home_outline,
             R.drawable.ic_search,
@@ -36,6 +40,12 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
 
+
+
+        viewModel.homePageadmin()
+        viewModel.adminHomePageModelLiveData.observe(this) {
+            uid = it.properties[0].uid.toString()
+        }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
@@ -78,7 +88,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.profileIcon.setOnClickListener {
             if (navController.currentDestination?.id != R.id.profileFragment) {
-                navController.navigate(R.id.profileFragment)
+                val bundle = Bundle().apply {
+                    putString("id", uid.toString()) // Use the same name as defined in the navigation graph
+                }
+                navController.navigate(R.id.profileFragment,bundle)
             }
         }
 

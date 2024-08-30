@@ -21,6 +21,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExplor
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -99,5 +101,9 @@ interface Service {
 
      @POST("featured_property_pages.php")
      fun featuredProperty() : Call<AllFeatureResponse>
+
+    @POST("admin_search_property.php")
+    fun searchService(@Body searchRequest : SearchRequest): Call<SearchResponse>
+
 
 }

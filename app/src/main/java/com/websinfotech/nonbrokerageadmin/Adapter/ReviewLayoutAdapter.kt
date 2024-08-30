@@ -9,13 +9,15 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.GetSinglePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutReviewsUserDetailBinding
 
-class ReviewLayoutAdapter : ListAdapter<Review, ReviewLayoutAdapter.MyViewHolder>(Diff) {
+class ReviewLayoutAdapter : ListAdapter<GetPropertyDetailResponse.Review, ReviewLayoutAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(private val binding: LayoutReviewsUserDetailBinding): RecyclerView.ViewHolder(binding.root) {
-        fun bind(model: Review) {
-            Log.d("ReviewLayoutAdapter", "Binding review: ${model.msg}")
+        fun bind(model: GetPropertyDetailResponse.Review) {
+//            Log.d("ReviewLayoutAdapter", "Binding review: ${model.msg}")
             binding.tvReviewDetail.text = model.comment.toString()
             try {
                 Glide.with(binding.root.context).load(model.profileimg).into(binding.imageUser)
@@ -38,12 +40,13 @@ class ReviewLayoutAdapter : ListAdapter<Review, ReviewLayoutAdapter.MyViewHolder
         holder.bind(review)
     }
 
-    object Diff : DiffUtil.ItemCallback<Review>() {
-        override fun areItemsTheSame(oldItem: Review, newItem: Review): Boolean {
-            return oldItem.id == newItem.id
+    object Diff : DiffUtil.ItemCallback<GetPropertyDetailResponse.Review>() {
+        override fun areItemsTheSame(oldItem: GetPropertyDetailResponse.Review, newItem: GetPropertyDetailResponse.Review): Boolean {
+//            return oldItem.id == newItem.id
+            return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: Review, newItem:Review): Boolean {
+        override fun areContentsTheSame(oldItem: GetPropertyDetailResponse.Review, newItem: GetPropertyDetailResponse.Review): Boolean {
             return oldItem == newItem
         }
     }

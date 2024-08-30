@@ -71,13 +71,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(action)
         }
     )}
+
     private val latestUsersAdapter by lazy { LatestUsersAdapter(
         onClicks = {
             val actions = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
             findNavController().navigate(actions)
         }
     ) }
-
 
     override fun getFragmentBinding(
         inflater: LayoutInflater,
@@ -94,17 +94,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         setLatestUsersAdapter()
         setFeaturedAdapter()
 
-
-
-
-
         binding.rvToolbar.setOnClickListener {
 //            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
         }
 
-//        binding.tvLatestExplore.setOnClickListener {
-//            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
-//        }
+        binding.tvLatestExplore.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
+        }
 
         binding.tvTopExplore.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
@@ -151,7 +147,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = propertyListingAdapter
             layoutManager = GridLayoutManager(requireContext(), 2)
         }
-
     }
 
     private fun setFeaturedAdapter() {
@@ -173,7 +168,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = latestUsersAdapter
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
-
     }
 
 }

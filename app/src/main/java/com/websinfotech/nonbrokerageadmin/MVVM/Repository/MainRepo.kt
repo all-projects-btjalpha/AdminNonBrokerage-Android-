@@ -1,6 +1,8 @@
 package com.websinfotech.nonbrokerageadmin.MVVM.Repository
 
 import android.content.Context
+import android.util.Log
+import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
@@ -22,6 +24,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExplor
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -38,7 +42,6 @@ import javax.inject.Inject
 
 class MainRepo @Inject constructor(@ActivityContext val context: Context) {
     private val request: Service = RequestBuilder.retrofit.create(Service::class.java)
-
 
     private val _login   = MutableLiveData<LoginResponse>()
     val loginLiveData : LiveData<LoginResponse>
@@ -118,7 +121,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<DeleteUserResponse?>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
@@ -138,7 +141,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<UserDetailResponse>, t: Throwable) {
-//                TODO("Not yet implemented")
+//
             }
         })
     }
@@ -155,9 +158,8 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             ) {
                 _homePageadmin.postValue(response.body())
             }
-
             override fun onFailure(call: Call<AdminHomePageModel?>, t: Throwable) {
-//                TODO("Not yet implemented")
+//
             }
         })
     }
@@ -175,14 +177,11 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             ) {
                 _latestUserApi.postValue(response.body())
             }
-
             override fun onFailure(call: Call<LatestUserResponse?>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
-
-
 
     private val _topUserExplore = MutableLiveData<TopUserExploreResponse>()
     val topUserExploreLiveData : LiveData<TopUserExploreResponse>
@@ -196,13 +195,11 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             ) {
                 _topUserExplore.postValue(response.body())
             }
-
             override fun onFailure(call: Call<TopUserExploreResponse?>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
-
 
     private val _adminForgetEmail = MutableLiveData<AdminForgetEmailResponse>()
     val adminForgetEmailLiveData : LiveData<AdminForgetEmailResponse>
@@ -218,11 +215,10 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<AdminForgetEmailResponse>, t: Throwable) {
-//                TODO("Not yet implemented")
+//
             }
         })
     }
-
 
     private val _adminForgetPassword = MutableLiveData<AdminConfirmPassResponse>()
     val adminForgetPasswordLiveData : LiveData<AdminConfirmPassResponse>
@@ -237,7 +233,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
                 _adminForgetPassword.postValue(response.body())
             }
             override fun onFailure(call: Call<AdminConfirmPassResponse>, t: Throwable) {
-//                TODO("Not yet implemented")
+//
             }
         })
     }
@@ -256,11 +252,10 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<GetPropertyDetailResponse>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
-
 
     private val _ViewParticularUserProperty = MutableLiveData<ViewParticularProperty>()
     val ViewParticularUserPropertyLiveData : LiveData<ViewParticularProperty>
@@ -294,7 +289,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             ) { _adminExploreProperty.postValue(response.body()) }
 
             override fun onFailure(call: Call<ExplorePropertyResponse>, t: Throwable) {
-//                TODO("Not yet implemented")
+//
             }
         })
     }
@@ -313,7 +308,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<AddFeatureResponse>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
@@ -332,7 +327,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<DeletePropertyResponse>, t: Throwable) {
-                TODO("Not yet implemented")
+
             }
         })
     }
@@ -355,9 +350,34 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
 
             }
         })
-
     }
 
 
 
+
+    private  val _searchResponse = MutableLiveData<SearchResponse>()
+    val searchLiveData  : LiveData<SearchResponse>
+        get() = _searchResponse
+
+
+    fun searchFun(searchRequest: SearchRequest) {
+        val result = request.searchService(searchRequest)
+        result.enqueue(object : Callback<SearchResponse?> {
+            override fun onResponse(
+                call: Call<SearchResponse?>,
+                response: Response<SearchResponse?>
+            ) {
+                _searchResponse.postValue(response.body())
+//                if (response.code() == 200) {
+//
+//                }
+            }
+
+            override fun onFailure(call: Call<SearchResponse?>, t: Throwable) {
+                Toast.makeText(context, t.message, Toast.LENGTH_SHORT).show()
+
+            }
+
+        })
+    }
 }

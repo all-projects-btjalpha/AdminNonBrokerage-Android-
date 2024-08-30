@@ -25,7 +25,6 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
     @Inject
     lateinit var mainViewModel: MainViewModel
 
-
     private val topUserExploreAdapter by lazy {
        TopUserExploreAdapter(onClick = {
            val action = TopUserFragmentDirections.actionTopUserFragmentToUserProfileFragment(it.uid)
@@ -41,8 +40,6 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
-
         mainViewModel.topUserExplore(LatestUserRequest("1"))
         mainViewModel.topUserExploreLiveData.observe(viewLifecycleOwner){
             topUserExploreAdapter.submitList(it.top_users)
@@ -56,6 +53,5 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
             layoutManager = GridLayoutManager(requireContext(), 2)
         }
     }
-
 
 }

@@ -21,6 +21,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExplor
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.userdetail.UserDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.DeleteUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.viewproperty.ViewPropertiesResponse
@@ -117,6 +119,12 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     val featuredPropertyLiveData : LiveData<AllFeatureResponse> get() = repo.featuredPropertyLiveData
     fun featuredPropertyVM(){
         repo.featuredProperty()
+    }
+
+    val searchLiveData : LiveData<SearchResponse>
+        get() = repo.searchLiveData
+    fun searchViewModel(body : SearchRequest){
+        repo.searchFun(body)
     }
 
 }

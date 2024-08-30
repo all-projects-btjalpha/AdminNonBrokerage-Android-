@@ -29,13 +29,14 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                   android:layout_marginStart="@dimen/_29sdp"
+                    android:layout_marginStart="@dimen/_29sdp"
                     android:fontFamily="@font/poppins_semibold"
                     android:textSize="@dimen/_12sdp"
                     android:text="Admin Real Estate" />
 
                 <ImageView
                     android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="@dimen/_10sdp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/notification"/>
@@ -52,7 +53,7 @@
                 android:layout_marginTop="@dimen/_20sdp"
                 android:paddingVertical="@dimen/_4sdp"
                 android:scrollbars="none"
-               android:layout_below="@id/rvToolbar">
+                android:layout_below="@id/rvToolbar">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -130,15 +131,26 @@
                 android:layout_height="wrap_content" />
 
 
-
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_weight="@integer/material_motion_duration_long_1"
+                android:layout_alignParentStart="true"
+                android:layout_below="@id/rv_featured_scroll"
+                android:fontFamily="@font/poppins_medium"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="Top Properties"
+                android:textColor="#252B5C"
+                android:textSize="@dimen/_15sdp" />
 
             <TextView
                 android:id="@+id/explore_property_list"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:layout_below="@id/rv_featured_scroll"
                 android:layout_marginTop="@dimen/_10sdp"
+                android:layout_below="@id/rv_featured_scroll"
                 android:layout_marginEnd="@dimen/_23sdp"
                 android:fontFamily="@font/poppins_medium"
                 android:text="explore"
@@ -154,7 +166,9 @@
                 android:scrollbars="none"
                 android:layout_below="@id/explore_property_list"
                 android:id="@+id/rvProperty"
+                android:orientation="horizontal"
                 android:layout_marginTop="@dimen/_10sdp"
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
@@ -165,37 +179,42 @@
 
 
 
-        <RelativeLayout
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:id="@+id/rl_top_location"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_weight="@integer/material_motion_duration_long_1"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Latest User Application"
-                android:textColor="#252B5C"
-                android:textSize="@dimen/_18sdp" />
+                android:text="Latest Application Users"
+                android:layout_marginTop="@dimen/_10sdp"
 
+                android:textColor="#252B5C"
+                android:textSize="@dimen/_15sdp" />
 
             <TextView
-                android:id="@+id/tv_top_location_explore"
+                android:id="@+id/tvLatestExplore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_23sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+
                 android:fontFamily="@font/poppins_medium"
                 android:text="explore"
-                android:textColor="#234F68"
-                android:textSize="@dimen/_12sdp" />
+                android:textColor="#234F68" />
 
 
-        </RelativeLayout>
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvLatestUser"
+            android:layout_marginTop="@dimen/_10sdp"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
@@ -211,6 +230,7 @@
                 android:layout_height="wrap_content"
                 android:text="Top Application Users"
                 android:textSize="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/poppins_medium"
                 android:textColor="#252B5C"
                 android:layout_marginStart="@dimen/_15sdp"/>
@@ -222,7 +242,9 @@
                 android:text="explore"
                 android:textColor="#234F68"
                 android:fontFamily="@font/poppins_medium"
-                android:layout_marginEnd="@dimen/_23sdp"/>
+                android:layout_marginEnd="@dimen/_23sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                />
 
 
         </LinearLayout>
@@ -231,7 +253,9 @@
             android:id="@+id/rvTopUser"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_20sdp"/>
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            />
 
 
 

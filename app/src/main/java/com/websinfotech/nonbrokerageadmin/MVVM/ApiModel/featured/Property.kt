@@ -3,7 +3,7 @@ package com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured
 data class Property(
     val address: String,
     val address2: Any,
-    val avg_rating: Int,
+    val avg_rating: Float,
     val balcony: String,
     val bathroom: String,
     val bedroom: String,

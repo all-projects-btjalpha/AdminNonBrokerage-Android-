@@ -77,7 +77,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
             if (it.status == "success") {
                 binding.tvDealerName.text = it.user.fullname
               //binding.tvDealerPhone.text = it.user.phone
-                Glide.with(requireContext()).load(image).placeholder(R.drawable.dealer_img).into(binding.ivDealerImg)
+                Glide.with(requireContext()).load(it.user.profileimg).placeholder(R.drawable.dealer_img).into(binding.ivDealerImg)
                 binding.propertyPoint.text = it.property_count.toString()
                 binding.propertyPoint.text = it.review_count.toString()
                 binding.tvTotal.text = it.property_count.toString()

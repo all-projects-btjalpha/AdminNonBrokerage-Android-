@@ -1,60 +1,109 @@
 package com.websinfotech.nonbrokerageadmin.Fragment
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.websinfotech.nonbrokerageadmin.Adapter.SearchItemAdapter
+import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.search.SearchRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
+import com.websinfotech.nonbrokerageadmin.databinding.FragmentSearchBinding
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+@AndroidEntryPoint
+class SearchFragment : BaseFragment<FragmentSearchBinding>() {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [SearchFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class SearchFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    @Inject
+    lateinit var mainViewModel: MainViewModel
+    private var searchKey =""
+    private val searchAdapter by lazy {
+        SearchItemAdapter(onclick = {
+            // val action =SearchFragmentDirections.actionSearchFragmentToPropertyDetailsFragment(it.property_id)
+            //findNavController().navigate(action)
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+        })
+    }
+
+
+//    override fun onCreateView(
+//        inflater: LayoutInflater, container: ViewGroup?,
+//        savedInstanceState: Bundle?
+//    ): View? {
+//        // Inflate the layout for this fragment
+//        return inflater.inflate(R.layout.fragment_search, container, false)
+//    }
+
+    override fun getFragmentBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?
+    ): FragmentSearchBinding = FragmentSearchBinding.inflate(layoutInflater)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+
+        searchApiCall(searchKey)
+        setAdapter()
+
+        binding.etSearchBar.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                searchApiCall( p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+
+            }
+        })
+        searchKey= binding.etSearchBar.text.toString()
+        binding.cvSearchFilter.setOnClickListener {
+            SearchFilterFragment(clickOnFilter = {
+                searchApiCall(it)
+            }).show(childFragmentManager, "")
+        }
+        searchAPIResponse()
+
+    }
+
+    private fun searchAPIResponse() {
+        mainViewModel.searchLiveData.observe(viewLifecycleOwner) { response ->
+
+            // Check if the response is null
+            if (response != null) {
+
+                if (response.status == "success") {
+                    searchAdapter.submitList(response.search_location_property.properties)
+                } else {
+                    // Handle other cases or errors here
+                }
+            } else {
+                // Handle the case where 'response' is null
+                // Maybe show a message to the user or log the issue
+            }
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_search, container, false)
+
+    private fun searchApiCall(text: String) {
+        mainViewModel.searchViewModel(SearchRequest("1",text))
+
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment SearchFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            SearchFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    private fun setAdapter() {
+     binding.rvSearchResult.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvSearchResult.adapter = searchAdapter
     }
+
+
 }

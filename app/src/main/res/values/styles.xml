@@ -10,4 +10,14 @@
         <item name="android:textSize">@dimen/_15sdp</item>
 
     </style>
+
+    <style name="greenButton">
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:background">@drawable/background_green_btn</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:layout_height">@dimen/_50sdp</item>
+        <item name="android:gravity">center</item>
+    </style>
 </resources>

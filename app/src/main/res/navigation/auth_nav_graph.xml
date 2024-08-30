@@ -107,6 +107,9 @@
         <action
             android:id="@+id/action_propertyDetailsFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_propertyDetailsFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment" />
     </fragment>
     <fragment
         android:id="@+id/forgetPassword1Fragment"
@@ -134,6 +137,9 @@
         <action
             android:id="@+id/action_explorePropertyFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_explorePropertyFragment_to_propertyDetailsFragment"
+            app:destination="@id/propertyDetailsFragment" />
     </fragment>
     <fragment
         android:id="@+id/profileFragment"
@@ -153,5 +159,14 @@
         <action
             android:id="@+id/action_featuredPropertiesFragment2_to_searchFragment"
             app:destination="@id/searchFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/reviewFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.ReviewFragment"
+        android:label="fragment_review"
+        tools:layout="@layout/fragment_review" >
+        <argument
+            android:name="propertyId"
+            app:argType="string" />
     </fragment>
 </navigation>
