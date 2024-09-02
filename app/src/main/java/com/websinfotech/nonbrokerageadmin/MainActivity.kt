@@ -44,7 +44,12 @@ class MainActivity : AppCompatActivity() {
 
         viewModel.homePageadmin()
         viewModel.adminHomePageModelLiveData.observe(this) {
-            uid = it.properties[0].uid.toString()
+            try {
+                uid = it.properties[0].uid.toString()
+            }catch (e:Exception){
+
+            }
+
         }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -94,7 +99,6 @@ class MainActivity : AppCompatActivity() {
                 navController.navigate(R.id.profileFragment,bundle)
             }
         }
-
     }
 
     fun outlineOthers(safeIcon:Int) {

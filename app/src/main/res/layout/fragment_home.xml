@@ -108,7 +108,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:text="Featured Estates"
                     android:textColor="#252B5C"
-                    android:textSize="@dimen/_18sdp" />
+                    android:textSize="@dimen/_18sdp"/>
 
 
                 <TextView
@@ -144,7 +144,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:text="Top Properties"
                 android:textColor="#252B5C"
-                android:textSize="@dimen/_15sdp" />
+                android:textSize="@dimen/_18sdp" />
 
             <TextView
                 android:id="@+id/explore_property_list"
@@ -159,21 +159,14 @@
                 android:textColor="#234F68"/>
 
 
-
-
-
-
-
             <androidx.recyclerview.widget.RecyclerView
                 android:scrollbars="none"
                 android:layout_below="@id/explore_property_list"
                 android:id="@+id/rvProperty"
                 android:orientation="horizontal"
                 android:layout_marginTop="@dimen/_10sdp"
-
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
-
 
         </RelativeLayout>
 
@@ -186,7 +179,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -197,7 +189,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
 
                 android:textColor="#252B5C"
-                android:textSize="@dimen/_15sdp" />
+                android:textSize="@dimen/_18sdp" />
 
             <TextView
                 android:id="@+id/tvLatestExplore"
@@ -205,7 +197,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_23sdp"
                 android:layout_marginTop="@dimen/_10sdp"
-
                 android:fontFamily="@font/poppins_medium"
                 android:text="explore"
                 android:textColor="#234F68" />
@@ -225,16 +216,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:layout_height="wrap_content"
                 android:text="Top Application Users"
-                android:textSize="@dimen/_15sdp"
+                android:textColor="#252B5C"
+                android:textSize="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:fontFamily="@font/poppins_medium"
-                android:textColor="#252B5C"
+
                 android:layout_marginStart="@dimen/_15sdp"/>
 
             <TextView
@@ -248,9 +239,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 />
 
-
         </LinearLayout>
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTopUser"
             android:layout_width="match_parent"
@@ -258,9 +247,6 @@
             android:layout_marginBottom="@dimen/_20sdp"
             android:layout_marginTop="@dimen/_10sdp"
             />
-
     </LinearLayout>
-
-
 
 </androidx.core.widget.NestedScrollView>

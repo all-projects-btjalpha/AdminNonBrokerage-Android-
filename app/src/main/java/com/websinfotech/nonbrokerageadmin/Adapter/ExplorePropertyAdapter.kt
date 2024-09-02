@@ -16,15 +16,20 @@ class ExplorePropertyAdapter (val onSearchClick:(Property)->Unit): ListAdapter<P
     inner class MyViewHolder(val binding: LayoutItemPropertyBinding): RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: Property) {
-            binding.buildingName.text = item.pr_name
-            binding.buildingLocation.text = item.address
-            binding.tvLocationState.text = item.state
-            binding.ratingTv.text= item.avg_rating.toString()
+
             // Handle clicks on the root view
             binding.root.setOnClickListener {
                 onSearchClick(item)// Now this matches the expected type
             }
             try {
+                binding.buildingName.text = item.pr_name
+                binding.tvLocationCity.text = item.address
+                binding.tvLocationState.text = item.state
+                binding.ratingTv.text= item.avg_rating.toString()
+                binding.tvLocationCity.text = item.city.toString()
+                binding.ratingTv.text = item.avg_rating.toString()
+
+
                 Glide.with(binding.root.context).load(item.property_images[0]).placeholder(R.drawable.user_img).into(binding.buildingImage)
 //                Glide.with(binding.root.context)
 //                    .load(item.profileimg)

@@ -1,69 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/white"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
     tools:context=".Fragment.ExplorePropertyFragment">
 
-    <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/back___solid"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:visibility="gone"
-        android:layout_marginStart="@dimen/_10sdp"/>
+
+
 
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
+        android:orientation="vertical"
+        android:background="@color/white"
         >
 
-        <ImageView
+        <include
             android:id="@+id/img_back_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_15sdp"
-            android:layout_marginTop="@dimen/_25sdp"
-            android:background="@drawable/chevronback"
-            android:elevation="@dimen/_1sdp"
-            android:padding="@dimen/_13sdp"
-            android:layout_gravity="center"
-            android:src="@drawable/chevron"
-            android:layout_marginBottom="8sp"/>
+            layout="@layout/common_toolbar"
+            />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="70dp"
-            android:layout_marginTop="@dimen/_25sdp"
-            android:layout_marginLeft="@dimen/_15sdp"
-            android:textSize="14sp"
-            android:elevation="@dimen/_1sdp"
-            android:layout_gravity="center"
-            android:padding="@dimen/_13sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:fontFamily="@font/poppins_medium"
             android:text="Top Properties"
-            android:textColor="@color/Darkblue"
-            android:textStyle="bold"
-            android:layout_marginBottom="8sp"/>
+            android:textSize="@dimen/_24sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find the best recommendations place to live"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:fontFamily="@font/poppins"
+            />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_top_explore_properties"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            />
     </LinearLayout>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Find the best recommendations place to live"
-        android:layout_marginStart="@dimen/_15sdp"
-        android:textColor="#252B5C"
-        android:layout_marginTop="@dimen/_30sdp"
-        android:fontFamily="@font/poppins"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_top_explore_properties"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-</LinearLayout>
+</ScrollView>

@@ -663,11 +663,13 @@
         <TextView
             style="@style/propertyDetailsTextStyle"
             android:text="Location"
+            android:visibility="gone"
             android:layout_marginLeft="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_10sdp"/>
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_map"
             android:layout_width="match_parent"
+            android:visibility="gone"
             android:layout_height="@dimen/_200sdp"
             android:layout_marginStart="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_15sdp"
@@ -677,7 +679,8 @@
             <com.google.android.gms.maps.MapView
                 android:id="@+id/map_view"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+              />
         </androidx.cardview.widget.CardView>
 
 
@@ -775,20 +778,20 @@
                 android:text="Disapprove"/>
 
         </LinearLayout>
+
         <TextView
             android:id="@+id/tv_mark_feature"
             android:layout_width="@dimen/_132sdp"
-            android:layout_height="@dimen/_50sdp"
-            android:textSize="15dp"
+            android:layout_height="63dp"
+            android:layout_gravity="center"
             android:layout_marginLeft="@dimen/_3sdp"
             android:layout_marginTop="@dimen/_15sdp"
-            android:layout_gravity="center"
-            android:textStyle="bold"
-            android:gravity="center"
             android:background="@drawable/signupback"
-            android:textColor="@color/white"
+            android:gravity="center"
             android:text="Mark Feature"
-            />
+            android:textColor="@color/white"
+            android:textSize="15dp"
+            android:textStyle="bold" />
         <TextView
             android:id="@+id/tv_delete_feature"
             android:layout_width="@dimen/_272sdp"
@@ -852,6 +855,5 @@
             android:visibility="invisible"
             android:layout_marginBottom="@dimen/_100sdp"/>
     </LinearLayout>
-
 
 </ScrollView>

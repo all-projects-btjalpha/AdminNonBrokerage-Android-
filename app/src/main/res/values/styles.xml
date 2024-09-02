@@ -11,6 +11,15 @@
 
     </style>
 
+    <style name="likeButton">
+        <item name="android:layout_width">@dimen/_24sdp</item>
+        <item name="android:layout_height">@dimen/_24sdp</item>
+        <item name="android:src">@drawable/like_heart</item>
+        <item name="android:scaleType">fitXY</item>
+        <item name="android:layout_margin">@dimen/_10sdp</item>
+        <item name="android:contentDescription">like_icon</item>
+    </style>
+
     <style name="greenButton">
         <item name="android:fontFamily">@font/poppins_bold</item>
         <item name="android:background">@drawable/background_green_btn</item>

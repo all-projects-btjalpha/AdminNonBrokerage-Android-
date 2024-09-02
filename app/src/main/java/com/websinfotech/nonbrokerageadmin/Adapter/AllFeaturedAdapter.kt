@@ -14,7 +14,7 @@ class AllFeaturedAdapter(val onFavoriteClick : (Property) -> Unit, val onPropert
         fun bind(model: Property) {
             Glide.with(binding.root.context).load(model.images[0]).into(binding.buildingImage)
             binding.propertyName.text = model.pr_name
-            binding.address.text = model.address
+            binding.addressCity.text = model.address
             binding.priceTv.text = ("₹ " + model.price)
             binding.propertyCategory.text = model.category
             binding.heartIcon.setOnClickListener {
@@ -30,11 +30,9 @@ class AllFeaturedAdapter(val onFavoriteClick : (Property) -> Unit, val onPropert
         return  MyViewHolder(LayoutFeaturedEstatesBinding.inflate(LayoutInflater.from(parent.context),parent,false))
     }
 
-
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.bind(getItem(position))
     }
-
 
     object Diff : DiffUtil.ItemCallback<Property>() {
         override fun areItemsTheSame(oldItem: Property, newItem: Property): Boolean {
@@ -45,6 +43,5 @@ class AllFeaturedAdapter(val onFavoriteClick : (Property) -> Unit, val onPropert
             return oldItem == newItem
         }
     }
-
 
 }

@@ -23,12 +23,21 @@ class PropertyListingAdapter(val onClick : (AdminHomePageModel.Property) -> Unit
             itemView.setOnClickListener {
                 onClick(item)
             }
-            if(item.status.toInt() == 1) {
-                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_active))
+//            if(item.status.toInt() == 1) {
+//                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_active))
+//            }
+//            else {
+//                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_deactive))
+//            }
+
+            try {
+                binding.tvLocationState.text = item.state.toString()
+                binding.tvLocationCity.text = item.city.toString()
+                binding.ratingTv.text =item.rating_count.toString()
+            }catch (e:Exception){
+                //
             }
-            else {
-                binding.cvBuildingBg.setCardBackgroundColor(ContextCompat.getColor(binding.root.context,R.color.building_deactive))
-            }
+
 
             if(item.images.size >= 4) {
                 Glide.with(binding.root.context).load(item.images[0]).into(binding.buildingImage)
@@ -38,7 +47,7 @@ class PropertyListingAdapter(val onClick : (AdminHomePageModel.Property) -> Unit
                 binding.buildingName.text = item.pr_name
             }
             if(item.address.isNotEmpty()) {
-                binding.buildingLocation.text = item.address
+                binding.tvLocationCity.text = item.address
             }
 
         }

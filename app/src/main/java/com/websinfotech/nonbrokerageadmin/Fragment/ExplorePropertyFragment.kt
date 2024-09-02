@@ -39,7 +39,7 @@ class ExplorePropertyFragment : BaseFragment<FragmentExplorePropertyBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.imgBackBtn.setOnClickListener {
+        binding.imgBackBtn.toolbarBack.setOnClickListener {
             findNavController().navigate(R.id.action_explorePropertyFragment_to_homeFragment)
         }
 

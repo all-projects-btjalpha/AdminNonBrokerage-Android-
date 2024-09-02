@@ -3,24 +3,25 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginEnd="@dimen/_15sdp"
+    android:layout_margin="@dimen/_5sdp"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/user_image"
         android:layout_width="@dimen/_50sdp"
         android:layout_height="@dimen/_50sdp"
-        android:src="@drawable/cody"
         app:civ_border_color="#F5F4F8"
-        app:civ_border_width="@dimen/_4sdp"/>
+        android:src="@drawable/dealer_img"
+        app:civ_border_width="@dimen/_3sdp"/>
 
     <TextView
         android:id="@+id/tv_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="serif-monospace"
-        android:text="Amanda"
+        android:fontFamily="@font/poppins_medium"
+        android:maxLength="8"
+        android:maxLines="1"
         android:textSize="@dimen/_8sdp" />
 
 </LinearLayout>

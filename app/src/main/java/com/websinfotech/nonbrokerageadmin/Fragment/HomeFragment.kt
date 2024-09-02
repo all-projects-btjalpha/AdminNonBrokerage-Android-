@@ -106,7 +106,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
         }
 
-
         binding.explorePropertyList.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_explorePropertyFragment)
         }

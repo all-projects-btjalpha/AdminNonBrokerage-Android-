@@ -11,6 +11,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.navigation.ui.navigateUp
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -40,6 +41,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
     @Inject
     lateinit var viewModel: MainViewModel
     private var phone_number: String? = null
+    private var Featuredtext : String?=null
     private val envFacilityAdapter by lazy {
         EnvFacilityAdapter()
     }
@@ -97,8 +99,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.viewAllReview.visibility = View.VISIBLE
                 reviewLayoutAdapter.submitList(reviews)
             }
-
-
 
             isDataLoaded = true
             if (this::googleMap.isInitialized) {
@@ -185,13 +185,19 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                     val intent = Intent(Intent.ACTION_VIEW)
                     intent.data = Uri.parse(url)
                     startActivity(intent)
-
                 }
-
                 if (data.property_details.featured == "Yes") {
-                    binding.tvMarkFeature.text = "Unfeature"
+                    binding.tvMarkFeature.visibility = View.GONE
+                    binding.tvDeleteFeature.visibility = View.VISIBLE
+                    binding.tvDeleteFeature.text = "Delete Property"
+                    binding.tvDeleteFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
+                } else {
+                    binding.tvMarkFeature.visibility = View.VISIBLE
+                    binding.tvDeleteFeature.visibility = View.GONE
+                    binding.tvMarkFeature.text = "Mark Feature"
                     binding.tvMarkFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
                 }
+
 
                 binding.viewAllReview.setOnClickListener {
                     val action =
@@ -211,10 +217,10 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.tvApprove.visibility = View.VISIBLE
             }
             if (data.property_details.status=="1"){
+
                 binding.tvDisapprove.visibility=View.VISIBLE
                 binding.tvApprove.visibility = View.GONE
             }
-
 
 
             // Open WhatsApp
@@ -247,50 +253,47 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
             binding.tvDeleteFeature.setOnClickListener {
                 viewModel.deleteProperty(DeletePropertyRequest(args.propertyId))
-                viewModel.deletePropertyLiveData.observe(viewLifecycleOwner){
-                    if (it.status=="success"){
-                        showErrorSnackBar("Deleted Successfully",false)
+                viewModel.deletePropertyLiveData.observe(viewLifecycleOwner) { response ->
+                    if (response.status == "success") {
+                        showErrorSnackBar("Deleted Successfully", false)
                         findNavController().navigateUp()
                     }
                 }
             }
 
+            binding.tvMarkFeature.setOnClickListener {
+                val newFeatureStatus = if (binding.tvMarkFeature.text == "Mark Feature") "Yes" else "No"
+
+                viewModel.adminAddFeature(AddFeatureRename(newFeatureStatus, args.propertyId))
+                viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
+                    if (response.status == "success") {
+                        binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeature" else "Mark Feature"
+                        showErrorSnackBar(response.msg.toString(),false)
+                        val backgroundDrawable = if (newFeatureStatus == "Yes") {
+                            ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
+                        } else {
+                            ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background) // Use a different drawable if needed
+                        }
+                        binding.tvMarkFeature.background = backgroundDrawable
+                        showErrorSnackBar("Property ${if (newFeatureStatus == "Yes") "featured" else "unfeatured"} successfully", false)
+                    }
+                }
+            }
         }
 
         viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
-            if(it.status == "success") {
-                showErrorSnackBar("Status Changes successfully",false)
-                loader.dismiss()
+            if (it.status == "success") {
+                // Update the flagStatus based on the response or pass the new status if available
+                flagStatus = if (flagStatus == "1") "0" else "1"
                 showButtons(flagStatus)
+                loader.dismiss()
+                showErrorSnackBar("Status changed successfully", false)
+            } else {
+                // Handle error case
+                loader.dismiss()
+                showErrorSnackBar("Failed to change status", true)
             }
         }
-
-
-        binding.tvMarkFeature.setOnClickListener {
-
-            val newFeatureStatus = if (binding.tvMarkFeature.text == "Mark Feature") "Yes" else "No"
-
-            // Update the property feature status
-            Log.d("MarkFeatureProperty",args.propertyId)
-            viewModel.adminAddFeature(AddFeatureRename( newFeatureStatus,args.propertyId))
-            viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
-                Log.d("responseOfFeature",response.msg.toString())
-                if (response.status == "success") {
-                    binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeature" else "Mark Feature"
-                    showErrorSnackBar("Property featured successfully",false)
-                    val backgroundDrawable = if (newFeatureStatus == "Yes") {
-                        ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
-
-                    } else {
-                        ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
-                    }
-                    binding.tvMarkFeature.background = backgroundDrawable
-                }
-            }
-
-        }
-
-
 
     }
 
@@ -305,6 +308,17 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
     private fun showButtons(flagStatus: String) {
         //
+
+        when (flagStatus) {
+            "1" -> {
+                binding.tvDisapprove.visibility = View.GONE
+                binding.tvApprove.visibility = View.VISIBLE
+            }
+            "0" -> {
+                binding.tvDisapprove.visibility = View.VISIBLE
+                binding.tvApprove.visibility = View.GONE
+            }
+        }
 
     }
 
@@ -335,25 +349,21 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
             googleMap.addMarker(MarkerOptions().position(location).title("Property Location"))
 
-
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, zoomLevel))
         } else {
             Log.e("DetailFullFragment", "Error updating map: Latitude or Longitude is null")
         }
     }
-
     private fun setReviewAdapter() {
         binding.rvReview.apply {
             adapter = reviewLayoutAdapter
             layoutManager = LinearLayoutManager(requireContext())
         }
     }
-
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
         updateMap()
     }
-
     override fun onResume() {
         super.onResume()
         binding.mapView.onResume()
