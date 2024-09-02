@@ -93,10 +93,11 @@ class MainActivity : AppCompatActivity() {
 
         binding.profileIcon.setOnClickListener {
             if (navController.currentDestination?.id != R.id.profileFragment) {
-                val bundle = Bundle().apply {
-                    putString("id", uid.toString()) // Use the same name as defined in the navigation graph
-                }
-                navController.navigate(R.id.profileFragment,bundle)
+//                val bundle = Bundle().apply {
+//                    putString("id", uid.toString()) // Use the same name as defined in the navigation graph
+//                }
+//                navController.navigate(R.id.profileFragment,bundle)
+                navController.navigate(R.id.profileFragment)
             }
         }
     }

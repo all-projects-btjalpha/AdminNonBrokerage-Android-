@@ -46,6 +46,7 @@
                     <ImageView
                         style="@style/likeButton"
                         android:id="@+id/iv_heart_icon"
+                        android:visibility="gone"
                         android:layout_alignParentEnd="true"
                         android:contentDescription="like_icon"/>
 

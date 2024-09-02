@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="@dimen/_210sdp"
     android:layout_gravity="center"
     android:gravity="center"
     xmlns:app="http://schemas.android.com/apk/res-auto">
@@ -62,9 +62,42 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
                 android:textColor="#252B5C"
+
                 android:fontFamily="@font/poppins_medium"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:text="Wings Tower" />
+
+
+
+            <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_gravity="start"
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+
+                <ImageView
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:id="@+id/star_icon"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:scaleType="centerInside"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/starr" />
+
+                <TextView
+                    android:id="@+id/rating"
+                    android:layout_width="0dp"
+                    android:layout_weight="@integer/material_motion_duration_long_1"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_toEndOf="@id/location_icon"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Jakarta, Indonesia"
+                    android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
 
 
             <LinearLayout
@@ -78,10 +111,11 @@
                 <ImageView
                     android:layout_marginStart="@dimen/_2sdp"
                     android:id="@+id/location_icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
                     android:scaleType="centerInside"
-                    android:src="@drawable/location_icon" />
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/location_iconn" />
 
                 <TextView
                     android:id="@+id/building_location"
@@ -89,11 +123,12 @@
                     android:layout_weight="@integer/material_motion_duration_long_1"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+
                     android:layout_toEndOf="@id/location_icon"
                     android:fontFamily="@font/poppins_medium"
                     android:text="Jakarta, Indonesia"
-                    android:textSize="@dimen/_5sdp" />
+                    android:textSize="@dimen/_10sdp" />
             </LinearLayout>
 
 

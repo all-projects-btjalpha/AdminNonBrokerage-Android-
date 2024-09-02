@@ -24,6 +24,13 @@ class PropertyOptionsAdapter(private val onClick: (ViewParticularProperty.Proper
                     .into(binding.buildingImage)
             }
 
+            try {
+                binding.buildingLocation.text = property.address.toString()
+                binding.rating.text = property.avg_rating.toString()
+            }catch (e:Exception){
+
+            }
+
             itemView.setOnClickListener {
                 onClick(property)
             }

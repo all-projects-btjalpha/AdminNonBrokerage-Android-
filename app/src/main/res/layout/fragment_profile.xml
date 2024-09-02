@@ -6,6 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
     android:orientation="vertical"
+
     tools:context=".Fragment.ProfileFragment">
 
     <LinearLayout
@@ -190,7 +191,9 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvProfileProperties"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="@dimen/_20sdp"/>
 
     </LinearLayout>
 

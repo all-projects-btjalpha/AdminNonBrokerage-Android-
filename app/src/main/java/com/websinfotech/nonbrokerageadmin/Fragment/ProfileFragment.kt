@@ -19,7 +19,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
-
+    lateinit var id :String
 
     @Inject
     lateinit var mainViewModel: MainViewModel
@@ -45,24 +45,27 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val id = arguments?.getString("id") ?: "null"
 
+        try {
+         id= arguments?.getString("id") ?: "null"
+        }catch (e:Exception){
 
+        }
 
 
 //        binding.ivEditProfile.setOnClickListener {
 //            findNavController().navigateUp()
 //        }
-        mainViewModel.getUserProfile(DeleteUserRequest(id))
-        mainViewModel.getUserProfileLiveData.observe(viewLifecycleOwner) {
-            if (it.status == "success") {
-                binding.tvUserName.text = it.user.fullname
-                Glide.with(requireContext()).load(it.user.profileimg).placeholder(R.drawable.dealer_img).into(binding.profileImage)
-                binding.tvproperties.text = it.property_count.toString()
-                binding.tvreview.text = it.review_count.toString()
-                binding.tvTotal.text = it.property_count.toString()
-            }
-        }
+//        mainViewModel.getUserProfile(DeleteUserRequest(id.toString()))
+//        mainViewModel.getUserProfileLiveData.observe(viewLifecycleOwner) {
+//            if (it.status == "success") {
+//                binding.tvUserName.text = it.user.fullname
+//                Glide.with(requireContext()).load(it.user.profileimg).placeholder(R.drawable.dealer_img).into(binding.profileImage)
+//                binding.tvproperties.text = it.property_count.toString()
+//                binding.tvreview.text = it.review_count.toString()
+//                binding.tvTotal.text = it.property_count.toString()
+//            }
+//        }
 
 
         setAdapterProperty();

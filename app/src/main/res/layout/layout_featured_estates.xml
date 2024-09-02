@@ -40,6 +40,7 @@
                     <ImageView
                         style="@style/likeButton"
                         android:id="@+id/heart_icon"
+                        android:visibility="gone"
                         android:scaleType="fitXY"/>
 
                     <androidx.cardview.widget.CardView

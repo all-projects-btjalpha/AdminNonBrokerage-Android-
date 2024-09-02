@@ -118,7 +118,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             featuredAdapter.submitList(it.featured_properties)
         }
 
-
         homeFilterOptionsAdapter.submitList(homeFilterList)
 
 
