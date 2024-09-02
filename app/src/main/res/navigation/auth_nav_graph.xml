@@ -168,5 +168,8 @@
         <argument
             android:name="propertyId"
             app:argType="string" />
+        <argument
+            android:name="uid"
+            app:argType="string" />
     </fragment>
 </navigation>

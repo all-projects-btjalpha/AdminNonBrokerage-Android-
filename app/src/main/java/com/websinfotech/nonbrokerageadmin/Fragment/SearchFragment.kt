@@ -24,6 +24,8 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>() {
     @Inject
     lateinit var mainViewModel: MainViewModel
     private var searchKey =""
+    private var bottomSheet: SearchFilterFragment? = null
+    private var isBottomSheetShowing = false
     private val searchAdapter by lazy {
         SearchItemAdapter(onclick = {
             // val action =SearchFragmentDirections.actionSearchFragmentToPropertyDetailsFragment(it.property_id)
@@ -67,11 +69,22 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>() {
             }
         })
         searchKey= binding.etSearchBar.text.toString()
+        // Assuming this is within your Fragment or Activity
         binding.cvSearchFilter.setOnClickListener {
-            SearchFilterFragment(clickOnFilter = {
-                searchApiCall(it)
-            }).show(childFragmentManager, "")
+            if (isBottomSheetShowing) {
+                // Dismiss the BottomSheet
+                bottomSheet?.dismiss()
+                isBottomSheetShowing = false
+            } else {
+                // Show the BottomSheet
+                bottomSheet = SearchFilterFragment(clickOnFilter = {
+                    searchApiCall(it)
+                })
+                bottomSheet?.show(childFragmentManager, SearchFilterFragment::class.java.simpleName)
+                isBottomSheetShowing = true
+            }
         }
+
         searchAPIResponse()
 
     }

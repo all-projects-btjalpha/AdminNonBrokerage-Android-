@@ -91,7 +91,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_margin="@dimen/_8sdp"
+                    android:layout_margin="@dimen/_10sdp"
                     app:cardCornerRadius="@dimen/_35sdp"
                     app:cardElevation="0dp">
 
@@ -202,7 +202,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_15sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_15sdp"
             android:layout_marginRight="@dimen/_15sdp"
             android:orientation="horizontal">
@@ -231,8 +231,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_15sdp"
-            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginRight="@dimen/_15sdp"
             android:orientation="horizontal">
 
@@ -310,6 +310,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
+                android:layout_marginLeft="@dimen/_15sdp"
                 android:orientation="horizontal"
                 android:padding="@dimen/_10sdp">
 
@@ -359,7 +360,8 @@
         <TextView
             style="@style/propertyDetailsTextStyle"
             android:text="Location &amp; Public Facilities"
-            android:layout_marginTop="@dimen/_10sdp"/>
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginLeft="@dimen/_10sdp"/>
 
 
         <HorizontalScrollView
@@ -370,8 +372,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/_5sdp"
-                android:layout_marginTop="@dimen/_10sdp">
+                android:layout_marginLeft="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_15sdp">
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="@dimen/_120sdp"
@@ -511,11 +513,13 @@
         <TextView
             style="@style/propertyDetailsTextStyle"
             android:text="Property category"
-            android:layout_marginTop="@dimen/_10sdp"/>
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginLeft="@dimen/_10sdp"/>
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_env_facilities"
@@ -530,12 +534,15 @@
         <TextView
             style="@style/propertyDetailsTextStyle"
             android:text="Address Line 1"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:orientation="horizontal">
 
             <ImageView
@@ -571,12 +578,15 @@
         </LinearLayout>
         <TextView
             style="@style/propertyDetailsTextStyle"
-            android:text="Address Line 2" />
+            android:text="Address Line 2"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:orientation="horizontal">
 
             <ImageView
@@ -613,13 +623,16 @@
 
         <TextView
             style="@style/propertyDetailsTextStyle"
-            android:text="House facing direction" />
+            android:text="House facing direction"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_10sdp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/_10sdp">
 
 
             <LinearLayout
@@ -649,13 +662,15 @@
 
         <TextView
             style="@style/propertyDetailsTextStyle"
-            android:text="Location" />
+            android:text="Location"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"/>
         <androidx.cardview.widget.CardView
             android:id="@+id/cv_map"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_200sdp"
             android:layout_marginStart="@dimen/_10sdp"
-            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_15sdp"
             android:layout_marginEnd="@dimen/_10sdp"
             app:cardCornerRadius="@dimen/_30sdp">
 
@@ -670,7 +685,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_15sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_15sdp"
             android:text="Cost of Living"
             android:textSize="@dimen/_16sdp"
@@ -683,8 +698,8 @@
             android:layout_height="wrap_content"
             app:cardBackgroundColor="#F5F4F8"
             app:cardElevation="0dp"
-            android:layout_marginHorizontal="@dimen/_15sdp"
-            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             app:cardCornerRadius="@dimen/_15sdp">
 
             <LinearLayout
@@ -730,7 +745,7 @@
             android:layout_marginTop="@dimen/_20sdp"
             android:weightSum="2"
             android:gravity="center"
-            android:layout_marginHorizontal="@dimen/_13sdp"
+            android:layout_marginHorizontal="@dimen/_10sdp"
             android:orientation="horizontal">
 
             <TextView
@@ -794,7 +809,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/_15sdp"
+            android:layout_marginLeft="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_15sdp"
             android:layout_marginRight="@dimen/_15sdp"
             android:orientation="horizontal">
@@ -803,6 +818,7 @@
                 style="@style/propertyDetailsTextStyle"
                 android:text="Reviews"
                 android:layout_weight="@integer/material_motion_duration_long_1"
+
                 />
 
             <ImageView
@@ -832,7 +848,9 @@
             android:text="View All"
             android:textColor="@color/textAcc"
             android:textSize="@dimen/_16sdp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:visibility="invisible"
+            android:layout_marginBottom="@dimen/_100sdp"/>
     </LinearLayout>
 
 

@@ -57,8 +57,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
         ReviewLayoutAdapter()
     }
 
-
-
     var listImages: MutableMap<ImageView, String> = mutableMapOf()
     override fun getFragmentBinding(
         inflater: LayoutInflater,
@@ -83,7 +81,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
         setenvFacilityAdapter()
         setReviewAdapter()
 
-        binding.viewAllReview.visibility = View.INVISIBLE
+
 
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
             if (data.property_details == null) {
@@ -100,14 +98,12 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 reviewLayoutAdapter.submitList(reviews)
             }
 
-            binding.viewAllReview.visibility = View.VISIBLE
+
 
             isDataLoaded = true
             if (this::googleMap.isInitialized) {
                 updateMap()
             }
-//            reviewLayoutAdapter.submitList(reviews)
-//            val images = data.property_details.property_images ?: emptyList()
 
             phone_number = data.property_details.phone_number
 
@@ -157,8 +153,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 }
             }
 
-
-
             binding.editReview.setOnClickListener {
 //                val action =
 //                    DetailFullFragmentDirections.actionDetailFullFragmentToALLReviewFragment(args.propertyId)
@@ -166,7 +160,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
             }
 
             val propertyDetails = data.property_details
-
             try {
                 binding.propertyCategory.text = propertyDetails.category
                 binding.buildingName.text = propertyDetails.pr_name
@@ -183,6 +176,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.pricePermonth.text = "₹" +" "+propertyDetails.price.toString()
                 binding.locationTv.text = propertyDetails.city_name+" "+propertyDetails.state_name.toString() +" "+ propertyDetails.pincode.toString()
                 binding.monthlyTv.text = " "+propertyDetails.plan_type.toString()
+                latitude = propertyDetails.lats.toDouble()
+                longitude = propertyDetails.longs.toDouble()
+
 
                 binding.openWhatsapp.setOnClickListener {
                     val url = "https://api.whatsapp.com/send?phone=$phone_number"
@@ -192,11 +188,20 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
                 }
 
+                if (data.property_details.featured == "Yes") {
+                    binding.tvMarkFeature.text = "Unfeature"
+                    binding.tvMarkFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
+                }
+
+                binding.viewAllReview.setOnClickListener {
+                    val action =
+                        PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(args.propertyId,data.property_details.uid)
+                    findNavController().navigate(action)
+                }
 
             }catch (e : Exception){
 
             }
-
             // Handle user details
             binding.tvOwnerName.text = data.user_details.fullname ?: "User Name"
 
@@ -205,14 +210,13 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.tvDisapprove.visibility = View.GONE
                 binding.tvApprove.visibility = View.VISIBLE
             }
-
-
-            if (data.property_details.featured == "Yes") {
-                binding.tvMarkFeature.text = "Unfeature"
-                binding.tvMarkFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
-
-
+            if (data.property_details.status=="1"){
+                binding.tvDisapprove.visibility=View.VISIBLE
+                binding.tvApprove.visibility = View.GONE
             }
+
+
+
             // Open WhatsApp
             binding.openWhatsapp.setOnClickListener {
                 val url = "https://api.whatsapp.com/send?phone=$phone_number"
@@ -227,12 +231,10 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.cvEditProperty.visibility = View.VISIBLE
             }
 
-
             binding.tvApprove.setOnClickListener {
                 loader.show()
                 flagStatus = "1"
                 viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(flagStatus, args.propertyId))
-
             }
             flagStatus = data.property_details.status
             showButtons(flagStatus)
@@ -265,15 +267,17 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
 
         binding.tvMarkFeature.setOnClickListener {
-            // Determine the new status based on the current text of tvMarkFeature
+
             val newFeatureStatus = if (binding.tvMarkFeature.text == "Mark Feature") "Yes" else "No"
 
             // Update the property feature status
-            viewModel.adminAddFeature(AddFeatureRename(args.propertyId, newFeatureStatus))
+            Log.d("MarkFeatureProperty",args.propertyId)
+            viewModel.adminAddFeature(AddFeatureRename( newFeatureStatus,args.propertyId))
             viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
+                Log.d("responseOfFeature",response.msg.toString())
                 if (response.status == "success") {
-                    // Update the text permanently and change the background
                     binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeature" else "Mark Feature"
+                    showErrorSnackBar("Property featured successfully",false)
                     val backgroundDrawable = if (newFeatureStatus == "Yes") {
                         ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
 
@@ -286,11 +290,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
         }
 
-        binding.viewAllReview.setOnClickListener {
-            val action =
-                PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(args.propertyId)
-            findNavController().navigate(action)
-        }
+
 
     }
 
