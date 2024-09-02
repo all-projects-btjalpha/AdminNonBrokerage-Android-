@@ -217,11 +217,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.tvApprove.visibility = View.VISIBLE
             }
             if (data.property_details.status=="1"){
-
                 binding.tvDisapprove.visibility=View.VISIBLE
                 binding.tvApprove.visibility = View.GONE
             }
-
 
             // Open WhatsApp
             binding.openWhatsapp.setOnClickListener {
@@ -280,7 +278,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 }
             }
         }
-
         viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
             if (it.status == "success") {
                 // Update the flagStatus based on the response or pass the new status if available
@@ -294,7 +291,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 showErrorSnackBar("Failed to change status", true)
             }
         }
-
     }
 
     private fun setenvFacilityAdapter() {
@@ -308,7 +304,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
     private fun showButtons(flagStatus: String) {
         //
-
         when (flagStatus) {
             "1" -> {
                 binding.tvDisapprove.visibility = View.GONE
@@ -319,7 +314,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.tvApprove.visibility = View.GONE
             }
         }
-
     }
 
     fun swapImages(imageView1: ImageView, imageView2: ImageView) {
