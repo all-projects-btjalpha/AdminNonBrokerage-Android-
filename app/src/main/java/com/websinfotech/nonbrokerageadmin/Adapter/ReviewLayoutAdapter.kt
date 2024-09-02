@@ -26,7 +26,6 @@ class ReviewLayoutAdapter : ListAdapter<GetPropertyDetailResponse.Review, Review
             }
 
             binding.tvTime.text = model.review_date?.let { formatDateTime(it) } ?: "Date not available"
-//            binding.tvTime.text = model.reviewDate.toString()
             binding.tvUserName.text = model.fullname.toString()
         }
     }
