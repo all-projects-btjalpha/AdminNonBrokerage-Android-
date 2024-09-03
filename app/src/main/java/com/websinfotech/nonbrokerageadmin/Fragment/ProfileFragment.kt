@@ -24,7 +24,6 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
     @Inject
     lateinit var mainViewModel: MainViewModel
 
-
     private val propertyOptionsAdapter by lazy {
         PropertyOptionsAdapter(
             onClick = {
@@ -45,11 +44,10 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         try {
          id= arguments?.getString("id") ?: "null"
         }catch (e:Exception){
-
+        //
         }
 
 

@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:gravity="center"
     android:background="@color/white"
-    android:layout_height="wrap_content">
+    android:layout_height="@dimen/_180sdp">
 
 
     <androidx.cardview.widget.CardView

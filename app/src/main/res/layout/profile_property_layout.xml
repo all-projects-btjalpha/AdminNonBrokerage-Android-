@@ -124,7 +124,6 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="@dimen/_5sdp"
-
                     android:layout_toEndOf="@id/location_icon"
                     android:fontFamily="@font/poppins_medium"
                     android:text="Jakarta, Indonesia"

@@ -192,9 +192,12 @@
             android:id="@+id/rvProfileProperties"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_gravity="bottom"
-            android:layout_marginBottom="@dimen/_20sdp"/>
-
+     />
+        <View
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_50sdp"
+            />
     </LinearLayout>
 
 

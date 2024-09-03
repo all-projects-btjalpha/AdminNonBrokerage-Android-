@@ -49,6 +49,10 @@ class LatestUserFragment : BaseFragment<FragmentLatestUserBinding>() {
             latestUsersAdapter.submitList(it.users)
         }
 
+
+        binding.imgBackBtn.toolbarBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
         setLatestUserAdapter()
 
     }

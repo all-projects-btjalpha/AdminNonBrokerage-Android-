@@ -56,7 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:id="@+id/tv_review_detail"
-                    android:text=" d hdfhdhd hd "
+                    android:text=" d hdfhdhd hd"
                     android:fontFamily="@font/poppins_medium"
                     android:textSize="@dimen/_12sdp"
                     />

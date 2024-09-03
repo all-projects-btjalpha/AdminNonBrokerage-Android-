@@ -39,9 +39,7 @@ class MainActivity : AppCompatActivity() {
 
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
-
-
-
+        
         viewModel.homePageadmin()
         viewModel.adminHomePageModelLiveData.observe(this) {
             try {

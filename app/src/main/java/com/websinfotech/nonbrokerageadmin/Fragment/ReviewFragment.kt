@@ -39,7 +39,6 @@ class ReviewFragment : BaseFragment<FragmentReviewBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         binding.imgBackBtn.setOnClickListener {
 
             findNavController().navigateUp()
@@ -47,9 +46,6 @@ class ReviewFragment : BaseFragment<FragmentReviewBinding>() {
         }
 
         setReviewAdapter()
-
-
-
 
         viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId,args.uid))
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->

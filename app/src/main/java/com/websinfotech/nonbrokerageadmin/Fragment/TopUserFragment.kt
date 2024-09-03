@@ -44,6 +44,10 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
         mainViewModel.topUserExploreLiveData.observe(viewLifecycleOwner){
             topUserExploreAdapter.submitList(it.top_users)
         }
+
+        binding.imgBackBtn.toolbarBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
         settopUserAdapter()
     }
 
