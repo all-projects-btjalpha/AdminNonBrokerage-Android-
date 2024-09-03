@@ -36,17 +36,16 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), OnMapReadyCallback {
+class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
     @Inject
     lateinit var viewModel: MainViewModel
     private var phone_number: String? = null
-    private var Featuredtext : String?=null
+    private var featured: String? = "No"
     private val envFacilityAdapter by lazy {
         EnvFacilityAdapter()
     }
 
-    private lateinit var googleMap: GoogleMap
     private var longitude: Double? = null
     private var latitude: Double? = null
     private var isDataLoaded = false
@@ -71,14 +70,22 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
         val uid = MySharedPreferences(requireContext()).getToken()
 
-        binding.mapView.onCreate(savedInstanceState)
-        binding.mapView.getMapAsync(this)
+
+        binding.tvMarkFeature.setOnClickListener {
+            if (featured == "Yes") {
+                addFeatureAPICall("No")
+            } else {
+                addFeatureAPICall("Yes")
+            }
+        }
+
+
 
         binding.toolbarBack.setOnClickListener {
             findNavController().navigateUp()
         }
 
-        viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId,args.uid))
+        viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId, args.uid))
 
         setenvFacilityAdapter()
         setReviewAdapter()
@@ -86,31 +93,27 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 
 
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
-            if (data.property_details == null) {
-                return@observe
-            }
+            featured = data.property_details.featured
 
             val facilities = data.env_facilities ?: emptyList()
             envFacilityAdapter.submitList(facilities)
 
             val reviews = data.reviews ?: emptyList()
 
-            if (reviews!=null){
+            if (reviews != null) {
                 binding.viewAllReview.visibility = View.VISIBLE
                 reviewLayoutAdapter.submitList(reviews)
             }
 
             isDataLoaded = true
-            if (this::googleMap.isInitialized) {
-                updateMap()
-            }
+
 
             phone_number = data.property_details.phone_number
 
             try {
-                if (data.property_images .size>4){
+                if (data.property_images.size > 4) {
                     val n = data.property_images.size
-                    binding.remainingImageTv.text = (n-3).toString()
+                    binding.remainingImageTv.text = (n - 3).toString()
                     val images = data.property_images
 
 //                    if (images.size > 4) {
@@ -147,8 +150,8 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
             }
             binding.moreImg.setOnClickListener {
                 Glide.with(requireContext()).load(data.property_images[3]).into(binding.bigImage)
-                swapImages(binding.bigImage,binding.moreImg)
-                if (data.property_images.size>4){
+                swapImages(binding.bigImage, binding.moreImg)
+                if (data.property_images.size > 4) {
 //                    ImageViewPagerDialogFragment(images,args.propertyId).show(parentFragmentManager, "ImageViewPagerDialogFragment")
                 }
             }
@@ -159,23 +162,28 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
 //                findNavController().navigate(action)
             }
 
+
             val propertyDetails = data.property_details
             try {
                 binding.propertyCategory.text = propertyDetails.category
                 binding.buildingName.text = propertyDetails.pr_name
-                binding.propertyAddress.text = uppercaseLowerCase(propertyDetails.city_name) + ", " + uppercaseLowerCase(propertyDetails.state_name)
-                binding.propertyPrice.text =  "₹"+" "+propertyDetails.price
-                binding.tvMonthOrYear.text =  uppercaseLowerCase(propertyDetails.plan_type)
+                binding.propertyAddress.text =
+                    uppercaseLowerCase(propertyDetails.city_name) + ", " + uppercaseLowerCase(
+                        propertyDetails.state_name
+                    )
+                binding.propertyPrice.text = "₹" + " " + propertyDetails.price
+                binding.tvMonthOrYear.text = uppercaseLowerCase(propertyDetails.plan_type)
                 binding.tvAddress1.text = uppercaseLowerCase(propertyDetails.address)
                 binding.tvAddressLine2.text = uppercaseLowerCase(propertyDetails.address2)
                 binding.tvBedroom.text = propertyDetails.bedroom + " " + "BedRoom"
                 binding.tvBathroom.text = propertyDetails.bathroom + " " + "Bathroom"
                 binding.tvTotalRoom.text = propertyDetails.total_rooms.toString() + " " + "Rooms"
-                binding.tvBalcony.text = propertyDetails.balcony.toString() + " " +"Balcony"
+                binding.tvBalcony.text = propertyDetails.balcony.toString() + " " + "Balcony"
                 binding.nortSouth.text = propertyDetails.facing.toString()
-                binding.pricePermonth.text = "₹" +" "+propertyDetails.price.toString()
-                binding.locationTv.text = propertyDetails.city_name+" "+propertyDetails.state_name.toString() +" "+ propertyDetails.pincode.toString()
-                binding.monthlyTv.text = " "+propertyDetails.plan_type.toString()
+                binding.pricePermonth.text = "₹" + " " + propertyDetails.price.toString()
+                binding.locationTv.text =
+                    propertyDetails.city_name + " " + propertyDetails.state_name.toString() + " " + propertyDetails.pincode.toString()
+                binding.monthlyTv.text = " " + propertyDetails.plan_type.toString()
                 latitude = propertyDetails.lats.toDouble()
                 longitude = propertyDetails.longs.toDouble()
 
@@ -190,34 +198,41 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                     binding.tvMarkFeature.visibility = View.GONE
                     binding.tvDeleteFeature.visibility = View.VISIBLE
                     binding.tvDeleteFeature.text = "Delete Property"
-                    binding.tvDeleteFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
+                    binding.tvDeleteFeature.background =
+                        ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
                 } else {
                     binding.tvMarkFeature.visibility = View.VISIBLE
                     binding.tvDeleteFeature.visibility = View.GONE
                     binding.tvMarkFeature.text = "Mark Feature"
-                    binding.tvMarkFeature.background = ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background)
+                    binding.tvMarkFeature.background = ContextCompat.getDrawable(
+                        requireContext(),
+                        R.drawable.unfeatured_background
+                    )
                 }
 
 
                 binding.viewAllReview.setOnClickListener {
                     val action =
-                        PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(args.propertyId,data.property_details.uid)
+                        PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(
+                            args.propertyId,
+                            data.property_details.uid
+                        )
                     findNavController().navigate(action)
                 }
 
-            }catch (e : Exception){
+            } catch (e: Exception) {
 
             }
             // Handle user details
             binding.tvOwnerName.text = data.user_details.fullname ?: "User Name"
 
 
-            if (data.property_details.status=="0"){
+            if (data.property_details.status == "0") {
                 binding.tvDisapprove.visibility = View.GONE
                 binding.tvApprove.visibility = View.VISIBLE
             }
-            if (data.property_details.status=="1"){
-                binding.tvDisapprove.visibility=View.VISIBLE
+            if (data.property_details.status == "1") {
+                binding.tvDisapprove.visibility = View.VISIBLE
                 binding.tvApprove.visibility = View.GONE
             }
 
@@ -238,7 +253,12 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
             binding.tvApprove.setOnClickListener {
                 loader.show()
                 flagStatus = "1"
-                viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(flagStatus, args.propertyId))
+                viewModel.approveAndDisapproveLiveData(
+                    ApproveOrDisapproveRequest(
+                        flagStatus,
+                        args.propertyId
+                    )
+                )
             }
             flagStatus = data.property_details.status
             showButtons(flagStatus)
@@ -246,7 +266,12 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
             binding.tvDisapprove.setOnClickListener {
                 loader.show()
                 flagStatus = "0"
-                viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(flagStatus,args.propertyId))
+                viewModel.approveAndDisapproveLiveData(
+                    ApproveOrDisapproveRequest(
+                        flagStatus,
+                        args.propertyId
+                    )
+                )
             }
 
             binding.tvDeleteFeature.setOnClickListener {
@@ -259,26 +284,10 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 }
             }
 
-            binding.tvMarkFeature.setOnClickListener {
-                val newFeatureStatus = if (binding.tvMarkFeature.text == "Mark Feature") "Yes" else "No"
 
-                viewModel.adminAddFeature(AddFeatureRename(newFeatureStatus, args.propertyId))
-                viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
-                    if (response.status == "success") {
-                        binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeature" else "Mark Feature"
-                        showErrorSnackBar(response.msg.toString(),false)
-                        val backgroundDrawable = if (newFeatureStatus == "Yes") {
-                            ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
-                        } else {
-                            ContextCompat.getDrawable(requireContext(), R.drawable.unfeatured_background) // Use a different drawable if needed
-                        }
-                        binding.tvMarkFeature.background = backgroundDrawable
-                        showErrorSnackBar("Property ${if (newFeatureStatus == "Yes") "featured" else "unfeatured"} successfully", false)
-                    }
-                }
-            }
         }
         viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
+
             if (it.status == "success") {
                 // Update the flagStatus based on the response or pass the new status if available
                 flagStatus = if (flagStatus == "1") "0" else "1"
@@ -309,6 +318,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
                 binding.tvDisapprove.visibility = View.GONE
                 binding.tvApprove.visibility = View.VISIBLE
             }
+
             "0" -> {
                 binding.tvDisapprove.visibility = View.VISIBLE
                 binding.tvApprove.visibility = View.GONE
@@ -316,7 +326,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
         }
     }
 
-    fun swapImages(imageView1: ImageView, imageView2: ImageView) {
+    private fun swapImages(imageView1: ImageView, imageView2: ImageView) {
         val image1 = listImages[imageView1]
         val image2 = listImages[imageView2]
 
@@ -326,7 +336,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
             listImages[imageView1] = image2
             listImages[imageView2] = image1
         } else {
-            // Handle the case when images are null, maybe log a warning
+
             Log.w(
                 "DetailFullFragment",
                 "Cannot swap images, one or both of the image references are null."
@@ -334,44 +344,37 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>(), 
         }
     }
 
-    private fun updateMap() {
-        if (latitude != null && longitude != null) {
-            println(latitude)
-            println(longitude)
-            val location = LatLng(latitude!!, longitude!!)
-            val zoomLevel = 15f
 
-            googleMap.addMarker(MarkerOptions().position(location).title("Property Location"))
-
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, zoomLevel))
-        } else {
-            Log.e("DetailFullFragment", "Error updating map: Latitude or Longitude is null")
-        }
-    }
     private fun setReviewAdapter() {
         binding.rvReview.apply {
             adapter = reviewLayoutAdapter
             layoutManager = LinearLayoutManager(requireContext())
         }
     }
-    override fun onMapReady(map: GoogleMap) {
-        googleMap = map
-        updateMap()
+
+    private fun addFeatureAPICall(yesOrNo: String) {
+        viewModel.adminAddFeature(AddFeatureRename(yesOrNo, args.propertyId))
+        if (yesOrNo == "Yes") {
+            binding.tvMarkFeature.setBackgroundResource(R.drawable.unfeatured_background)
+            binding.tvMarkFeature.text = "Unfeatured"
+            featured = "Yes"
+        } else {
+            binding.tvMarkFeature.setBackgroundResource(R.drawable.featured_background)
+            binding.tvMarkFeature.text = "Make Unfeatured"
+            featured = "No"
+        }
+
     }
-    override fun onResume() {
-        super.onResume()
-        binding.mapView.onResume()
+
+    private fun addFeatureAPIResponse() {
+        viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
+            if (response.status == "success") {
+
+
+            } else {
+
+            }
+        }
     }
-    override fun onPause() {
-        super.onPause()
-        binding.mapView.onPause()
-    }
-    override fun onDestroy() {
-        super.onDestroy()
-        binding.mapView.onDestroy()
-    }
-    override fun onLowMemory() {
-        super.onLowMemory()
-        binding.mapView.onLowMemory()
-    }
+
 }
