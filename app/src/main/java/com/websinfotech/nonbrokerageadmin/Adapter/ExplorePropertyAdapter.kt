@@ -29,7 +29,6 @@ class ExplorePropertyAdapter (val onSearchClick:(Property)->Unit): ListAdapter<P
                 binding.tvLocationCity.text = item.city.toString()
                 binding.ratingTv.text = item.avg_rating.toString()
 
-
                 Glide.with(binding.root.context).load(item.property_images[0]).placeholder(R.drawable.user_img).into(binding.buildingImage)
 //                Glide.with(binding.root.context)
 //                    .load(item.profileimg)

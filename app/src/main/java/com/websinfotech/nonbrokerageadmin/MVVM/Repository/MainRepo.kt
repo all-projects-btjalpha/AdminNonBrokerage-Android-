@@ -12,15 +12,21 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRen
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureListRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureRequestListResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.homepageadmin.HomePageAdminResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.paymenthstory.PaymentHistoryShowResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
@@ -333,9 +339,7 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
     }
 
     private val _featuredProperty = MutableLiveData<AllFeatureResponse>()
-    val featuredPropertyLiveData : LiveData<AllFeatureResponse>
-        get() = _featuredProperty
-
+    val featuredPropertyLiveData : LiveData<AllFeatureResponse> get() = _featuredProperty
     fun featuredProperty() {
         val result = request.featuredProperty()
         result.enqueue(object : Callback<AllFeatureResponse?> {
@@ -352,13 +356,64 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
         })
     }
 
+    private val _featuredRequestList = MutableLiveData<FeatureRequestListResponse>()
+    val featuredRequestListLiveData : LiveData<FeatureRequestListResponse> get() = _featuredRequestList
+    fun featuredRequestList(body :FeatureListRequest){
+        val result = request.featuredRequestList(body)
+        result.enqueue(object :Callback<FeatureRequestListResponse?>{
+            override fun onResponse(
+                call: Call<FeatureRequestListResponse?>,
+                response: Response<FeatureRequestListResponse?>
+            ) {
+                _featuredRequestList.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<FeatureRequestListResponse?>, t: Throwable) {
+//
+            }
+        })
+    }
+
+    private val _adminHomePage = MutableLiveData<HomePageAdminResponse>()
+    val adminHomePageLiveData : LiveData<HomePageAdminResponse> get() = _adminHomePage
+    fun adminHomePage(){
+        val result = request.adminHomePage()
+        result.enqueue(object :Callback<HomePageAdminResponse?>{
+            override fun onResponse(call: Call<HomePageAdminResponse?>,
+                response: Response<HomePageAdminResponse?>
+            ) {
+                _adminHomePage.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<HomePageAdminResponse?>, t: Throwable) {
+//
+            } }) }
+
+    private val _editPropertyApi =MutableLiveData<EditPropertyApiResponse>()
+    val editPropertyApiLiveData : LiveData<EditPropertyApiResponse> get() = _editPropertyApi
+    fun editPropertyApi(body :EditPropertyApiRequest){
+        val result = request.editPropertyApi(body)
+        result.enqueue(object :Callback<EditPropertyApiResponse>{
+            override fun onResponse(
+                call: Call<EditPropertyApiResponse>,
+                response: Response<EditPropertyApiResponse>
+            ) {
+                _editPropertyApi.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<EditPropertyApiResponse>, t: Throwable) {
+//
+            }
+        })
+    }
+
+
 
 
 
     private  val _searchResponse = MutableLiveData<SearchResponse>()
     val searchLiveData  : LiveData<SearchResponse>
         get() = _searchResponse
-
 
     fun searchFun(searchRequest: SearchRequest) {
         val result = request.searchService(searchRequest)
@@ -368,16 +423,29 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
                 response: Response<SearchResponse?>
             ) {
                 _searchResponse.postValue(response.body())
-//                if (response.code() == 200) {
-//
-//                }
+//                if (response.code() == 20}
             }
-
             override fun onFailure(call: Call<SearchResponse?>, t: Throwable) {
                 Toast.makeText(context, t.message, Toast.LENGTH_SHORT).show()
 
+            } })
+    }
+
+    private val _paymentHistoryGet = MutableLiveData<PaymentHistoryShowResponse>()
+    val paymentHistoryGetLiveData : LiveData<PaymentHistoryShowResponse> get() = _paymentHistoryGet
+    fun paymentHistoryGet(){
+        val result = request.paymentHistoryGet()
+        result.enqueue(object :Callback<PaymentHistoryShowResponse>{
+            override fun onResponse(
+                call: Call<PaymentHistoryShowResponse>,
+                response: Response<PaymentHistoryShowResponse>
+            ) {
+                _paymentHistoryGet.postValue(response.body())
             }
 
+            override fun onFailure(call: Call<PaymentHistoryShowResponse>, t: Throwable) {
+//
+            }
         })
     }
 }

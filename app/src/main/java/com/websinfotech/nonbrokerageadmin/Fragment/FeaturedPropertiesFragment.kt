@@ -66,7 +66,7 @@ class FeaturedPropertiesFragment : BaseFragment<FragmentFeaturedPropertiesBindin
 
     private fun setFeaturedPropertiesFragment() {
         binding.rvFeatured.layoutManager = LinearLayoutManager(requireContext())
-    binding.rvFeatured.adapter = adapter
+        binding.rvFeatured.adapter = adapter
 
     }
 }

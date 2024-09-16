@@ -10,109 +10,104 @@
     tools:context=".MainActivity">
 
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/nav_host_fragment"
-        android:name="androidx.navigation.fragment.NavHostFragment"
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:defaultNavHost="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/llbottomnav"
-        app:navGraph="@navigation/auth_nav_graph" />
+        android:layout_height="match_parent">
 
-    <LinearLayout
-        android:id="@+id/llbottomnav"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_80sdp"
-        android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
 
-        android:padding="@dimen/_8sdp"
-        android:background="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <LinearLayout
-            android:id="@+id/home_icon"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+            >
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_menu"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                app:cardCornerRadius="@dimen/_30sdp"
+                android:backgroundTint="#F5F4F8"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/baseline_notes_24"
+                    android:layout_gravity="center"/>
+            </androidx.cardview.widget.CardView>
+
 
             <ImageView
-                android:id="@+id/icc_home"
-                android:layout_width="@dimen/_32sdp"
-                android:layout_height="@dimen/_32sdp"
-                android:src="@drawable/ic_home" />
-
-            <View
-                android:id="@+id/home_icon_circle"
-                android:layout_width="@dimen/_6sdp"
-                android:layout_height="@dimen/_6sdp"
-                android:layout_marginTop="@dimen/_4sdp"
-                android:background="@drawable/circle_bg"
-
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/notificationicon"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/card_menu"
+                app:layout_constraintBottom_toBottomOf="@id/card_menu"
+                android:layout_marginEnd="@dimen/_10sdp"
                 />
 
-        </LinearLayout>
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/nav_host_fragment"
+                android:name="androidx.navigation.fragment.NavHostFragment"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:defaultNavHost="true"
+                app:layout_constraintTop_toBottomOf="@id/card_menu"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:navGraph="@navigation/auth_nav_graph" />
 
-        <LinearLayout
-            android:id="@+id/search_icon"
-            android:layout_width="0dp"
+
+
+
+
+
+                <!--        <LinearLayout-->
+                <!--            android:id="@+id/feature_icon"-->
+                <!--            android:layout_width="0dp"-->
+                <!--            android:layout_height="match_parent"-->
+                <!--            android:layout_weight="1"-->
+                <!--            android:gravity="center_horizontal"-->
+                <!--            android:orientation="vertical">-->
+
+                <!--            <ImageView-->
+                <!--                android:id="@+id/icc_feature"-->
+                <!--                android:layout_width="@dimen/_32sdp"-->
+                <!--                android:layout_height="@dimen/_32sdp"-->
+                <!--                android:src="@drawable/payment_rent_icon" />-->
+
+                <!--            <View-->
+                <!--                android:id="@+id/feature_icon_circle"-->
+                <!--                android:layout_width="@dimen/_6sdp"-->
+                <!--                android:layout_height="@dimen/_6sdp"-->
+                <!--                android:layout_marginTop="@dimen/_4sdp"-->
+                <!--                android:background="@drawable/circle_bg"-->
+                <!--                android:visibility="gone" />-->
+
+                <!--        </LinearLayout>-->
+
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/navigation_view"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/icc_search"
-                android:layout_width="@dimen/_32sdp"
-                android:layout_height="@dimen/_32sdp"
-                android:padding="@dimen/_2sdp"
-                android:src="@drawable/ic_search" />
-
-            <View
-                android:id="@+id/search_icon_circle"
-                android:layout_width="@dimen/_6sdp"
-                android:layout_height="@dimen/_6sdp"
-                android:layout_marginTop="@dimen/_4sdp"
-                android:background="@drawable/circle_bg"
-                android:visibility="gone"
-
-                />
-
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:id="@+id/profile_icon"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/icc_account"
-                android:layout_width="@dimen/_32sdp"
-                android:layout_height="@dimen/_32sdp"
-                android:src="@drawable/icc_account" />
-
-            <View
-                android:id="@+id/profile_icon_circle"
-                android:layout_width="@dimen/_6sdp"
-                android:layout_height="@dimen/_6sdp"
-                android:layout_marginTop="@dimen/_4sdp"
-                android:background="@drawable/circle_bg"
-                android:visibility="gone" />
-
-        </LinearLayout>
+            android:layout_gravity="start"
+            android:background="@drawable/card_corners"
+            android:fitsSystemWindows="true"
+            app:headerLayout="@layout/side_drawer_layout"
+            app:menu="@menu/navigation_drawer"/>
+    </androidx.drawerlayout.widget.DrawerLayout>
 
 
 
-    </LinearLayout>
 
 
 

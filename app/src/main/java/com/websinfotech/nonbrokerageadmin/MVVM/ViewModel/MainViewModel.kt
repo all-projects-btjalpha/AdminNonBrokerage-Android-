@@ -9,15 +9,21 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRen
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureListRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureRequestListResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.homepageadmin.HomePageAdminResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.paymenthstory.PaymentHistoryShowResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
@@ -30,7 +36,9 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisa
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.Repository.MainRepo
 import com.websinfotech.nonbrokerageadmin.Model.AdminHomePageModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+
 
 class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel() {
 
@@ -125,6 +133,26 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
         get() = repo.searchLiveData
     fun searchViewModel(body : SearchRequest){
         repo.searchFun(body)
+    }
+
+    val featuredRequestListLiveData : LiveData<FeatureRequestListResponse> get() = repo.featuredRequestListLiveData
+    fun featuredRequestList(body:FeatureListRequest){
+        repo.featuredRequestList(body)
+    }
+
+    val adminHomePageLiveData : LiveData<HomePageAdminResponse> get() = repo.adminHomePageLiveData
+    fun adminHomePage(){
+        repo.adminHomePage()
+    }
+
+    val editPropertyApiLiveData :  LiveData<EditPropertyApiResponse> get() = repo.editPropertyApiLiveData
+    fun editPropertyApi(body : EditPropertyApiRequest){
+        repo.editPropertyApi(body)
+    }
+
+    val paymentHistoryGetLiveData : LiveData<PaymentHistoryShowResponse> get() = repo.paymentHistoryGetLiveData
+    fun paymentHistoryGet(){
+        repo.paymentHistoryGet()
     }
 
 }

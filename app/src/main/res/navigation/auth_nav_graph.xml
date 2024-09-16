@@ -80,6 +80,9 @@
         <action
             android:id="@+id/action_splashFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_splashFragment_to_paymentFragment"
+            app:destination="@id/paymentFragment" />
     </fragment>
     <fragment
         android:id="@+id/loginFragment"
@@ -110,6 +113,9 @@
         <action
             android:id="@+id/action_propertyDetailsFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
+        <action
+            android:id="@+id/action_propertyDetailsFragment_to_editPropertyFragment"
+            app:destination="@id/editPropertyFragment" />
     </fragment>
     <fragment
         android:id="@+id/forgetPassword1Fragment"
@@ -172,4 +178,61 @@
             android:name="uid"
             app:argType="string" />
     </fragment>
+    <fragment
+        android:id="@+id/featuredRequestListFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.FeaturedRequestListFragment"
+        android:label="fragment_featured_request_list"
+        tools:layout="@layout/fragment_featured_request_list" >
+        <action
+            android:id="@+id/action_featuredRequestListFragment_to_propertyDetailsFragment"
+            app:destination="@id/propertyDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/editPropertyFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.EditPropertyFragment"
+        android:label="fragment_edit_property"
+        tools:layout="@layout/fragment_edit_property" >
+        <action
+            android:id="@+id/action_editPropertyFragment_to_propertyDetailsFragment"
+            app:destination="@id/propertyDetailsFragment" />
+        <argument
+            android:name="uid"
+            app:argType="string" />
+        <argument
+            android:name="property_id"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/analysisFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.Fragment.AnalysisFragment"
+        android:label="fragment_analysis"
+        tools:layout="@layout/fragment_analysis" >
+        <action
+            android:id="@+id/action_analysisFragment_to_explorePropertyFragment"
+            app:destination="@id/explorePropertyFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/paymentFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.newfragment.PaymentFragment"
+        android:label="fragment_payment"
+        tools:layout="@layout/fragment_payment" >
+        <action
+            android:id="@+id/action_paymentFragment_to_detailHistoryTransactionsFragment"
+            app:destination="@id/detailHistoryTransactionsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/customerManageFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.newfragment.CustomerManageFragment"
+        android:label="fragment_customer_manage"
+        tools:layout="@layout/fragment_customer_manage" />
+    <fragment
+        android:id="@+id/customerManagedetailFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.newfragment.CustomerManagedetailFragment"
+        android:label="fragment_customer_managedetail"
+        tools:layout="@layout/fragment_customer_managedetail" />
+    <fragment
+        android:id="@+id/detailHistoryTransactionsFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.newfragment.DetailHistoryTransactionsFragment"
+        android:label="fragment_detail_history_transactions"
+        tools:layout="@layout/fragment_detail_history_transactions" />
 </navigation>

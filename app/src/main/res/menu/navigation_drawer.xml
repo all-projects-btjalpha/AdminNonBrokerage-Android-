@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <item
+        android:id="@+id/customer_manage"
+        android:title="Customer Management" />
+
+    <item
+        android:id="@+id/property_manage"
+        android:title="Property Management" />
+
+    <item
+        android:id="@+id/payment_manage"
+        android:title="Payment Management" />
+    <item
+        android:id="@+id/search"
+        android:title="Search"
+        />
+</menu>

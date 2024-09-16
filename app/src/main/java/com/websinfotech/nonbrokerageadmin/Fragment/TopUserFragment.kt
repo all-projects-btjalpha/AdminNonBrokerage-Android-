@@ -27,8 +27,8 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
 
     private val topUserExploreAdapter by lazy {
        TopUserExploreAdapter(onClick = {
-           val action = TopUserFragmentDirections.actionTopUserFragmentToUserProfileFragment(it.uid)
-           findNavController().navigate(action)
+//           val action = TopUserFragmentDirections.actionTopUserFragmentToUserProfileFragment(it.uid)
+//           findNavController().navigate(action)
        })
     }
 
@@ -45,9 +45,9 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
             topUserExploreAdapter.submitList(it.top_users)
         }
 
-        binding.imgBackBtn.toolbarBack.setOnClickListener {
-            findNavController().navigateUp()
-        }
+//        binding.imgBackBtn.toolbarBack.setOnClickListener {
+//            findNavController().navigateUp()
+//        }
         settopUserAdapter()
     }
 

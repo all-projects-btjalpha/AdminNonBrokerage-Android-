@@ -1,7 +1,5 @@
 package com.websinfotech.nonbrokerageadmin.MVVM
 
-import com.websinfotech.nonbrokerageadmin.MVVM.AllFeatured.AllFeaturedRequest
-import com.websinfotech.nonbrokerageadmin.MVVM.AllFeatured.AllFeaturedResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
@@ -9,15 +7,21 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRen
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.exploreproperty.ExplorePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featured.AllFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureListRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureRequestListResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminConfirmPassResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.forget.AdminForgetEmailResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.homepageadmin.HomePageAdminResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.LatestUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.latestuser.TopUserExploreResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.paymenthstory.PaymentHistoryShowResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
@@ -105,5 +109,18 @@ interface Service {
     @POST("admin_search_property.php")
     fun searchService(@Body searchRequest : SearchRequest): Call<SearchResponse>
 
+    @POST("featured_request_list.php")
+    fun featuredRequestList(@Body featureListRequest: FeatureListRequest ) : Call<FeatureRequestListResponse>
+
+
+    @POST("admin_home.php")
+    fun adminHomePage() : Call<HomePageAdminResponse>
+
+
+    @POST("admin_edit_property.php")
+    fun editPropertyApi(@Body editPropertyApiRequest: EditPropertyApiRequest) : Call<EditPropertyApiResponse>
+
+    @POST("admin_payment_history.php")
+    fun paymentHistoryGet() : Call<PaymentHistoryShowResponse>
 
 }

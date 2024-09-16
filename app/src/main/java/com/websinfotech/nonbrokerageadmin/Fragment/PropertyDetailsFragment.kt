@@ -81,10 +81,20 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
 
 
+
+
+
         binding.toolbarBack.setOnClickListener {
             findNavController().navigateUp()
         }
 
+
+
+        binding.cvEditProperty.setOnClickListener {
+            val action  = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToEditPropertyFragment(args.uid,args.propertyId)
+            findNavController().navigate(action)
+
+        }
         viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId, args.uid))
 
         setenvFacilityAdapter()
@@ -93,6 +103,14 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
 
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
+
+            Log.d("qwertyuio",data.property_details.status)
+            if (data.property_details.status == "1") {
+                binding.ivVerify.setImageResource(R.drawable.tickmark)
+            } else {
+                binding.ivVerify.setImageResource(R.drawable.verified)
+            }
+
             featured = data.property_details.featured
 
             val facilities = data.env_facilities ?: emptyList()
@@ -106,7 +124,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             }
 
             isDataLoaded = true
-
 
             phone_number = data.property_details.phone_number
 
@@ -363,7 +380,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             binding.tvMarkFeature.text = "Make Unfeatured"
             featured = "No"
         }
-
     }
 
     private fun addFeatureAPIResponse() {

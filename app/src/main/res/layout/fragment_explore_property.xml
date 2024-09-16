@@ -18,10 +18,10 @@
         android:background="@color/white"
         >
 
-        <include
-            android:id="@+id/img_back_btn"
-            layout="@layout/common_toolbar"
-            />
+<!--        <include-->
+<!--            android:id="@+id/img_back_btn"-->
+<!--            layout="@layout/common_toolbar"-->
+<!--            />-->
 
         <TextView
             android:layout_width="match_parent"
@@ -29,11 +29,13 @@
             android:layout_marginHorizontal="@dimen/_10sdp"
             android:fontFamily="@font/poppins_medium"
             android:text="Top Properties"
+            android:visibility="invisible"
             android:textSize="@dimen/_24sdp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             android:text="Find the best recommendations place to live"
             android:layout_marginStart="@dimen/_10sdp"
             android:fontFamily="@font/poppins"

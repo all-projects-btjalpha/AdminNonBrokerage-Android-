@@ -42,7 +42,8 @@ data class GetPropertyDetailResponse(
         val time: String,
         val total_rooms: Any,
         val trash: String,
-        val uid: String
+        val uid: String,
+        val secure_deposit: String
     )
 
     data class Review(

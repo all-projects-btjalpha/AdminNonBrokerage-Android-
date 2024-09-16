@@ -65,6 +65,7 @@ dependencies {
     // Dagger Hilt
     implementation("com.google.dagger:hilt-android:2.46.1")
     kapt("com.google.dagger:hilt-android-compiler:2.46.1")
+
     // glide dependency
     implementation("com.github.bumptech.glide:glide:4.16.0")
     //sdp
@@ -84,4 +85,11 @@ dependencies {
     implementation("com.hbb20:ccp:2.5.1")
     //circular Image
     implementation("de.hdodenhof:circleimageview:3.1.0")
+
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+}
+
+kapt {
+    correctErrorTypes=true
 }
