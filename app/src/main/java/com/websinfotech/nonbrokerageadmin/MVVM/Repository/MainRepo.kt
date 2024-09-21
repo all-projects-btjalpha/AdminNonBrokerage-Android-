@@ -10,6 +10,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -448,4 +449,23 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
         })
     }
+
+    private val _activeInactiveUser = MutableLiveData<ActiveInactiveUserResponse>()
+    val activeInactiveUserLiveData : LiveData<ActiveInactiveUserResponse> get() = _activeInactiveUser
+    fun activeInactiveUser(body: FeatureListRequest){
+        val result = request.activeInactiveUser(body)
+        result.enqueue(object : Callback<ActiveInactiveUserResponse>{
+            override fun onResponse(
+                call: Call<ActiveInactiveUserResponse>,
+                response: Response<ActiveInactiveUserResponse>
+            ) {
+                _activeInactiveUser.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<ActiveInactiveUserResponse>, t: Throwable) {
+//
+            }
+        })
+    }
+
 }

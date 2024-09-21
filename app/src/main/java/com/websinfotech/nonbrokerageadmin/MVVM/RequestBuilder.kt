@@ -5,6 +5,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -122,5 +123,9 @@ interface Service {
 
     @POST("admin_payment_history.php")
     fun paymentHistoryGet() : Call<PaymentHistoryShowResponse>
+
+
+    @POST("active_inactive_user")
+    fun activeInactiveUser(@Body featureListRequest: FeatureListRequest) : Call<ActiveInactiveUserResponse>
 
 }
