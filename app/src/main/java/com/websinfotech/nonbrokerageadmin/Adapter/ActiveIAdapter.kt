@@ -1,0 +1,39 @@
+package com.websinfotech.nonbrokerageadmin.Adapter
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse.ActiveUser
+import com.websinfotech.nonbrokerageadmin.databinding.LayoutActiveInactiveUserBinding
+
+class ActiveIAdapter : ListAdapter<ActiveUser, ActiveIAdapter.MyViewHolder>(Diff) {
+
+    inner class MyViewHolder(val binding: LayoutActiveInactiveUserBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(model: ActiveUser) {
+         binding.tvName.text = model.fullname.toString()
+            binding.tvTotalPropertyCount.text = "Total Property" +" "+model.property_count.toString()
+            Glide.with(binding.root.context).load(model.profileimg).into(binding.ivProfileimg)
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+        return MyViewHolder(LayoutActiveInactiveUserBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+    }
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        holder.bind(getItem(position))
+    }
+
+    object Diff : DiffUtil.ItemCallback<ActiveUser>() {
+        override fun areItemsTheSame(oldItem: ActiveUser, newItem: ActiveUser): Boolean {
+            return oldItem == newItem// Replace with actual unique identifier
+        }
+
+        override fun areContentsTheSame(oldItem: ActiveUser, newItem: ActiveUser): Boolean {
+            return oldItem == newItem
+        }
+    }
+}

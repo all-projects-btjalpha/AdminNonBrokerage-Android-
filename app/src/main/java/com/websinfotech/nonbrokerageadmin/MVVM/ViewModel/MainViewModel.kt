@@ -7,6 +7,7 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -153,6 +154,11 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     val paymentHistoryGetLiveData : LiveData<PaymentHistoryShowResponse> get() = repo.paymentHistoryGetLiveData
     fun paymentHistoryGet(){
         repo.paymentHistoryGet()
+    }
+
+    val activeInactiveUserLiveData : LiveData<ActiveInactiveUserResponse> get() = repo.activeInactiveUserLiveData
+    fun activeInactiveUser(body : FeatureListRequest){
+        repo.activeInactiveUser(body)
     }
 
 }

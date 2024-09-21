@@ -1,0 +1,54 @@
+package com.websinfotech.nonbrokerageadmin.newfragment
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.websinfotech.nonbrokerageadmin.Adapter.ActiveIAdapter
+import com.websinfotech.nonbrokerageadmin.Adapter.ApprovedPropertyAdapter
+import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureListRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
+import com.websinfotech.nonbrokerageadmin.R
+import com.websinfotech.nonbrokerageadmin.databinding.FragmentActiveUserBinding
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class ActiveUserFragment : BaseFragment<FragmentActiveUserBinding>() {
+
+@Inject
+lateinit var viewModel: MainViewModel
+
+    val adapter = ActiveIAdapter()
+
+    override fun getFragmentBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?
+    ): FragmentActiveUserBinding =FragmentActiveUserBinding.inflate(layoutInflater)
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+
+
+        setAdapter()
+
+     viewModel.activeInactiveUser(FeatureListRequest("1"))
+        viewModel.activeInactiveUserLiveData.observe(viewLifecycleOwner){
+            if (it.status=="success"){
+                adapter.submitList(it.active_users)
+            }
+        }
+
+
+
+    }
+    private fun setAdapter() {
+        binding.recyclerActive.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerActive.adapter = adapter
+    }
+}

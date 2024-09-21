@@ -42,7 +42,7 @@ class TopUserFragment : BaseFragment<FragmentTopUserBinding>() {
 
         mainViewModel.topUserExplore(LatestUserRequest("1"))
         mainViewModel.topUserExploreLiveData.observe(viewLifecycleOwner){
-            topUserExploreAdapter.submitList(it.top_users)
+//            topUserExploreAdapter.submitList(it.top_users)
         }
 
 //        binding.imgBackBtn.toolbarBack.setOnClickListener {

@@ -5,6 +5,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.websinfotech.nonbrokerageadmin.Fragment.ExplorePropertyFragment
 import com.websinfotech.nonbrokerageadmin.Fragment.TopUserFragment
+import com.websinfotech.nonbrokerageadmin.newfragment.ActiveUserFragment
 import com.websinfotech.nonbrokerageadmin.newfragment.ApprovePropertyFragment
 
 class MyPagerCustomerAdapter  (fragmentActivity: FragmentActivity): FragmentStateAdapter(fragmentActivity) {
@@ -14,7 +15,7 @@ class MyPagerCustomerAdapter  (fragmentActivity: FragmentActivity): FragmentStat
 
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> TopUserFragment()
+            0 -> ActiveUserFragment()
             1 -> ApprovePropertyFragment()
             else -> TopUserFragment()
         }
