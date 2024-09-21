@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.fragment.NavHostFragment
+import com.google.firebase.FirebaseApp
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -39,6 +40,7 @@ class MainActivity : AppCompatActivity() {
 //        circles = listOf(binding.homeIconCircle,binding.searchIconCircle,binding.profileIconCircle)
 //        imageViews = listOf(binding.iccHome,binding.iccSearch,binding.iccAccount)
 
+        FirebaseApp.initializeApp(this)
 
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController

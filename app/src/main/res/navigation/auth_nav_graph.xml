@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/auth_nav_graph.xml"
-    app:startDestination="@id/splashFragment">
+    app:startDestination="@id/chatFragment">
 
     <fragment
         android:id="@+id/homeFragment"
@@ -235,4 +235,8 @@
         android:name="com.websinfotech.nonbrokerageadmin.newfragment.DetailHistoryTransactionsFragment"
         android:label="fragment_detail_history_transactions"
         tools:layout="@layout/fragment_detail_history_transactions" />
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.nonbrokerage.Fragment.ChatFragment"
+        android:label="ChatFragment" />
 </navigation>
