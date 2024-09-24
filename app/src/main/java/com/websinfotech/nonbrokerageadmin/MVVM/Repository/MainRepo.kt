@@ -11,6 +11,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DateWisePaymentResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DatewisePaymentRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -463,6 +465,23 @@ class MainRepo @Inject constructor(@ActivityContext val context: Context) {
             }
 
             override fun onFailure(call: Call<ActiveInactiveUserResponse>, t: Throwable) {
+//
+            }
+        })
+    }
+    private val _dateWisePaymentApi = MutableLiveData<DateWisePaymentResponse>()
+    val dateWisePaymentApiLiveData : LiveData<DateWisePaymentResponse> get() = _dateWisePaymentApi
+    fun dateWisePaymentApi(body : DatewisePaymentRequest){
+        val result = request.dateWisePaymentApi(body)
+        result.enqueue(object : Callback<DateWisePaymentResponse>{
+            override fun onResponse(
+                call: Call<DateWisePaymentResponse>,
+                response: Response<DateWisePaymentResponse>
+            ) {
+                _dateWisePaymentApi.postValue(response.body())
+            }
+
+            override fun onFailure(call: Call<DateWisePaymentResponse>, t: Throwable) {
 //
             }
         })

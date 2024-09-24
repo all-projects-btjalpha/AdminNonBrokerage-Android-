@@ -11,7 +11,9 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.websinfotech.nonbrokerageadmin.Adapter.Chat.ChatAdapter
 import com.websinfotech.nonbrokerageadmin.Model.ChatMessage
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentChatBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ChatFragment : Fragment() {
 
     private lateinit var auth: FirebaseAuth

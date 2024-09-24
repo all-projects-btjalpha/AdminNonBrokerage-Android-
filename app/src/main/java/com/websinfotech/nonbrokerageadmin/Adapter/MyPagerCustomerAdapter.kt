@@ -7,6 +7,7 @@ import com.websinfotech.nonbrokerageadmin.Fragment.ExplorePropertyFragment
 import com.websinfotech.nonbrokerageadmin.Fragment.TopUserFragment
 import com.websinfotech.nonbrokerageadmin.newfragment.ActiveUserFragment
 import com.websinfotech.nonbrokerageadmin.newfragment.ApprovePropertyFragment
+import com.websinfotech.nonbrokerageadmin.newfragment.InActiveUserFragment
 
 class MyPagerCustomerAdapter  (fragmentActivity: FragmentActivity): FragmentStateAdapter(fragmentActivity) {
     override fun getItemCount(): Int {
@@ -16,8 +17,8 @@ class MyPagerCustomerAdapter  (fragmentActivity: FragmentActivity): FragmentStat
     override fun createFragment(position: Int): Fragment {
         return when (position) {
             0 -> ActiveUserFragment()
-            1 -> ApprovePropertyFragment()
-            else -> TopUserFragment()
+            1 -> InActiveUserFragment()
+            else -> ActiveUserFragment()
         }
     }
 }

@@ -8,6 +8,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DateWisePaymentResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DatewisePaymentRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -159,6 +161,11 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     val activeInactiveUserLiveData : LiveData<ActiveInactiveUserResponse> get() = repo.activeInactiveUserLiveData
     fun activeInactiveUser(body : FeatureListRequest){
         repo.activeInactiveUser(body)
+    }
+
+    val dateWisePaymentApiLiveData : LiveData<DateWisePaymentResponse> get() = repo.dateWisePaymentApiLiveData
+    fun dateWisePaymentApi(body : DatewisePaymentRequest){
+        repo.dateWisePaymentApi(body)
     }
 
 }

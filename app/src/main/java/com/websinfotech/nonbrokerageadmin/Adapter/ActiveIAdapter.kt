@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse.ActiveUser
+import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutActiveInactiveUserBinding
 
 class ActiveIAdapter : ListAdapter<ActiveUser, ActiveIAdapter.MyViewHolder>(Diff) {
@@ -15,7 +16,7 @@ class ActiveIAdapter : ListAdapter<ActiveUser, ActiveIAdapter.MyViewHolder>(Diff
         fun bind(model: ActiveUser) {
          binding.tvName.text = model.fullname.toString()
             binding.tvTotalPropertyCount.text = "Total Property" +" "+model.property_count.toString()
-            Glide.with(binding.root.context).load(model.profileimg).into(binding.ivProfileimg)
+            Glide.with(binding.root.context).load(model.profileimg).placeholder(R.drawable.profile_account).into(binding.ivProfileimg)
         }
     }
 

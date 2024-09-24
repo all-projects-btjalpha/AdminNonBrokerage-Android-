@@ -1,11 +1,13 @@
 package com.websinfotech.nonbrokerageadmin.newfragment
 
+import android.app.DatePickerDialog
 import android.graphics.Color
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CalendarView
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.mikephil.charting.components.XAxis
@@ -16,10 +18,12 @@ import com.github.mikephil.charting.utils.ColorTemplate
 import com.websinfotech.nonbrokerageadmin.Adapter.PaymentAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Model
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DatewisePaymentRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentPaymentBinding
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.Calendar
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -27,6 +31,8 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
     private lateinit var paymentAdapter: PaymentAdapter
     @Inject
     lateinit var viewModel : MainViewModel
+
+    lateinit var calendarView: CalendarView
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -50,6 +56,10 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
         }
 
 
+        //selected date
+        binding.cardSelectedDate.setOnClickListener {
+            showDatePicker();
+        }
 
         //payment history api
         viewModel.paymentHistoryGet()
@@ -60,15 +70,11 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
         }
 
 
-
         paymentAdapter = PaymentAdapter()
         binding.rvpaymentrecycler.apply {
             layoutManager = LinearLayoutManager(requireContext()) // or GridLayoutManager, StaggeredGridLayoutManager as per your need
             adapter = paymentAdapter
         }
-
-
-
 
         binding.viewall.setOnClickListener {
             findNavController().navigate(R.id.action_paymentFragment_to_detailHistoryTransactionsFragment)
@@ -86,6 +92,40 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
         lineChartFun()
 
     }
+
+    private fun showDatePicker() {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val datePickerDialog = DatePickerDialog(
+            requireContext(),
+            { _, selectedYear, selectedMonth, selectedDay ->
+                val date = "$selectedYear/${selectedMonth + 1}/$selectedDay" // Month is 0-indexed
+                binding.tvSelectedDate.text = date
+
+                viewModel.dateWisePaymentApi(DatewisePaymentRequest(date))
+                viewModel.dateWisePaymentApiLiveData.observe(viewLifecycleOwner){
+                    if (it.status=="success"){
+                        binding.rvpaymentrecyclerDateWise.visibility = View.VISIBLE
+
+//                        binding.rvpaymentrecyclerDateWise.apply {
+//                            layoutManager = LinearLayoutManager(requireContext()) // or GridLayoutManager, StaggeredGridLayoutManager as per your need
+//                            adapter = paymentAdapter
+//                        }
+
+                        binding.rvpaymentrecycler.visibility = View.GONE
+                    }
+                }
+
+            },
+            year, month, day
+        )
+
+        datePickerDialog.show()
+
+}
 
     private fun lineChartFun() {
         val entries = ArrayList<Entry>()

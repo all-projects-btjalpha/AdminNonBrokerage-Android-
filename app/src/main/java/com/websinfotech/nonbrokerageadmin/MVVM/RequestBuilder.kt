@@ -6,6 +6,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DateWisePaymentResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DatewisePaymentRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
@@ -125,7 +127,12 @@ interface Service {
     fun paymentHistoryGet() : Call<PaymentHistoryShowResponse>
 
 
-    @POST("active_inactive_user")
+    @POST("active_inactive_user.php")
     fun activeInactiveUser(@Body featureListRequest: FeatureListRequest) : Call<ActiveInactiveUserResponse>
+
+    @POST("payment_date_wise.php")
+    fun dateWisePaymentApi(@Body datewisePaymentRequest: DatewisePaymentRequest) : Call<DateWisePaymentResponse>
+
+
 
 }

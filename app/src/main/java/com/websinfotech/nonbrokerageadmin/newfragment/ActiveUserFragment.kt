@@ -39,7 +39,8 @@ lateinit var viewModel: MainViewModel
 
      viewModel.activeInactiveUser(FeatureListRequest("1"))
         viewModel.activeInactiveUserLiveData.observe(viewLifecycleOwner){
-            if (it.status=="success"){
+            if (it!=null){
+
                 adapter.submitList(it.active_users)
             }
         }
