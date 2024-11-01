@@ -1,12 +1,14 @@
 package com.websinfotech.nonbrokerageadmin.Adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.ViewParticularProperty
+import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.ProfilePropertyLayoutBinding
 
 class PropertyOptionsAdapter(private val onClick: (ViewParticularProperty.Property) -> Unit) :
@@ -17,6 +19,7 @@ class PropertyOptionsAdapter(private val onClick: (ViewParticularProperty.Proper
 
         fun bind(property: ViewParticularProperty.Property, onClick: (ViewParticularProperty.Property) -> Unit) {
             binding.buildingName.text = property.pr_name.toString()
+            binding.ivVerify.visibility = View.VISIBLE
 
             if (property.property_images.isNotEmpty()) {
                 Glide.with(binding.root.context)
@@ -27,7 +30,13 @@ class PropertyOptionsAdapter(private val onClick: (ViewParticularProperty.Proper
             try {
                 binding.buildingLocation.text = property.address.toString()
                 binding.rating.text = property.avg_rating.toString()
-            }catch (e:Exception){
+                if (property.status =="1"){
+                    binding.ivVerify.setImageResource(R.drawable.tickmark)
+                }else{
+                    binding.ivVerify.setImageResource(R.drawable.verified)
+                }
+            }
+            catch (e:Exception){
 
             }
 
@@ -36,6 +45,7 @@ class PropertyOptionsAdapter(private val onClick: (ViewParticularProperty.Proper
             }
         }
     }
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PropertyOptionsViewHolder {
         val binding = ProfilePropertyLayoutBinding.inflate(

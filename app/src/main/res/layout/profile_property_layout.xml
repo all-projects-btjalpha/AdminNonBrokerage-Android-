@@ -37,6 +37,8 @@
 
 
 
+
+
                     <ImageView
                         android:id="@+id/building_image"
                         android:layout_width="match_parent"
@@ -45,7 +47,13 @@
                         android:src="@drawable/shape23"/>
 
 
-
+                    <ImageView
+                        android:id="@+id/iv_verify"
+                        style="@style/likeButton"
+                        android:contentDescription="like_icon"
+                        android:src="@drawable/tickmark"
+                        android:visibility="gone"
+                         />
 
 
                 </RelativeLayout>

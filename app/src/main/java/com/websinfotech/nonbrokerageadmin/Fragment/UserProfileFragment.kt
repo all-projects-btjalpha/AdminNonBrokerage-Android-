@@ -48,6 +48,9 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.toolbarUserProfile.toolbarBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         // Load user profile and properties
         loadUserProfile()
