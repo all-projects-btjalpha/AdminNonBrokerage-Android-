@@ -9,24 +9,36 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.websinfotech.nonbrokerageadmin.Base.DateFormat
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AllReview.Rating
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.GetSinglePropertyResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
+import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutReviewsUserDetailBinding
 
-class ReviewLayoutAdapter : ListAdapter<GetPropertyDetailResponse.Review, ReviewLayoutAdapter.MyViewHolder>(Diff) {
+class ReviewLayoutAdapter(val onClick : (Rating) -> Unit) : ListAdapter<Rating, ReviewLayoutAdapter.MyViewHolder>(Diff) {
 
-    inner class MyViewHolder(private val binding: LayoutReviewsUserDetailBinding): RecyclerView.ViewHolder(binding.root) {
-        fun bind(model: GetPropertyDetailResponse.Review) {
-//            Log.d("ReviewLayoutAdapter", "Binding review: ${model.msg}")
-            binding.tvReviewDetail.text = model.comment.toString()
+    inner class MyViewHolder(val binding: LayoutReviewsUserDetailBinding): RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(item: Rating) {
             try {
-                Glide.with(binding.root.context).load(model.profileimg).into(binding.imageUser)
-            }catch (e:Exception){
-                //
+                binding.tvReviewDetail.text = item.msg
+                Glide.with(binding.root.context).load(item.profileimg)
+                    .placeholder(R.drawable.dealer_img).error(R.drawable.dealer_img)
+                    .into(binding.imageUser)
+                binding.ratingVar.rating = item.rating.toFloat()
+                binding.tvTime.text = DateFormat().formatDateTime(item.datetime) ?: "Date not available"
+                binding.tvUserName.text = item.fullname.toString()
+            } catch (_: Exception) {
+
+
             }
 
-            binding.tvTime.text = model.review_date?.let { formatDateTime(it) } ?: "Date not available"
-            binding.tvUserName.text = model.fullname.toString()
+            binding.ivDelete.setOnClickListener {
+                onClick(item)
+            }
+
+
         }
     }
 
@@ -39,26 +51,16 @@ class ReviewLayoutAdapter : ListAdapter<GetPropertyDetailResponse.Review, Review
         holder.bind(review)
     }
 
-    object Diff : DiffUtil.ItemCallback<GetPropertyDetailResponse.Review>() {
-        override fun areItemsTheSame(oldItem: GetPropertyDetailResponse.Review, newItem: GetPropertyDetailResponse.Review): Boolean {
-//            return oldItem.id == newItem.id
+    object Diff : DiffUtil.ItemCallback<Rating>() {
+        override fun areItemsTheSame(oldItem: Rating, newItem: Rating): Boolean {
             return oldItem == newItem
         }
 
-        override fun areContentsTheSame(oldItem: GetPropertyDetailResponse.Review, newItem: GetPropertyDetailResponse.Review): Boolean {
+        override fun areContentsTheSame(oldItem: Rating, newItem: Rating): Boolean {
             return oldItem == newItem
         }
     }
 
 
-    private fun formatDateTime(datetime: String): String {
-        return try {
-            val inputFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
-            val outputFormat = java.text.SimpleDateFormat("dd MMM yyyy, hh:mm a", java.util.Locale.getDefault())
-            val date = inputFormat.parse(datetime)
-            outputFormat.format(date ?: java.util.Date())
-        } catch (e: Exception) {
-            "Invalid date"
-        }
-    }
+
 }

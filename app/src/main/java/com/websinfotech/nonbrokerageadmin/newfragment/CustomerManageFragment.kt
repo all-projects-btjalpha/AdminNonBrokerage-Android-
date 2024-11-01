@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
@@ -24,26 +25,35 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>(){
+class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>() {
+
+    private val pagerAdapter by lazy {
+        MyPagerCustomerAdapter(requireActivity(), onClick = {
+            val action =
+                CustomerManageFragmentDirections.actionCustomerManageFragmentToUserProfileFragment(it)
+            findNavController().navigate(action)
+        })
+    }
+
 
     @Inject
-    lateinit var viewModel : MainViewModel
+    lateinit var viewModel: MainViewModel
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?,
-    ): FragmentCustomerManageBinding=FragmentCustomerManageBinding.inflate(layoutInflater)
+    ): FragmentCustomerManageBinding = FragmentCustomerManageBinding.inflate(layoutInflater)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
 
-         loadViewPagerAdapter()
+        loadViewPagerAdapter()
 
 
         viewModel.adminHomePage()
-        viewModel.adminHomePageLiveData.observe(viewLifecycleOwner){
-            if (it.status=="success"){
-                binding.tvRemoveProveCount.text= it.inactive_user_count.toString()
+        viewModel.adminHomePageLiveData.observe(viewLifecycleOwner) {
+            if (it.status == "success") {
+                binding.tvRemoveProveCount.text = it.inactive_user_count.toString()
                 binding.totalPropertyCount.text = it.active_user_count.toString()
 
                 piechartCode(it)
@@ -53,13 +63,12 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>(){
     }
 
     private fun loadViewPagerAdapter() {
-        val pagerAdapter = MyPagerCustomerAdapter(requireActivity())
+
         binding.viewPager.adapter = pagerAdapter
 
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             when (position) {
                 0 -> tab.text = "Active"
-
                 1 -> tab.text = "InActive"
 
             }
@@ -68,7 +77,7 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>(){
 
 
 
-        binding.tabLayout.addOnTabSelectedListener(object  : TabLayout.OnTabSelectedListener {
+        binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tab?.view?.setBackgroundResource(R.drawable.selected_toggle_option)
             }
@@ -78,8 +87,6 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>(){
             }
 
             override fun onTabReselected(tab: TabLayout.Tab?) {
-
-                //as per condition
             }
         })
     }
@@ -92,7 +99,7 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>(){
             setDrawHoleEnabled(true)
             setDrawCenterText(true)
 
-            setCenterText("Total User\n"+homePageAdminResponse.total_user_count.toString())
+            setCenterText("Total User\n" + homePageAdminResponse.total_user_count.toString())
             setCenterTextSize(20f) // Set the text size
             setCenterTextColor(Color.BLACK) // Set the text color
             setCenterTextTypeface(Typeface.DEFAULT_BOLD)

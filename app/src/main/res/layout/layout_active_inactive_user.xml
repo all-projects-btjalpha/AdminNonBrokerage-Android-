@@ -2,55 +2,42 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="horizontal"
-    android:background="@color/white"
-    android:padding="@dimen/_5sdp"
     android:layout_margin="@dimen/_5sdp"
-    >
+    android:background="@color/white"
+    android:orientation="horizontal"
+    android:padding="@dimen/_5sdp">
 
-   <androidx.cardview.widget.CardView
-       android:layout_width="@dimen/_40sdp"
-       android:layout_height="@dimen/_40sdp"
-       app:cardCornerRadius="@dimen/_20sdp"
-       app:cardElevation="@dimen/_10sdp"
-       >
-       <ImageView
-           android:id="@+id/iv_profileimg"
-           android:layout_width="match_parent"
-           android:layout_height="match_parent"
-           android:src="@drawable/image27"
-           />
-   </androidx.cardview.widget.CardView>
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/iv_profileimg"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp" />
 
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
-        android:orientation="vertical"
-        >
+        android:orientation="vertical">
+
         <TextView
+            android:id="@+id/tv_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/tv_name"
-            android:text="Full Name"
             android:fontFamily="@font/poppins"
+            android:text="Full Name"
             android:textColor="@color/black"
-            android:textSize="@dimen/_15sdp"
-            />
+            android:textSize="@dimen/_15sdp" />
 
         <TextView
             android:id="@+id/tv_total_property_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="tv_total_property_count"
-            android:textSize="@dimen/_13sdp"
             android:fontFamily="@font/poppins"
-            />
+            android:text="tv_total_property_count"
+            android:textSize="@dimen/_13sdp" />
 
     </LinearLayout>
-
 
 
 </LinearLayout>

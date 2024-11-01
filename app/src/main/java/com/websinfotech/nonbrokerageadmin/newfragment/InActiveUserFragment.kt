@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.ActiveIAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.InActiveUserAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.ActiveAndInactiveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.featurerequest.FeatureListRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
@@ -18,10 +19,16 @@ import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class InActiveUserFragment : BaseFragment<FragmentInActiveUserBinding>() {
+class InActiveUserFragment(val inActiveUser : (String) -> Unit) : BaseFragment<FragmentInActiveUserBinding>() {
     @Inject
     lateinit var viewModel: MainViewModel
-    val adapter = InActiveUserAdapter()
+
+    private val inActiveUserAdapter by lazy {
+        InActiveUserAdapter(onClick = {
+            inActiveUser(it)
+        })
+    }
+
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -32,12 +39,10 @@ class InActiveUserFragment : BaseFragment<FragmentInActiveUserBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         setAdapter()
-
-        viewModel.activeInactiveUser(FeatureListRequest("1"))
+        viewModel.activeInactiveUser(ActiveAndInactiveRequest("1"))
         viewModel.activeInactiveUserLiveData.observe(viewLifecycleOwner){
             if (it!=null){
-
-                adapter.submitList(it.inactive_users)
+                inActiveUserAdapter.submitList(it.inactive_users)
             }
         }
 
@@ -45,7 +50,7 @@ class InActiveUserFragment : BaseFragment<FragmentInActiveUserBinding>() {
 
     private fun setAdapter() {
         binding.recyclerActive.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerActive.adapter = adapter
+        binding.recyclerActive.adapter = inActiveUserAdapter
     }
 
 

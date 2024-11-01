@@ -25,7 +25,7 @@ class FeaturedRequestListFragment : BaseFragment<FragmentFeaturedRequestListBind
 
     private val featureRequestListAdapter by lazy {
         FeatureRequestListAdapter(onSearchClick ={
-            val action = FeaturedRequestListFragmentDirections.actionFeaturedRequestListFragmentToPropertyDetailsFragment(it.property_id,it.uid.toString())
+           // val action = FeaturedRequestListFragmentDirections.actionFeaturedRequestListFragmentToPropertyDetailsFragment(it.property_id,it.uid.toString())
 
         })
     }

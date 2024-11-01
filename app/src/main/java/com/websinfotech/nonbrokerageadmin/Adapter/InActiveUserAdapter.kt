@@ -6,17 +6,21 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse.InactiveUser
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.InactiveUser
+
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.LayoutActiveInactiveUserBinding
 
-class InActiveUserAdapter : ListAdapter<InactiveUser, InActiveUserAdapter.MyViewHolder>(Diff) {
+class InActiveUserAdapter(val onClick : (String) -> Unit ) : ListAdapter<InactiveUser, InActiveUserAdapter.MyViewHolder>(Diff) {
 
     inner class MyViewHolder(val binding: LayoutActiveInactiveUserBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(model: InactiveUser) {
-            binding.tvName.text = model.fullname.toString()
+            binding.tvName.text = model.fullname
             binding.tvTotalPropertyCount.text = "Total Property" +" "+model.property_count.toString()
             Glide.with(binding.root.context).load(model.profileimg).placeholder(R.drawable.profile_account).into(binding.ivProfileimg)
+            itemView.setOnClickListener {
+                onClick(model.uid)
+            }
         }
     }
 

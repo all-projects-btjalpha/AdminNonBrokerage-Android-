@@ -9,16 +9,25 @@ import com.websinfotech.nonbrokerageadmin.newfragment.ActiveUserFragment
 import com.websinfotech.nonbrokerageadmin.newfragment.ApprovePropertyFragment
 import com.websinfotech.nonbrokerageadmin.newfragment.InActiveUserFragment
 
-class MyPagerCustomerAdapter  (fragmentActivity: FragmentActivity): FragmentStateAdapter(fragmentActivity) {
+class MyPagerCustomerAdapter(fragmentActivity: FragmentActivity, val onClick: (String) -> Unit) :
+    FragmentStateAdapter(fragmentActivity) {
     override fun getItemCount(): Int {
         return 2
     }
 
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> ActiveUserFragment()
-            1 -> InActiveUserFragment()
-            else -> ActiveUserFragment()
+            0 -> ActiveUserFragment(activeUserClick = {
+                onClick(it)
+            })
+
+            1 -> InActiveUserFragment(inActiveUser = {
+                onClick(it)
+            })
+
+            else -> ActiveUserFragment(activeUserClick = {
+
+            })
         }
     }
 }

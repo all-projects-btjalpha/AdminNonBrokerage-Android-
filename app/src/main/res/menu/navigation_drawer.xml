@@ -17,4 +17,10 @@
         android:id="@+id/search"
         android:title="Search"
         />
+
+    <item
+        android:id="@+id/Chat"
+        android:title="Chat with user"
+        />
+
 </menu>

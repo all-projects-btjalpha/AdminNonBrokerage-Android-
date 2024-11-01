@@ -51,33 +51,33 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         })
     }
 
-    private val featuredAdapter = HomeFeaturedAdapter(onFavoriteClick = {
+//    private val featuredAdapter = HomeFeaturedAdapter(onFavoriteClick = {
+//
+//    },
+//        onPropertyClick = {
+//            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
+//            findNavController().navigate(action)
+//        })
 
-    },
-        onPropertyClick = {
-            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
-            findNavController().navigate(action)
-        })
+//    private val propertyListingAdapter by lazy { PropertyListingAdapter(
+//        onClick = {
+//            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
+//            findNavController().navigate(action)
+//        }
+//    )}
+//    private val topUsersAdapter by lazy { TopUsersAdapter(
+//        onClick = {
+//             val action = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
+//            findNavController().navigate(action)
+//        }
+//    )}
 
-    private val propertyListingAdapter by lazy { PropertyListingAdapter(
-        onClick = {
-            val action = HomeFragmentDirections.actionHomeFragmentToPropertyDetailsFragment(it.property_id,it.uid)
-            findNavController().navigate(action)
-        }
-    )}
-    private val topUsersAdapter by lazy { TopUsersAdapter(
-        onClick = {
-             val action = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
-            findNavController().navigate(action)
-        }
-    )}
-
-    private val latestUsersAdapter by lazy { LatestUsersAdapter(
-        onClicks = {
-            val actions = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
-            findNavController().navigate(actions)
-        }
-    ) }
+//    private val latestUsersAdapter by lazy { LatestUsersAdapter(
+//        onClicks = {
+//            val actions = HomeFragmentDirections.actionHomeFragmentToUserProfileFragment(it.uid)
+//            findNavController().navigate(actions)
+//        }
+//    ) }
 
     override fun getFragmentBinding(
         inflater: LayoutInflater,
@@ -94,28 +94,28 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         setLatestUsersAdapter()
         setFeaturedAdapter()
 
-        binding.rvToolbar.setOnClickListener {
-//            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
-        }
+//        binding.rvToolbar.setOnClickListener {
+////            findNavController().navigate(R.id.action_homeFragment_to_userProfileFragment)
+//        }
 
-        binding.tvLatestExplore.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
-        }
+//        binding.tvLatestExplore.setOnClickListener {
+//            findNavController().navigate(R.id.action_homeFragment_to_latestUserFragment)
+//        }
 
-        binding.tvTopExplore.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
-        }
+//        binding.tvTopExplore.setOnClickListener {
+//            findNavController().navigate(R.id.action_homeFragment_to_topUserFragment)
+//        }
 
-        binding.explorePropertyList.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_explorePropertyFragment)
-        }
+//        binding.explorePropertyList.setOnClickListener {
+//            findNavController().navigate(R.id.action_homeFragment_to_explorePropertyFragment)
+//        }
 //        viewModel.viewProperties()
         viewModel.homePageadmin()
         viewModel.adminHomePageModelLiveData.observe(viewLifecycleOwner){
-          topUsersAdapter.submitList(it.top_users)
-          latestUsersAdapter.submitList(it.latest_users)
-          propertyListingAdapter.submitList(it.properties)
-            featuredAdapter.submitList(it.featured_properties)
+//          topUsersAdapter.submitList(it.top_users)
+//          latestUsersAdapter.submitList(it.latest_users)
+//          propertyListingAdapter.submitList(it.properties)
+//            featuredAdapter.submitList(it.featured_properties)
         }
 
         homeFilterOptionsAdapter.submitList(homeFilterList)
@@ -127,9 +127,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 //            }
 //        }
 
-        binding.featuredStateViewAll.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_featuredPropertiesFragment2)
-        }
+//        binding.featuredStateViewAll.setOnClickListener {
+//            findNavController().navigate(R.id.action_homeFragment_to_featuredPropertiesFragment2)
+//        }
     }
 
     private fun setHomeFilterAdapter() {
@@ -141,31 +141,31 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun setPropertyListingAdapter() {
-        binding.rvProperty.apply {
-            adapter = propertyListingAdapter
-            layoutManager = GridLayoutManager(requireContext(), 2)
-        }
+//        binding.rvProperty.apply {
+//            adapter = propertyListingAdapter
+//            layoutManager = GridLayoutManager(requireContext(), 2)
+//        }
     }
 
     private fun setFeaturedAdapter() {
-        binding.rvFeaturedScroll.apply {
-            adapter = featuredAdapter
-            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        }
+//        binding.rvFeaturedScroll.apply {
+//            adapter = featuredAdapter
+//            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+//        }
     }
 
     private fun setTopUsersAdapter() {
-        binding.rvTopUser.apply {
-            adapter = topUsersAdapter
-            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        }
+//        binding.rvTopUser.apply {
+//            adapter = topUsersAdapter
+//            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+//        }
     }
 
     private fun setLatestUsersAdapter() {
-        binding.rvLatestUser.apply {
-            adapter = latestUsersAdapter
-            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        }
+//        binding.rvLatestUser.apply {
+//            adapter = latestUsersAdapter
+//            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+//        }
     }
 
 }

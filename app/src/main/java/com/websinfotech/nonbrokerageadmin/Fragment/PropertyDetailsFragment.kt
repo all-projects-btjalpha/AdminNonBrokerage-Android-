@@ -11,22 +11,15 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import androidx.navigation.ui.navigateUp
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
 import com.websinfotech.nonbrokerageadmin.Adapter.EnvFacilityAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.ReviewLayoutAdapter
-
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
-import com.websinfotech.nonbrokerageadmin.Base.MySharedPreferences
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.deleteprop.DeletePropertyRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApproveOrDisapprove.ApproveOrDisapproveRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
@@ -40,357 +33,212 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
     @Inject
     lateinit var viewModel: MainViewModel
+
     private var phone_number: String? = null
     private var featured: String? = "No"
-    private val envFacilityAdapter by lazy {
-        EnvFacilityAdapter()
-    }
-
-    private var longitude: Double? = null
-    private var latitude: Double? = null
-    private var isDataLoaded = false
-
-
     private val args: PropertyDetailsFragmentArgs by navArgs()
-    lateinit var flagStatus: String
+    private val listImages: MutableMap<ImageView, String> = mutableMapOf()
 
-    private val reviewLayoutAdapter by lazy {
-        ReviewLayoutAdapter()
-    }
+    private var flagStatus = "0"
 
-    var listImages: MutableMap<ImageView, String> = mutableMapOf()
+    private val envFacilityAdapter by lazy { EnvFacilityAdapter() }
+    private val imageMap = mutableMapOf<ImageView, String>()
+
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
-    ): FragmentPropertyDetailsBinding = FragmentPropertyDetailsBinding.inflate(layoutInflater)
-
+    ): FragmentPropertyDetailsBinding = FragmentPropertyDetailsBinding.inflate(inflater, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val uid = MySharedPreferences(requireContext()).getToken()
+        setListeners()
+        setupAdapters()
+        fetchData()
+        observeLiveData()
+    }
 
-
-        binding.tvMarkFeature.setOnClickListener {
-            if (featured == "Yes") {
-                addFeatureAPICall("No")
-            } else {
-                addFeatureAPICall("Yes")
-            }
-        }
-
-
-
-
-
-
+    private fun setListeners() {
         binding.toolbarBack.setOnClickListener {
             findNavController().navigateUp()
         }
 
-
-
         binding.cvEditProperty.setOnClickListener {
-            val action  = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToEditPropertyFragment(args.uid,args.propertyId)
+            val action = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToEditPropertyFragment(
+                args.uid, args.propertyId
+            )
             findNavController().navigate(action)
-
         }
-        viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId, args.uid))
 
-        setenvFacilityAdapter()
-        setReviewAdapter()
+//        binding.tvMarkFeature.setOnClickListener {
+//            toggleFeatured()
+//        }
 
-
-
-        viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
-
-            Log.d("qwertyuio",data.property_details.status)
-            if (data.property_details.status == "1") {
-                binding.ivVerify.setImageResource(R.drawable.tickmark)
-            } else {
-                binding.ivVerify.setImageResource(R.drawable.verified)
-            }
-
-            featured = data.property_details.featured
-
-            val facilities = data.env_facilities ?: emptyList()
-            envFacilityAdapter.submitList(facilities)
-
-            val reviews = data.reviews ?: emptyList()
-
-            if (reviews != null) {
-                binding.viewAllReview.visibility = View.VISIBLE
-                reviewLayoutAdapter.submitList(reviews)
-            }
-
-            isDataLoaded = true
-
-            phone_number = data.property_details.phone_number
-
-            try {
-                if (data.property_images.size > 4) {
-                    val n = data.property_images.size
-                    binding.remainingImageTv.text = (n - 3).toString()
-                    val images = data.property_images
-
-//                    if (images.size > 4) {
-
-//                    }
-                }
-                listImages[binding.bigImage] = data.property_images[0]
-                listImages[binding.smallImage1] = data.property_images[1]
-                listImages[binding.smallImage2] = data.property_images[2]
-                listImages[binding.moreImg] = data.property_images[2]
-                Log.d("dssdddsdvds", listImages.toString())
-                Glide.with(requireContext()).load(data.property_images[0])
-                    .into(binding.bigImage)
-                Glide.with(requireContext()).load(data.property_images[1])
-                    .into(binding.smallImage1)
-                Glide.with(requireContext()).load(data.property_images[2])
-                    .into(binding.smallImage2)
-                Glide.with(requireContext()).load(data.property_images[3])
-                    .into(binding.moreImg)
-                Glide.with(requireContext()).load(data.user_details.profileimg)
-                    .placeholder(R.drawable.profile_account).into(binding.profileUserImage)
-            } catch (e: Exception) {
-                Log.e("DetailFullFragment", "Error loading images", e)
-            }
-            binding.smallImage1.setOnClickListener {
-                Glide.with(requireContext()).load(data.property_images[1]).into(binding.bigImage)
-                Glide.with(requireContext()).load(data.property_images[0]).into(binding.smallImage1)
-                swapImages(binding.bigImage, binding.smallImage1)
-            }
-            binding.smallImage2.setOnClickListener {
-                Glide.with(requireContext()).load(data.property_images[2]).into(binding.bigImage)
-                binding.smallImage2.load(data.property_images[1])
-                swapImages(binding.bigImage, binding.smallImage2)
-            }
-            binding.moreImg.setOnClickListener {
-                Glide.with(requireContext()).load(data.property_images[3]).into(binding.bigImage)
-                swapImages(binding.bigImage, binding.moreImg)
-                if (data.property_images.size > 4) {
-//                    ImageViewPagerDialogFragment(images,args.propertyId).show(parentFragmentManager, "ImageViewPagerDialogFragment")
-                }
-            }
-
-            binding.editReview.setOnClickListener {
-//                val action =
-//                    DetailFullFragmentDirections.actionDetailFullFragmentToALLReviewFragment(args.propertyId)
-//                findNavController().navigate(action)
-            }
-
-
-            val propertyDetails = data.property_details
-            try {
-                binding.propertyCategory.text = propertyDetails.category
-                binding.buildingName.text = propertyDetails.pr_name
-                binding.propertyAddress.text =
-                    uppercaseLowerCase(propertyDetails.city_name) + ", " + uppercaseLowerCase(
-                        propertyDetails.state_name
-                    )
-                binding.propertyPrice.text = "₹" + " " + propertyDetails.price
-                binding.tvMonthOrYear.text = uppercaseLowerCase(propertyDetails.plan_type)
-                binding.tvAddress1.text = uppercaseLowerCase(propertyDetails.address)
-                binding.tvAddressLine2.text = uppercaseLowerCase(propertyDetails.address2)
-                binding.tvBedroom.text = propertyDetails.bedroom + " " + "BedRoom"
-                binding.tvBathroom.text = propertyDetails.bathroom + " " + "Bathroom"
-                binding.tvTotalRoom.text = propertyDetails.total_rooms.toString() + " " + "Rooms"
-                binding.tvBalcony.text = propertyDetails.balcony.toString() + " " + "Balcony"
-                binding.nortSouth.text = propertyDetails.facing.toString()
-                binding.pricePermonth.text = "₹" + " " + propertyDetails.price.toString()
-                binding.locationTv.text =
-                    propertyDetails.city_name + " " + propertyDetails.state_name.toString() + " " + propertyDetails.pincode.toString()
-                binding.monthlyTv.text = " " + propertyDetails.plan_type.toString()
-                latitude = propertyDetails.lats.toDouble()
-                longitude = propertyDetails.longs.toDouble()
-
-
-                binding.openWhatsapp.setOnClickListener {
-                    val url = "https://api.whatsapp.com/send?phone=$phone_number"
-                    val intent = Intent(Intent.ACTION_VIEW)
-                    intent.data = Uri.parse(url)
-                    startActivity(intent)
-                }
-                if (data.property_details.featured == "Yes") {
-                    binding.tvMarkFeature.visibility = View.GONE
-                    binding.tvDeleteFeature.visibility = View.VISIBLE
-                    binding.tvDeleteFeature.text = "Delete Property"
-                    binding.tvDeleteFeature.background =
-                        ContextCompat.getDrawable(requireContext(), R.drawable.featured_background)
-                } else {
-                    binding.tvMarkFeature.visibility = View.VISIBLE
-                    binding.tvDeleteFeature.visibility = View.GONE
-                    binding.tvMarkFeature.text = "Mark Feature"
-                    binding.tvMarkFeature.background = ContextCompat.getDrawable(
-                        requireContext(),
-                        R.drawable.unfeatured_background
-                    )
-                }
-
-
-                binding.viewAllReview.setOnClickListener {
-                    val action =
-                        PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(
-                            args.propertyId,
-                            data.property_details.uid
-                        )
-                    findNavController().navigate(action)
-                }
-
-            } catch (e: Exception) {
-
-            }
-            // Handle user details
-            binding.tvOwnerName.text = data.user_details.fullname ?: "User Name"
-
-
-            if (data.property_details.status == "0") {
-                binding.tvDisapprove.visibility = View.GONE
-                binding.tvApprove.visibility = View.VISIBLE
-            }
-            if (data.property_details.status == "1") {
-                binding.tvDisapprove.visibility = View.VISIBLE
-                binding.tvApprove.visibility = View.GONE
-            }
-
-            // Open WhatsApp
-            binding.openWhatsapp.setOnClickListener {
-                val url = "https://api.whatsapp.com/send?phone=$phone_number"
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = Uri.parse(url)
-                startActivity(intent)
-            }
-
-            if (MySharedPreferences(requireContext()).getToken()
-                    .toString() == data.property_details.uid
-            ) {
-                binding.cvEditProperty.visibility = View.VISIBLE
-            }
-
-            binding.tvApprove.setOnClickListener {
-                loader.show()
-                flagStatus = "1"
-                viewModel.approveAndDisapproveLiveData(
-                    ApproveOrDisapproveRequest(
-                        flagStatus,
-                        args.propertyId
-                    )
-                )
-            }
-            flagStatus = data.property_details.status
-            showButtons(flagStatus)
-
-            binding.tvDisapprove.setOnClickListener {
-                loader.show()
-                flagStatus = "0"
-                viewModel.approveAndDisapproveLiveData(
-                    ApproveOrDisapproveRequest(
-                        flagStatus,
-                        args.propertyId
-                    )
-                )
-            }
-
-            binding.tvDeleteFeature.setOnClickListener {
-                viewModel.deleteProperty(DeletePropertyRequest(args.propertyId))
-                viewModel.deletePropertyLiveData.observe(viewLifecycleOwner) { response ->
-                    if (response.status == "success") {
-                        showErrorSnackBar("Deleted Successfully", false)
-                        findNavController().navigateUp()
-                    }
-                }
-            }
-
-
+        binding.tvApprove.setOnClickListener {
+            changePropertyStatus("1")
         }
-        viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
 
-            if (it.status == "success") {
-                // Update the flagStatus based on the response or pass the new status if available
-                flagStatus = if (flagStatus == "1") "0" else "1"
-                showButtons(flagStatus)
-                loader.dismiss()
-                showErrorSnackBar("Status changed successfully", false)
-            } else {
-                // Handle error case
-                loader.dismiss()
-                showErrorSnackBar("Failed to change status", true)
-            }
+        binding.tvDisapprove.setOnClickListener {
+            changePropertyStatus("0")
         }
+        binding.tvCheckReviews.setOnClickListener {
+            val action = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(args.propertyId,adminId)
+            findNavController().navigate(action)
+        }
+
+//        binding.tvDeleteFeature.setOnClickListener {
+//            deleteProperty()
+//        }
+
+//        binding.openWhatsapp.setOnClickListener {
+//            openWhatsApp()
+//        }
+
+        setupImageClickListeners()
     }
 
-    private fun setenvFacilityAdapter() {
+    private fun setupAdapters() {
         binding.rvEnvFacilities.apply {
             adapter = envFacilityAdapter
-            layoutManager =
-                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        }
+
+    }
+
+    private fun fetchData() {
+        viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId, args.uid))
+    }
+
+    private fun observeLiveData() {
+        viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
+            data?.let {
+                updateUI(it)
+                loadImages(it.property_images, it.user_details.profileimg)
+            }
+        }
+
+        viewModel.approveOrDisapproveLiveData.observe(viewLifecycleOwner) {
+            it?.let {
+                if (it.status == "success") {
+                    flagStatus = if (flagStatus == "1") "0" else "1"
+                    showButtons(flagStatus)
+                    showErrorSnackBar("Status changed successfully", false)
+                } else {
+                    showErrorSnackBar("Failed to change status", true)
+                }
+            }
+        }
+
+        viewModel.deletePropertyLiveData.observe(viewLifecycleOwner) { response ->
+            if (response.status == "success") {
+                showErrorSnackBar("Deleted Successfully", false)
+                findNavController().navigateUp()
+            }
+        }
+    }
+
+    private fun updateUI(data: GetPropertyDetailResponse) {
+        // Update property details
+        binding.apply {
+            propertyCategory.text = data.property_details.category
+            buildingName.text = data.property_details.pr_name
+            propertyAddress.text = "${data.property_details.city_name}, ${data.property_details.state_name}"
+            propertyPrice.text = "₹ ${data.property_details.price}"
+            tvMonthOrYear.text = data.property_details.plan_type
+            tvAddress1.text = data.property_details.address
+            tvAddressLine2.text = data.property_details.address2
+            tvBedroom.text = "${data.property_details.bedroom} Bedroom"
+            tvBathroom.text = "${data.property_details.bathroom} Bathroom"
+            tvTotalRoom.text = "${data.property_details.total_rooms} Rooms"
+            tvBalcony.text = "${data.property_details.balcony} Balcony"
+            nortSouth.text = data.property_details.facing
+//            pricePermonth.text = "₹ ${data.property_details.price}"
+//            locationTv.text = "${data.property_details.city_name}, ${data.property_details.state_name}, ${data.property_details.pincode}"
+
+//             Load user profile image
+            Glide.with(requireContext()).load(data.user_details.profileimg)
+                .placeholder(R.drawable.profile_account).into(profileUserImage)
+
+            // Set property approval/disapproval status
+            showButtons(data.property_details.status)
+        }
+
+        phone_number = data.property_details.phone_number
+        featured = data.property_details.featured
+        flagStatus = data.property_details.status
+    }
+
+    private fun loadImages(images: List<String>, userProfileImg: String) {
+        try {
+            // Map each ImageView with its respective image URL
+            listImages[binding.bigImage] = images[0]
+            listImages[binding.smallImage1] = images[1]
+            listImages[binding.smallImage2] = images[2]
+            listImages[binding.moreImg] = images[3]
+
+            // Load images into the views using Glide
+            Glide.with(requireContext()).load(images[0]).into(binding.bigImage)
+            Glide.with(requireContext()).load(images[1]).into(binding.smallImage1)
+            Glide.with(requireContext()).load(images[2]).into(binding.smallImage2)
+            Glide.with(requireContext()).load(images[3]).into(binding.moreImg)
+
+            setupImageClickListeners() // Set up click listeners for swapping images
+        } catch (e: Exception) {
+            Log.e("PropertyDetailsFragment", "Error loading images", e)
         }
     }
 
 
-    private fun showButtons(flagStatus: String) {
-        //
-        when (flagStatus) {
-            "1" -> {
-                binding.tvDisapprove.visibility = View.GONE
-                binding.tvApprove.visibility = View.VISIBLE
-            }
 
-            "0" -> {
-                binding.tvDisapprove.visibility = View.VISIBLE
-                binding.tvApprove.visibility = View.GONE
-            }
-        }
+    private fun toggleFeatured() {
+        val newFeatureStatus = if (featured == "Yes") "No" else "Yes"
+        viewModel.adminAddFeature(AddFeatureRename(newFeatureStatus, args.propertyId))
+        featured = newFeatureStatus
+       // binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeatured" else "Mark Featured"
+    }
+
+    private fun changePropertyStatus(newStatus: String) {
+        viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(newStatus, args.propertyId,args.uid))
+        flagStatus = newStatus
+    }
+
+    private fun deleteProperty() {
+        viewModel.deleteProperty(DeletePropertyRequest(args.propertyId))
+    }
+
+    private fun openWhatsApp() {
+        val url = "https://api.whatsapp.com/send?phone=$phone_number"
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
+
+
+
+    private fun showButtons(status: String) {
+//        binding.tvDisapprove.visibility = if (status == "1") View.GONE else View.VISIBLE
+//        binding.tvApprove.visibility = if (status == "0") View.GONE else View.VISIBLE
     }
 
     private fun swapImages(imageView1: ImageView, imageView2: ImageView) {
-        val image1 = listImages[imageView1]
-        val image2 = listImages[imageView2]
+        val image1Url = listImages[imageView1]
+        val image2Url = listImages[imageView2]
 
-        if (image1 != null && image2 != null) {
-            imageView1.load(image2)
-            imageView2.load(image1)
-            listImages[imageView1] = image2
-            listImages[imageView2] = image1
+        if (image1Url != null && image2Url != null) {
+            // Swap the images visually
+            Glide.with(requireContext()).load(image2Url).into(imageView1)
+            Glide.with(requireContext()).load(image1Url).into(imageView2)
+
+            // Update the map to reflect the new positions of the images
+            listImages[imageView1] = image2Url
+            listImages[imageView2] = image1Url
         } else {
-
-            Log.w(
-                "DetailFullFragment",
-                "Cannot swap images, one or both of the image references are null."
-            )
+            Log.w("PropertyDetailsFragment", "Image swapping failed: image URLs are null.")
         }
     }
 
-
-    private fun setReviewAdapter() {
-        binding.rvReview.apply {
-            adapter = reviewLayoutAdapter
-            layoutManager = LinearLayoutManager(requireContext())
-        }
-    }
-
-    private fun addFeatureAPICall(yesOrNo: String) {
-        viewModel.adminAddFeature(AddFeatureRename(yesOrNo, args.propertyId))
-        if (yesOrNo == "Yes") {
-            binding.tvMarkFeature.setBackgroundResource(R.drawable.unfeatured_background)
-            binding.tvMarkFeature.text = "Unfeatured"
-            featured = "Yes"
-        } else {
-            binding.tvMarkFeature.setBackgroundResource(R.drawable.featured_background)
-            binding.tvMarkFeature.text = "Make Unfeatured"
-            featured = "No"
-        }
-    }
-
-    private fun addFeatureAPIResponse() {
-        viewModel.adminAddFeatureLiveData.observe(viewLifecycleOwner) { response ->
-            if (response.status == "success") {
-
-
-            } else {
-
-            }
-        }
+    private fun setupImageClickListeners() {
+        binding.smallImage1.setOnClickListener { swapImages(binding.bigImage, binding.smallImage1) }
+        binding.smallImage2.setOnClickListener { swapImages(binding.bigImage, binding.smallImage2) }
+        binding.moreImg.setOnClickListener { swapImages(binding.bigImage, binding.moreImg) }
     }
 
 }

@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.SearchItemAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
@@ -28,20 +29,10 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>() {
     private var isBottomSheetShowing = false
     private val searchAdapter by lazy {
         SearchItemAdapter(onclick = {
-            // val action =SearchFragmentDirections.actionSearchFragmentToPropertyDetailsFragment(it.property_id)
-            //findNavController().navigate(action)
-
+             val action =SearchFragmentDirections.actionSearchFragmentToPropertyDetailsFragment(it.property_id,it.uid)
+            findNavController().navigate(action)
         })
     }
-
-
-//    override fun onCreateView(
-//        inflater: LayoutInflater, container: ViewGroup?,
-//        savedInstanceState: Bundle?
-//    ): View? {
-//        // Inflate the layout for this fragment
-//        return inflater.inflate(R.layout.fragment_search, container, false)
-//    }
 
     override fun getFragmentBinding(
         inflater: LayoutInflater,

@@ -24,8 +24,8 @@ class LatestUserFragment : BaseFragment<FragmentLatestUserBinding>() {
 
     private val latestUsersAdapter by lazy {
         LatestUserExploreAdapter(onClick = {
-            val action = LatestUserFragmentDirections.actionLatestUserFragmentToUserProfileFragment(it.uid)
-            findNavController().navigate(action)
+//            val action = LatestUserFragmentDirections.actionLatestUserFragmentToUserProfileFragment(it.uid)
+//            findNavController().navigate(action)
         })
     }
     private var demoList = ArrayList<DemoModel>().apply {

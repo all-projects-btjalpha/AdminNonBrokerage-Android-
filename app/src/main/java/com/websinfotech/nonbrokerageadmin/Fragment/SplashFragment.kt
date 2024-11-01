@@ -30,18 +30,18 @@ class SplashFragment : BaseFragment<FragmentSplash2Binding>() {
 
 
 
-        GlobalScope.launch(Dispatchers.Main) {
-            delay(2000)
-
-            val sharedPrefs = MySharedPreferences(requireContext())
-            val isLoggedIn = sharedPrefs.getLoginStatus()
-            if (isLoggedIn){
-              //  findNavController().navigate(R.id.action_splashFragment_to_homeFragment)
-                findNavController().navigate(R.id.action_splashFragment_to_paymentFragment)
-            }else {
-                findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
-            }
-        }
+//        GlobalScope.launch(Dispatchers.Main) {
+//            delay(2000)
+//
+//            val sharedPrefs = MySharedPreferences(requireContext())
+//            val isLoggedIn = sharedPrefs.getLoginStatus()
+//            if (isLoggedIn){
+//              //  findNavController().navigate(R.id.action_splashFragment_to_homeFragment)
+//                findNavController().navigate(R.id.action_splashFragment_to_paymentFragment)
+//            }else {
+//                findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+//            }
+//        }
 
 
     }

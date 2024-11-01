@@ -2,9 +2,26 @@ package com.websinfotech.nonbrokerageadmin.MVVM.ViewModel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.City.CityRequest
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.City.CityResponse
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.State.StateLocationsResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.ActiveAndInactiveRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.ActiveInactiveResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.ChatUsers.AllChatUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.ChatUsers.AllChatUsersRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.FetchMessages.FetchMessagesRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.FetchMessages.FetchMessagesResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.SendMessages.SendMessagesRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.SendMessages.SendMessagesResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AllReview.AllReviewRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AllReview.AllReviewResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteAPIs.DeleteRating.DeleteReviewRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteAPIs.DeleteRating.DeleteReviewResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.SearchUser.SearchUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.SearchUser.searchUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
@@ -158,8 +175,8 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
         repo.paymentHistoryGet()
     }
 
-    val activeInactiveUserLiveData : LiveData<ActiveInactiveUserResponse> get() = repo.activeInactiveUserLiveData
-    fun activeInactiveUser(body : FeatureListRequest){
+    val activeInactiveUserLiveData : LiveData<ActiveInactiveResponse> get() = repo.activeInactiveUserLiveData
+    fun activeInactiveUser(body : ActiveAndInactiveRequest){
         repo.activeInactiveUser(body)
     }
 
@@ -167,5 +184,55 @@ class MainViewModel @Inject constructor(private val repo: MainRepo) : ViewModel(
     fun dateWisePaymentApi(body : DatewisePaymentRequest){
         repo.dateWisePaymentApi(body)
     }
+
+    val getCityLiveData : LiveData<CityResponse>
+        get() = repo.getCityLiveData
+    fun getCityViewModel(body : CityRequest){
+        repo.getCityFun(body)
+    }
+
+    val getStateLiveData : LiveData<StateLocationsResponse>
+        get() = repo.getStatesLiveData
+    fun getStateViewModel(){
+        repo.getStatesFun()
+    }
+
+    val searchUserLiveData : LiveData<SearchUserResponse>
+        get() = repo.getSearchUserLiveData
+
+    fun getSearchUserViewModel(body : searchUserRequest){
+        repo.searchUserFun(body)
+    }
+
+    val chatUsersLiveData : LiveData<AllChatUserResponse>
+        get() = repo.chatUsersLiveData
+    fun chatUserFun(body : AllChatUsersRequest){
+        repo.chatUsersFun(body)
+    }
+
+    val fetchMessagesLiveData : LiveData<FetchMessagesResponse>
+        get() = repo.fetchMessagesLiveData
+    fun fetchMessagesFun(body : FetchMessagesRequest){
+        repo.fetchMessagesFun(body)
+    }
+
+    val sendMessagesLiveData  : LiveData<SendMessagesResponse>
+        get() = repo.sendMessagesLiveData
+    fun sendMessagesFun(body : SendMessagesRequest){
+        repo.sendMessagesFun(body)
+    }
+
+    val deleteReviewLiveData : LiveData<DeleteReviewResponse>
+        get() = repo.deleteReviewLiveData
+    fun deleteReviewFun(body : DeleteReviewRequest){
+        repo.deleteReviewFun(body)
+    }
+
+    val allReviewLiveData : LiveData<AllReviewResponse>
+        get() = repo.allReviewListLiveData
+    fun allReviewFun (body : AllReviewRequest){
+        repo.allReviewsFun(body)
+    }
+
 
 }

@@ -1,0 +1,13 @@
+package com.websinfotech.nonbrokerageadmin.Firebasechat.Model
+
+data class RecentChats(
+    val friendid: String? = "",
+    val friendsimage: String? = "",
+    val time: String? = "",
+    val name: String? = "",
+    val sender: String? = "",
+    val message: String? = "",
+    val person: String? = "",
+    val status: String? = "",
+
+    )

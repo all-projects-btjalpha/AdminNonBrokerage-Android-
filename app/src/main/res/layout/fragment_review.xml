@@ -56,9 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="25dp"
-
-            app:cardBackgroundColor="#F5F4F8"
-            >
+            app:cardBackgroundColor="#F5F4F8">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -67,20 +65,6 @@
                 android:orientation="horizontal"
                 android:background="#F5F4F8">
 
-<!--                <RelativeLayout-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="@dimen/_90sdp">-->
-<!--                -->
-
-<!--                    <ImageView-->
-<!--                        android:layout_width="wrap_content"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:layout_marginStart="@dimen/_6sdp"-->
-
-<!--                        android:layout_marginTop="8dp"/>-->
-
-<!--                    -->
-<!--                </RelativeLayout>-->
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="@dimen/_80sdp"
@@ -111,9 +95,8 @@
                             android:id="@+id/tv_appartment"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins"
-                            android:text="Apartment"
-                            android:textSize="8sp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:textSize="@dimen/_8sdp"
                             android:layout_gravity="center"
                             android:textColor="@color/white"
                             />
@@ -136,7 +119,6 @@
                         android:id="@+id/tv_property_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sky Dandelions\nApartment"
                         android:textColor="#252B5C"
                         android:fontFamily="@font/poppins_medium"/>
 
@@ -155,8 +137,7 @@
                             android:id="@+id/avg_rating"
                             android:layout_marginStart="@dimen/_5sdp"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="4.9"/>
+                            android:layout_height="wrap_content"/>
 
                     </LinearLayout>
 
@@ -183,8 +164,7 @@
                             android:layout_toRightOf="@id/location"
                             android:layout_alignTop="@id/location"
                             android:textSize="@dimen/_12sdp"
-                            android:fontFamily="@font/poppins"
-                            android:text="India"/>
+                            android:fontFamily="@font/poppins" />
 
                     </RelativeLayout>
 

@@ -39,11 +39,11 @@ class ForgetPassword1Fragment : BaseFragment<FragmentForgetPassword1Binding>() {
             }
 
 
-            viewModel.adminForgetEmailLiveData.observe(viewLifecycleOwner){
-             if (it.status=="success"){
-                 findNavController().navigate(R.id.action_forgetPassword1Fragment_to_fogetPass2Fragment)
-             }
-            }
+//            viewModel.adminForgetEmailLiveData.observe(viewLifecycleOwner){
+//             if (it.status=="success"){
+//                 findNavController().navigate(R.id.action_forgetPassword1Fragment_to_fogetPass2Fragment)
+//             }
+//            }
 
         }
     }

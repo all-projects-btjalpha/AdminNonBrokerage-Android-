@@ -1,8 +1,25 @@
 package com.websinfotech.nonbrokerageadmin.MVVM
 
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.City.CityRequest
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.City.CityResponse
+import com.nonbrokerageadmin.MVVM.APIModel.Locations.State.StateLocationsResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.ActiveAndInactiveRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.ActiveAndInactiveUsers.ActiveInactiveResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.ChatUsers.AllChatUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.ChatUsers.AllChatUsersRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.FetchMessages.FetchMessagesRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.FetchMessages.FetchMessagesResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.SendMessages.SendMessagesRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AdminChat.SendMessages.SendMessagesResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AllReview.AllReviewRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.AllReview.AllReviewResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteAPIs.DeleteRating.DeleteReviewRequest
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteAPIs.DeleteRating.DeleteReviewResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.DeleteUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Login.LoginResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.SearchUser.SearchUserResponse
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.SearchUser.searchUserRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureRename
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.addfeature.AddFeatureResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.approvedispproveprop.ActiveInactiveUserResponse
@@ -128,10 +145,38 @@ interface Service {
 
 
     @POST("active_inactive_user.php")
-    fun activeInactiveUser(@Body featureListRequest: FeatureListRequest) : Call<ActiveInactiveUserResponse>
+    fun activeInactiveUser(@Body body :  ActiveAndInactiveRequest) : Call<ActiveInactiveResponse>
 
     @POST("payment_date_wise.php")
     fun dateWisePaymentApi(@Body datewisePaymentRequest: DatewisePaymentRequest) : Call<DateWisePaymentResponse>
+
+
+    @POST("fetch_city.php")
+    fun getCity(@Body body: CityRequest): Call<CityResponse>
+
+    @GET("all_states.php")
+    fun getState(): Call<StateLocationsResponse>
+
+    @POST("user_search.php")
+    fun searchUserService( @Body  body : searchUserRequest) : Call<SearchUserResponse>
+
+    @GET("admin_all_chat_user.php")
+    fun chatUsersServices() : Call<AllChatUserResponse>
+
+    @POST("admin_send_msg.php")
+    fun sendMessagesServices(@Body body : SendMessagesRequest) : Call<SendMessagesResponse>
+
+    @POST("admin_fetch_msg.php")
+    fun fetchMessagesServices(@Body body : FetchMessagesRequest) : Call<FetchMessagesResponse>
+
+
+    @POST("delete_rating.php")
+    fun deleteReview(@Body  body : DeleteReviewRequest) : Call<DeleteReviewResponse>
+
+    @POST("view_all_rating.php")
+    fun allReviewServices (@Body body : AllReviewRequest) : Call<AllReviewResponse>
+
+
 
 
 

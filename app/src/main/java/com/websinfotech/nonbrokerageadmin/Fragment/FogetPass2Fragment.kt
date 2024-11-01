@@ -54,13 +54,13 @@ class FogetPass2Fragment : BaseFragment<FragmentFogetPass2Binding>() {
             }
 
 
-            viewModel.adminForgetPasswordLiveData.observe(viewLifecycleOwner){
-               if (it.status == "success"){
-                   PasswordChangeBottomsheetFragment(onFinishClick = {
-                     findNavController().navigate(R.id.action_fogetPass2Fragment_to_loginFragment)
-                   }).show(childFragmentManager,"PasswordChangeBottomsheetFragment")
-               }
-            }
+//            viewModel.adminForgetPasswordLiveData.observe(viewLifecycleOwner){
+//               if (it.status == "success"){
+//                   PasswordChangeBottomsheetFragment(onFinishClick = {
+//                     findNavController().navigate(R.id.action_fogetPass2Fragment_to_loginFragment)
+//                   }).show(childFragmentManager,"PasswordChangeBottomsheetFragment")
+//               }
+//            }
 
         }
 

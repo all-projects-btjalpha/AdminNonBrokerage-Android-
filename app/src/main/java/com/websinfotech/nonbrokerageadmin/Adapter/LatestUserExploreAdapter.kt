@@ -17,14 +17,12 @@ class LatestUserExploreAdapter(val onClick: (LatestUserResponse.User) -> Unit) :
     inner class MyViewHolder(val binding: TopUserExploreBinding): RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: LatestUserResponse.User) {
-            binding.textView5.text = item.name.toString()
-            if(item.profileimg != "") {
-                Glide.with(binding.root.context).load(item.profileimg).placeholder(R.drawable.user_img).into(binding.circleImageView)
-            }
-
             try {
-
-            }catch (e:Exception){
+                binding.textView5.text = item.name.toString()
+                if(item.profileimg != "") {
+                    Glide.with(binding.root.context).load(item.profileimg).placeholder(R.drawable.user_img).into(binding.circleImageView)
+                }
+            }catch (_:Exception){
                 //
             }
 

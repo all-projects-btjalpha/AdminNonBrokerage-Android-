@@ -14,4 +14,6 @@
     <color name= "building_active">#8DFF00</color>
     <color name= "building_deactive">#FA2D2D</color>
     <color name="Darkblue">#252B5C</color>
+    <color name="cardViewSelectBg">#1F4C6B</color>
+    <color name="boldTextColor">#252B5C</color>
 </resources>

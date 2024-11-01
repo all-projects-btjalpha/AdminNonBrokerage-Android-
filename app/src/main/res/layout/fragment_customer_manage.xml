@@ -1,198 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
     tools:context=".newfragment.CustomerManageFragment">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/tv_property_management"
-            android:text="Customer Management"
-            android:textColor="@color/Darkgray1"
-            android:textSize="@dimen/_20sdp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="@dimen/_30sdp"
-            android:layout_marginStart="@dimen/_15sdp"
-            android:fontFamily="@font/poppins_bold"
-            app:layout_constraintTop_toBottomOf="@id/card_menu"/>
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tv_des_property"
+            android:id="@+id/tv_property_management"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/_12sdp"
-            android:fontFamily="@font/poppins"
-            android:visibility="gone"
-            android:text="Forem ipsum dolor sit amet"
-            app:layout_constraintTop_toBottomOf="@id/tv_property_management"
-            app:layout_constraintStart_toStartOf="@id/tv_property_management"
-            android:layout_marginTop="@dimen/_5sdp"
-            />
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Customer Management"
+            android:textColor="@color/Darkgray1"
+            android:textSize="@dimen/_20sdp" />
+
 
         <androidx.cardview.widget.CardView
             android:id="@+id/card_property_overView"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_200sdp"
-            app:layout_constraintTop_toBottomOf="@id/tv_des_property"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_20sdp"
-            app:layout_constraintWidth_percent="0.87"
-            app:layout_constraintStart_toStartOf="@id/tv_des_property"
             app:cardCornerRadius="@dimen/_15sdp"
-            android:backgroundTint="#F5F4F8"
-            app:cardElevation="0dp"
-            >
-            <androidx.constraintlayout.widget.ConstraintLayout
+            app:cardElevation="1dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                >
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/tv_remove_prove_count"
-                    android:text="100"
-                    android:textSize="@dimen/_20sdp"
-                    android:textColor="@color/Darkgray1"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginTop="@dimen/_27sdp"
-                    android:fontFamily="@font/poppins_bold"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/tv_remove_property"
-                    android:text="Inactive Customer"
-                    android:textSize="@dimen/_12sdp"
-                    android:fontFamily="@font/poppins"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    app:layout_constraintTop_toBottomOf="@id/tv_remove_prove_count"
-                    app:layout_constraintStart_toStartOf="@id/tv_remove_prove_count"
-                    android:textColor="@color/Darkgray1"
-                    />
+                    android:layout_weight="@integer/material_motion_duration_long_1"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/total_property_count"
-                    android:text="500"
-                    app:layout_constraintTop_toBottomOf="@id/tv_remove_property"
-                    app:layout_constraintStart_toStartOf="@id/tv_remove_property"
-                    android:textColor="@color/Darkgray1"
-                    android:textSize="@dimen/_20sdp"
-                    android:fontFamily="@font/poppins_bold"
-                    android:layout_marginTop="@dimen/_27sdp"
-                    />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/tv_total_propeerty"
-                    android:text="Active Customer"
-                    android:textSize="@dimen/_12sdp"
-                    android:fontFamily="@font/poppins"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    app:layout_constraintStart_toStartOf="@id/total_property_count"
-                    android:textColor="@color/Darkgray1"
-                    app:layout_constraintTop_toBottomOf="@id/total_property_count"
-                    />
+                    <TextView
+                        android:id="@+id/tv_remove_prove_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_27sdp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="100"
+                        android:textColor="@color/Darkgray1"
+                        android:textSize="@dimen/_20sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
+
+                    <TextView
+                        android:id="@+id/tv_remove_property"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Inactive Customer"
+                        android:textColor="@color/Darkgray1"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <TextView
+                        android:id="@+id/total_property_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_27sdp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="500"
+                        android:textColor="@color/Darkgray1"
+                        android:textSize="@dimen/_20sdp" />
+
+                    <TextView
+                        android:id="@+id/tv_total_propeerty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Active Customer"
+                        android:textColor="@color/Darkgray1"
+                        android:textSize="@dimen/_12sdp" />
+
+                </LinearLayout>
 
                 <com.github.mikephil.charting.charts.PieChart
                     android:id="@+id/pieChart"
                     android:layout_width="@dimen/_150sdp"
                     android:layout_height="@dimen/_160sdp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    android:layout_marginBottom="@dimen/_20sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_centerHorizontal="true"
+                    android:layout_centerHorizontal="true" />
 
-                    android:layout_marginTop="50dp" />
+            </LinearLayout>
 
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.cardview.widget.CardView>
 
+
         <androidx.cardview.widget.CardView
             android:id="@+id/card_tablayout"
-            android:layout_width="0dp"
-            app:cardElevation="0dp"
+            android:layout_width="match_parent"
             android:layout_height="@dimen/_40sdp"
-            app:layout_constraintWidth_percent="0.9"
-            app:layout_constraintStart_toStartOf="@id/tv_property_management"
-            android:backgroundTint="@color/grayRealEstate"
-            app:layout_constraintTop_toBottomOf="@id/card_property_overView"
+            android:layout_margin="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_30sdp"
+            android:backgroundTint="@color/grayRealEstate"
             app:cardCornerRadius="@dimen/_30sdp"
-
-            >
+            app:cardElevation="0dp">
 
             <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tab_layout"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_30sdp"
                 android:layout_gravity="center"
-                android:id="@+id/tab_layout"
                 android:background="@color/grayRealEstate"
-                app:tabSelectedTextAppearance="@color/Darkgray1"
-                app:tabSelectedTextColor="@color/Darkgray1"
                 app:tabIndicatorColor="@color/white"
-                >
+                app:tabSelectedTextAppearance="@color/Darkgray1"
+                app:tabSelectedTextColor="@color/Darkgray1">
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Active"
-                    />
+                    android:text="Active" />
+
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Inactive"
-                    />
+                    android:text="Inactive" />
 
             </com.google.android.material.tabs.TabLayout>
 
 
-
         </androidx.cardview.widget.CardView>
 
-        <TextView
-            android:id="@+id/viewAll"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ViewAll"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/card_tablayout"
-            app:layout_constraintEnd_toEndOf="@id/card_tablayout"
-            android:layout_marginTop="@dimen/_10sdp"
-            />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/view_pager"
             android:layout_width="match_parent"
-            android:layout_marginStart="@dimen/_10sdp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            app:layout_constraintStart_toStartOf="@id/tv_property_management"
-            app:layout_constraintBottom_toTopOf="@id/view"
-            app:layout_constraintTop_toBottomOf="@id/viewAll"
-            />
-
-        <View
-            android:id="@+id/view"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_40sdp"
-            app:layout_constraintTop_toBottomOf="@id/view_pager"
-            app:layout_constraintBottom_toBottomOf="parent"
-            />
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/_10sdp"/>
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
-</androidx.core.widget.NestedScrollView>
+</LinearLayout>

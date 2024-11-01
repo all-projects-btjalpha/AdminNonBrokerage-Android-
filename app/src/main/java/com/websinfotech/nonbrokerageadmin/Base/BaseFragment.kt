@@ -27,6 +27,7 @@ abstract class BaseFragment<B : ViewBinding> : Fragment() {
 
     lateinit var binding: B
     lateinit var loader: Dialog
+    val adminId = "e84598dd71eb99b8538f174f02e6196c"
 
 
     override fun onCreateView(

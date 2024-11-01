@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
     tools:context=".Fragment.EditPropertyFragment">
 
     <LinearLayout
@@ -13,30 +14,28 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center_horizontal"
-            android:padding="@dimen/_5sdp"
-            android:background="@color/white"
+            android:layout_height="?actionBarSize"
             android:layout_marginTop="@dimen/_25sdp"
-            android:layout_height="?actionBarSize">
+            android:background="@color/white"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:padding="@dimen/_5sdp">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/toolbar_back"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                app:cardCornerRadius="@dimen/_100sdp"
-                app:cardElevation="0dp"
                 app:cardBackgroundColor="@color/grayRealEstate"
-                >
+                app:cardCornerRadius="@dimen/_100sdp"
+                app:cardElevation="0dp">
 
                 <ImageView
 
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/description"
-                    android:src="@drawable/ic_back"
                     android:layout_gravity="center"
-                    />
+                    android:contentDescription="@string/description"
+                    android:src="@drawable/ic_back" />
 
             </androidx.cardview.widget.CardView>
 
@@ -45,10 +44,10 @@
                 android:id="@+id/toolbar_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
                 android:layout_centerVertical="true"
+                android:layout_gravity="center"
                 android:fontFamily="@font/poppins_medium"
-                android:text="real estate"
+                android:text="Edit Property"
                 android:textAlignment="center"
                 android:textSize="@dimen/_15sdp" />
 
@@ -56,17 +55,17 @@
                 android:id="@+id/cv_toolbar_delete"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                app:cardCornerRadius="@dimen/_100sdp"
-                app:cardElevation="0dp"
-                android:layout_marginEnd="@dimen/_10sdp"
                 android:layout_alignParentEnd="true"
-                app:cardBackgroundColor="@color/grayRealEstate">
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:cardBackgroundColor="@color/grayRealEstate"
+                app:cardCornerRadius="@dimen/_100sdp"
+                app:cardElevation="0dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/delete"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center"
+                    android:src="@drawable/delete" />
 
             </androidx.cardview.widget.CardView>
         </RelativeLayout>
@@ -80,10 +79,10 @@
             android:layout_marginHorizontal="@dimen/_10sdp"
             android:layout_marginTop="5dp"
             android:layout_weight="@integer/material_motion_duration_long_1"
-            android:inputType="textCapSentences"
             android:background="@drawable/edittext"
             android:drawableEnd="@drawable/house"
             android:hint="Enter your house name"
+            android:inputType="textCapSentences"
             android:paddingStart="@dimen/_10sdp"
             android:paddingEnd="@dimen/_10sdp"
             android:textSize="@dimen/_15sdp" />
@@ -92,16 +91,45 @@
             style="@style/addPropertyTextStyle"
             android:text="Enter Property Description" />
 
+
         <EditText
+            android:layout_marginEnd="@dimen/_10sdp"
             android:id="@+id/et_property_description"
             style="@style/addPropertyEditTextStyle"
             android:drawableStart="@drawable/bx_home"
             android:hint="3 BHK in a posh colony"
-            android:textColorHint="#808080"
-            android:inputType="textCapSentences" />
+            android:inputType="textCapSentences"
+            android:textColorHint="#808080" />
 
 
 
+        <TextView
+            style="@style/addPropertyTextStyle"
+            android:text="Property Available From" />
+
+        <LinearLayout
+            android:id="@+id/ll_available_from"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginRight="@dimen/_15sdp"
+            android:background="@drawable/edittext"
+            android:drawablePadding="@dimen/_10sdp"
+            android:gravity="center"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:id="@+id/tv_available_from_date"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@null"
+                android:hint="Ex : 12 Nov 2002"
+                android:padding="10dp"
+                android:textSize="@dimen/_15sdp"/>
+
+        </LinearLayout>
 
 
         <TextView
@@ -187,8 +215,8 @@
             style="@style/addPropertyEditTextStyle"
             android:drawableStart="@drawable/bx_home"
             android:hint="Address"
-            android:textColorHint="#808080"
-            android:inputType="textCapSentences" />
+            android:inputType="textCapSentences"
+            android:textColorHint="#808080" />
 
         <TextView
             style="@style/addPropertyTextStyle"
@@ -199,8 +227,8 @@
             style="@style/addPropertyEditTextStyle"
             android:drawableStart="@drawable/bx_home"
             android:hint="Address"
-            android:textColorHint="#808080"
-            android:inputType="textCapSentences" />
+            android:inputType="textCapSentences"
+            android:textColorHint="#808080" />
 
         <TextView
             style="@style/addPropertyTextStyle"
@@ -229,9 +257,9 @@
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginEnd="@dimen/_10sdp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
+                android:fontFamily="@font/poppins_medium"
                 android:paddingStart="@dimen/_10sdp"
                 android:text="State"
-                android:fontFamily="@font/poppins_medium"
                 android:textColorHint="@color/Darkblue" />
         </LinearLayout>
 
@@ -287,9 +315,9 @@
                     android:layout_marginEnd="@dimen/_10sdp"
                     android:layout_weight="@integer/material_motion_duration_long_1"
                     android:background="@drawable/edittext"
+                    android:fontFamily="@font/poppins_medium"
                     android:paddingStart="@dimen/_10sdp"
                     android:singleLine="true"
-                    android:fontFamily="@font/poppins_medium"
                     android:text="City"
                     android:textColorHint="@color/Darkblue" />
 
@@ -357,8 +385,8 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginEnd="15dp"
                 android:layout_weight="@integer/material_motion_duration_long_1"
-                android:textAlignment="center"
                 android:text="North"
+                android:textAlignment="center"
                 android:textSize="20dp" />
 
             <androidx.cardview.widget.CardView
@@ -380,18 +408,11 @@
         </LinearLayout>
 
 
-
-
-
-
-
-
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_30sdp"
             android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_30sdp"
             android:orientation="horizontal">
 
             <TextView
@@ -421,9 +442,9 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
             android:layout_marginTop="@dimen/_5sdp"
             android:text="listing"
-            android:layout_marginStart="@dimen/_10sdp"
             android:textColor="#252B5C"
             android:textSize="@dimen/_20sdp" />
 
@@ -484,25 +505,14 @@
                 android:layout_gravity="center"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:background="@null"
+                android:hint="Rent Price"
                 android:inputType="number"
                 android:padding="10dp"
-                android:hint="Rent Price"
                 android:textSize="@dimen/_15sdp" />
 
-            />
+
         </LinearLayout>
-        <TextView
-            android:id="@+id/tv_available_from"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#252B5C"
-            android:fontFamily="@font/poppins_medium"
-            android:textSize="@dimen/_15sdp"
-            android:layout_marginLeft="@dimen/_15sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginRight="@dimen/_15sdp"
-            android:text="Available From"
-            />
+
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -549,22 +559,22 @@
             android:textSize="@dimen/_15sdp" />
 
         <LinearLayout
-            android:layout_marginVertical="@dimen/_10sdp"
             android:layout_width="match_parent"
-            android:gravity="center"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/_10sdp"
+            android:gravity="center">
 
             <TextView
                 android:id="@+id/tv_15_days"
                 android:layout_width="120.8dp"
                 android:layout_height="67dp"
                 android:layout_marginStart="10dp"
+                android:layout_marginEnd="@dimen/_20sdp"
                 android:background="@drawable/yearlybuttoncolor"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:padding="@dimen/_10sdp"
                 android:text="15 Days"
-                android:layout_marginEnd="@dimen/_20sdp"
                 android:textColor="#252B5C" />
 
             <TextView
@@ -580,21 +590,22 @@
                 android:textColor="#252B5C" />
 
         </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:gravity="center"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:gravity="center">
 
             <TextView
                 android:id="@+id/tv_2_month"
                 android:layout_width="120.8dp"
                 android:layout_height="67dp"
                 android:layout_marginStart="10dp"
+                android:layout_marginEnd="@dimen/_20sdp"
                 android:background="@drawable/yearlybuttoncolor"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:padding="@dimen/_10sdp"
-                android:layout_marginEnd="@dimen/_20sdp"
                 android:text="2 Month"
                 android:textColor="#252B5C" />
 
@@ -620,9 +631,9 @@
             android:layout_marginRight="@dimen/_15sdp"
             android:background="@drawable/edittext"
             android:drawablePadding="@dimen/_10sdp"
-            android:visibility="visible"
             android:gravity="center"
-            android:padding="@dimen/_8sdp">
+            android:padding="@dimen/_8sdp"
+            android:visibility="visible">
 
             <EditText
                 android:id="@+id/et_security_deposit"
@@ -631,9 +642,9 @@
                 android:layout_gravity="center"
                 android:layout_weight="@integer/material_motion_duration_long_1"
                 android:background="@null"
-                android:maxLength="13"
                 android:hint="4 Month"
                 android:inputType="number"
+                android:maxLength="13"
                 android:padding="10dp"
 
                 android:textSize="@dimen/_15sdp" />
@@ -837,6 +848,7 @@
                 android:layout_gravity="center"
                 android:src="@drawable/add___transparent" />
         </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
@@ -933,9 +945,8 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginEnd="@dimen/_10sdp"
-                >
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvGarden"
@@ -993,23 +1004,13 @@
             android:textColor="#252B5C" />
 
         <TextView
-            android:id="@+id/tvLetSubmit"
-            android:layout_gravity="center"
+            android:layout_margin="@dimen/_10sdp"
+            android:id="@+id/tv_submit"
+            style="@style/greenButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:paddingVertical="@dimen/_10sdp"
-            android:text="@string/submit"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginBottom="@dimen/_20sdp"
-            android:textSize="@dimen/_12sdp"
-            android:textAlignment="center"
-            android:background="@drawable/signupback"
-            android:layout_marginTop="@dimen/_30sdp"
-            />
+            android:text="@string/submit"/>
     </LinearLayout>
+
 
 
 </ScrollView>
