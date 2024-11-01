@@ -140,12 +140,28 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
     private fun updateUI(data: GetPropertyDetailResponse) {
         // Update property details
         binding.apply {
+
+
+            //Owner Details
+            Glide.with(requireContext()).load(data.user_details.profileimg).placeholder(R.drawable.profile_account).error(R.drawable.profile_account).into(binding.profileUserImage)
+            tvOwnerName.text = data.user_details.fullname
+            tvOwnerPhone.text = data.user_details.mobile
+
+            // property Address
+            tvAddress1.text = data.property_details.address
+            tvAddressLine2.text = data.property_details.address2
+
+            //approveOrDisapprove
+            tvApprove.visibility = if (data.property_details.status == "0") View.GONE else View.VISIBLE
+            tvDisapprove.visibility = if (data.property_details.status == "1") View.GONE else View.VISIBLE
+
+
+
             propertyCategory.text = data.property_details.category
             buildingName.text = data.property_details.pr_name
             propertyAddress.text = "${data.property_details.city_name}, ${data.property_details.state_name}"
             propertyPrice.text = "₹ ${data.property_details.price}"
             tvMonthOrYear.text = data.property_details.plan_type
-            tvAddress1.text = data.property_details.address
             tvAddressLine2.text = data.property_details.address2
             tvBedroom.text = "${data.property_details.bedroom} Bedroom"
             tvBathroom.text = "${data.property_details.bathroom} Bathroom"
@@ -239,6 +255,11 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         binding.smallImage1.setOnClickListener { swapImages(binding.bigImage, binding.smallImage1) }
         binding.smallImage2.setOnClickListener { swapImages(binding.bigImage, binding.smallImage2) }
         binding.moreImg.setOnClickListener { swapImages(binding.bigImage, binding.moreImg) }
+    }
+
+    private fun approveOrDisapprove( approveOrDisapproveRequest: String){
+
+
     }
 
 }
