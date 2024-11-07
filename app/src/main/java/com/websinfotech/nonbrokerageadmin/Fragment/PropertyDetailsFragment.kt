@@ -34,6 +34,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
     @Inject
     lateinit var viewModel: MainViewModel
 
+
+    private val envFacilityAdapter by lazy { EnvFacilityAdapter() }
+
     private var phone_number: String? = null
     private var featured: String? = "No"
     private val args: PropertyDetailsFragmentArgs by navArgs()
@@ -41,13 +44,13 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 
     private var flagStatus = "0"
 
-    private val envFacilityAdapter by lazy { EnvFacilityAdapter() }
     private val imageMap = mutableMapOf<ImageView, String>()
 
     override fun getFragmentBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
-    ): FragmentPropertyDetailsBinding = FragmentPropertyDetailsBinding.inflate(inflater, container, false)
+    ): FragmentPropertyDetailsBinding =
+        FragmentPropertyDetailsBinding.inflate(inflater, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -56,6 +59,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         setupAdapters()
         fetchData()
         observeLiveData()
+        setupImageClickListeners()
+        approveOrDisapproveClickListeners()
+        setFacilityAdapter()
     }
 
     private fun setListeners() {
@@ -64,43 +70,44 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         }
 
         binding.cvEditProperty.setOnClickListener {
-            val action = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToEditPropertyFragment(
-                args.uid, args.propertyId
-            )
+            val action =
+                PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToEditPropertyFragment(
+                    args.uid, args.propertyId
+                )
             findNavController().navigate(action)
         }
 
-//        binding.tvMarkFeature.setOnClickListener {
-//            toggleFeatured()
-//        }
 
-        binding.tvApprove.setOnClickListener {
-            changePropertyStatus("1")
-        }
 
-        binding.tvDisapprove.setOnClickListener {
-            changePropertyStatus("0")
-        }
+
         binding.tvCheckReviews.setOnClickListener {
-            val action = PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(args.propertyId,adminId)
+            val action =
+                PropertyDetailsFragmentDirections.actionPropertyDetailsFragmentToReviewFragment(
+                    args.propertyId,
+                    adminId
+                )
             findNavController().navigate(action)
         }
 
-//        binding.tvDeleteFeature.setOnClickListener {
-//            deleteProperty()
-//        }
 
-//        binding.openWhatsapp.setOnClickListener {
-//            openWhatsApp()
-//        }
 
-        setupImageClickListeners()
+        onClickListener()
+    }
+
+    private fun onClickListener() {
+        binding.openWhatsapp.setOnClickListener {
+            openWhatsApp()
+        }
+        binding.tvDeleteFeature.setOnClickListener {
+            deleteProperty()
+        }
     }
 
     private fun setupAdapters() {
         binding.rvEnvFacilities.apply {
             adapter = envFacilityAdapter
-            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            layoutManager =
+                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
 
     }
@@ -121,7 +128,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             it?.let {
                 if (it.status == "success") {
                     flagStatus = if (flagStatus == "1") "0" else "1"
-                    showButtons(flagStatus)
+
                     showErrorSnackBar("Status changed successfully", false)
                 } else {
                     showErrorSnackBar("Failed to change status", true)
@@ -141,9 +148,10 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         // Update property details
         binding.apply {
 
-
             //Owner Details
-            Glide.with(requireContext()).load(data.user_details.profileimg).placeholder(R.drawable.profile_account).error(R.drawable.profile_account).into(binding.profileUserImage)
+            Glide.with(requireContext()).load(data.user_details.profileimg)
+                .placeholder(R.drawable.profile_account).error(R.drawable.profile_account)
+                .into(binding.profileUserImage)
             tvOwnerName.text = data.user_details.fullname
             tvOwnerPhone.text = data.user_details.mobile
 
@@ -151,15 +159,30 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             tvAddress1.text = data.property_details.address
             tvAddressLine2.text = data.property_details.address2
 
-            //approveOrDisapprove
-            tvApprove.visibility = if (data.property_details.status == "0") View.GONE else View.VISIBLE
-            tvDisapprove.visibility = if (data.property_details.status == "1") View.GONE else View.VISIBLE
+            //Availability
+            propertyAvailability.text = data.property_details.avail_from
 
+            //approveOrDisapprove
+            if (data.status == "1") {
+                tvApprove.visibility = View.GONE
+                tvDisapprove.visibility = View.VISIBLE
+            } else {
+                tvApprove.visibility = View.VISIBLE
+                tvDisapprove.visibility = View.GONE
+            }
+
+            //  Property Description
+            binding.tvPropertyDescription.text = data.property_details.prop_desc
+
+            // Public Facilities
+            envFacilityAdapter.submitList(data.env_facilities ?: emptyList())
+            // Property Details
 
 
             propertyCategory.text = data.property_details.category
             buildingName.text = data.property_details.pr_name
-            propertyAddress.text = "${data.property_details.city_name}, ${data.property_details.state_name}"
+            propertyAddress.text =
+                "${data.property_details.city_name}, ${data.property_details.state_name}"
             propertyPrice.text = "₹ ${data.property_details.price}"
             tvMonthOrYear.text = data.property_details.plan_type
             tvAddressLine2.text = data.property_details.address2
@@ -171,12 +194,8 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 //            pricePermonth.text = "₹ ${data.property_details.price}"
 //            locationTv.text = "${data.property_details.city_name}, ${data.property_details.state_name}, ${data.property_details.pincode}"
 
-//             Load user profile image
-            Glide.with(requireContext()).load(data.user_details.profileimg)
-                .placeholder(R.drawable.profile_account).into(profileUserImage)
+//
 
-            // Set property approval/disapproval status
-            showButtons(data.property_details.status)
         }
 
         phone_number = data.property_details.phone_number
@@ -205,16 +224,21 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
     }
 
 
-
     private fun toggleFeatured() {
         val newFeatureStatus = if (featured == "Yes") "No" else "Yes"
         viewModel.adminAddFeature(AddFeatureRename(newFeatureStatus, args.propertyId))
         featured = newFeatureStatus
-       // binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeatured" else "Mark Featured"
+        // binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeatured" else "Mark Featured"
     }
 
     private fun changePropertyStatus(newStatus: String) {
-        viewModel.approveAndDisapproveLiveData(ApproveOrDisapproveRequest(newStatus, args.propertyId,args.uid))
+        viewModel.approveAndDisapproveLiveData(
+            ApproveOrDisapproveRequest(
+                newStatus,
+                args.propertyId,
+                args.uid
+            )
+        )
         flagStatus = newStatus
     }
 
@@ -227,12 +251,6 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
 
-
-
-    private fun showButtons(status: String) {
-//        binding.tvDisapprove.visibility = if (status == "1") View.GONE else View.VISIBLE
-//        binding.tvApprove.visibility = if (status == "0") View.GONE else View.VISIBLE
-    }
 
     private fun swapImages(imageView1: ImageView, imageView2: ImageView) {
         val image1Url = listImages[imageView1]
@@ -257,9 +275,28 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         binding.moreImg.setOnClickListener { swapImages(binding.bigImage, binding.moreImg) }
     }
 
-    private fun approveOrDisapprove( approveOrDisapproveRequest: String){
+    private fun approveOrDisapproveClickListeners() {
+        binding.tvApprove.setOnClickListener {
+            changePropertyStatus("1")
+            binding.tvDisapprove.visibility = View.VISIBLE
+            binding.tvApprove.visibility = View.GONE
+        }
+
+        binding.tvDisapprove.setOnClickListener {
+            changePropertyStatus("0")
+            binding.tvApprove.visibility = View.VISIBLE
+            binding.tvDisapprove.visibility = View.GONE
+        }
 
 
+    }
+
+    private fun setFacilityAdapter() {
+        binding.rvEnvFacilities.apply {
+            adapter = envFacilityAdapter
+            layoutManager =
+                LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        }
     }
 
 }
