@@ -2,8 +2,8 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/auth_nav_graph.xml"
-    app:startDestination="@id/allUserChatListFragment">
+    android:id="@+id/auth_nav_graph"
+    app:startDestination="@id/customerManageFragment">
 
     <fragment
         android:id="@+id/homeFragment"
@@ -31,6 +31,11 @@
         <action
             android:id="@+id/action_userProfileFragment_to_propertyDetailsFragment"
             app:destination="@id/propertyDetailsFragment" />
+        <action
+            android:id="@+id/action_userProfileFragment_to_customerManageFragment"
+            app:destination="@id/customerManageFragment"
+            app:popUpTo="@id/userProfileFragment"
+            app:popUpToInclusive="true" />
     </fragment>
     <fragment
         android:id="@+id/splashFragment"
@@ -92,6 +97,9 @@
         <action
             android:id="@+id/action_searchFragment_to_propertyDetailsFragment"
             app:destination="@id/propertyDetailsFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_customerManageFragment"
+            app:destination="@id/customerManageFragment" />
     </fragment>
     <fragment
         android:id="@+id/featuredPropertiesFragment2"
@@ -126,7 +134,9 @@
         tools:layout="@layout/fragment_edit_property" >
         <action
             android:id="@+id/action_editPropertyFragment_to_propertyDetailsFragment"
-            app:destination="@id/propertyDetailsFragment" />
+            app:destination="@id/propertyDetailsFragment"
+            app:popUpTo="@id/propertyDetailsFragment"
+            app:popUpToInclusive="true" />
         <argument
             android:name="uid"
             app:argType="string" />
@@ -182,6 +192,9 @@
         <action
             android:id="@+id/action_searchUserFragment_to_userProfileFragment"
             app:destination="@id/userProfileFragment" />
+        <action
+            android:id="@+id/action_searchUserFragment_to_customerManageFragment"
+            app:destination="@id/customerManageFragment" />
     </fragment>
     <fragment
         android:id="@+id/allUserChatListFragment"
@@ -191,6 +204,9 @@
         <action
             android:id="@+id/action_allUserChatListFragment_to_chatFragment3"
             app:destination="@id/chatFragment3" />
+        <action
+            android:id="@+id/action_allUserChatListFragment_to_customerManageFragment"
+            app:destination="@id/customerManageFragment" />
     </fragment>
     <fragment
         android:id="@+id/chatFragment3"
@@ -210,4 +226,9 @@
             android:name="userPhoneNumber"
             app:argType="string" />
     </fragment>
+    <fragment
+        android:id="@+id/activeUserFragment"
+        android:name="com.websinfotech.nonbrokerageadmin.newfragment.ActiveUserFragment"
+        android:label="fragment_active_user"
+        tools:layout="@layout/fragment_active_user" />
 </navigation>

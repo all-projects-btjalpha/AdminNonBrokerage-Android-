@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.ActiveIAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.ApprovedPropertyAdapter
@@ -23,7 +24,9 @@ class ActiveUserFragment(val activeUserClick : (String) -> Unit ) : BaseFragment
     @Inject
     lateinit var viewModel: MainViewModel
     val adapter = ActiveIAdapter(onClick = {
-        activeUserClick(it)
+        val action =
+            CustomerManageFragmentDirections.actionCustomerManageFragmentToUserProfileFragment(it)
+        findNavController().navigate(action)
     })
 
     override fun getFragmentBinding(

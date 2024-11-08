@@ -148,6 +148,16 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         // Update property details
         binding.apply {
 
+            //approveOrDisapprove
+            if (data.property_details.status == "1") {
+                tvApprove.visibility = View.GONE
+                tvDisapprove.visibility = View.VISIBLE
+            } else {
+                tvApprove.visibility = View.VISIBLE
+                tvDisapprove.visibility = View.GONE
+            }
+
+
             //Owner Details
             Glide.with(requireContext()).load(data.user_details.profileimg)
                 .placeholder(R.drawable.profile_account).error(R.drawable.profile_account)
@@ -162,14 +172,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             //Availability
             propertyAvailability.text = data.property_details.avail_from
 
-            //approveOrDisapprove
-            if (data.status == "1") {
-                tvApprove.visibility = View.GONE
-                tvDisapprove.visibility = View.VISIBLE
-            } else {
-                tvApprove.visibility = View.VISIBLE
-                tvDisapprove.visibility = View.GONE
-            }
+
 
             //  Property Description
             binding.tvPropertyDescription.text = data.property_details.prop_desc
@@ -191,6 +194,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             tvTotalRoom.text = "${data.property_details.total_rooms} Rooms"
             tvBalcony.text = "${data.property_details.balcony} Balcony"
             nortSouth.text = data.property_details.facing
+            tvSecurityDeposit.text = data.property_details.secure_deposit
+            propertyAvailability.text = data.property_details.avail_from
+
 //            pricePermonth.text = "₹ ${data.property_details.price}"
 //            locationTv.text = "${data.property_details.city_name}, ${data.property_details.state_name}, ${data.property_details.pincode}"
 

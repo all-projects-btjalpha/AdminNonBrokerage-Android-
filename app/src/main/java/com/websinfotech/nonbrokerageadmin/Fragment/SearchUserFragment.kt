@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.Search.SearchUserAdapter
@@ -41,8 +42,17 @@ class SearchUserFragment : BaseFragment<FragmentSearchUserBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.toolbarBack.setOnClickListener {
+            findNavController().navigate(R.id.action_searchUserFragment_to_customerManageFragment)
+        }
 
 
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Custom back navigation - navigate to customerManageFragment
+                findNavController().navigate(R.id.action_searchUserFragment_to_customerManageFragment)
+            }
+        })
 
 
         binding.etSearchBar.addTextChangedListener(object : TextWatcher {
@@ -60,6 +70,7 @@ class SearchUserFragment : BaseFragment<FragmentSearchUserBinding>() {
         })
 
         searchUserAdapter()
+        searchUserApiCall("")
     }
 
 

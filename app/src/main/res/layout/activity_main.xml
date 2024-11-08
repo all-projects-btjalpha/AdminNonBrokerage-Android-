@@ -42,7 +42,7 @@
                 android:id="@+id/icc_home"
                 android:layout_width="@dimen/_25sdp"
                 android:layout_height="@dimen/_25sdp"
-                android:src="@drawable/home" />
+                android:src="@drawable/homebutton" />
 
             <TextView
                 android:id="@+id/home_icon_circle"
@@ -92,7 +92,7 @@
                 android:id="@+id/icc_account"
                 android:layout_width="@dimen/_25sdp"
                 android:layout_height="@dimen/_25sdp"
-                android:src="@drawable/icc_account" />
+                android:src="@drawable/ic_userss" />
 
 
             <TextView
@@ -116,7 +116,7 @@
                 android:id="@+id/chat_pay"
                 android:layout_width="@dimen/_25sdp"
                 android:layout_height="@dimen/_25sdp"
-                android:src="@drawable/chat" />
+                android:src="@drawable/chat_without_back" />
 
             <TextView
                 android:layout_width="wrap_content"

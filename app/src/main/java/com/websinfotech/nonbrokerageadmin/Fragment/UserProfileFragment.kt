@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
+import androidx.navigation.Navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
@@ -49,8 +51,17 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.toolbarUserProfile.toolbarBack.setOnClickListener {
-            findNavController().navigateUp()
+            findNavController().navigate(R.id.action_userProfileFragment_to_customerManageFragment)
         }
+
+
+
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Custom back navigation - navigate to customerManageFragment
+                findNavController().navigate(R.id.action_userProfileFragment_to_customerManageFragment)
+            }
+        })
 
         // Load user profile and properties
         loadUserProfile()
@@ -61,7 +72,13 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
 
         // Set up delete button listener
         setupDeleteButton()
+
+
+
     }
+
+
+
 
     private fun loadUserProfile() {
         mainViewModel.getUserProfile(DeleteUserRequest(args.uid))
@@ -126,3 +143,5 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
         }
     }
 }
+
+

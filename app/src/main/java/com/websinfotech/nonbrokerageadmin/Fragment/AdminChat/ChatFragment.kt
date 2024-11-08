@@ -1,10 +1,13 @@
 package com.websinfotech.nonbrokerageadmin.Fragment.AdminChat
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -44,6 +47,9 @@ class ChatFragment : BaseFragment<FragmentChat2Binding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.ivBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
 
         binding.sendMessageButton.setOnClickListener {
@@ -96,11 +102,18 @@ class ChatFragment : BaseFragment<FragmentChat2Binding>() {
             Glide.with(requireContext()).load(args.UserImage).placeholder(R.drawable.dealer_img).error(R.drawable.dealer_img) .into(binding.chatUserImage)
             binding.tvChatUserName.text = args.UserName
             binding.tvChatUserNo.text = "+91 "+args.userPhoneNumber
+            binding.ivCall.setOnClickListener {
+                val phoneNumber = "tel:${args.userPhoneNumber}"
+                val intent = Intent(Intent.ACTION_DIAL)
+                intent.data = Uri.parse(phoneNumber)
+                startActivity(intent)
+            }
         }catch (_ : Exception){
 
         }
 
     }
+
 
 
 }

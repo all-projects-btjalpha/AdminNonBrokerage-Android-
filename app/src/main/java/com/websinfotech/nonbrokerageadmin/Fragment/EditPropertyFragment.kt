@@ -5,22 +5,28 @@ import android.app.DatePickerDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import com.nonbrokerageadmin.MVVM.APIModel.Locations.State.StateList
 import com.websinfotech.nonbrokerageadmin.Adapter.EditPropertyImgAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
+import com.websinfotech.nonbrokerageadmin.Base.MySharedPreferences
 import com.websinfotech.nonbrokerageadmin.DialogBox.SelectCityDialogFragment
 import com.websinfotech.nonbrokerageadmin.DialogBox.StateSelectDialogFragment
+import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.editproperty.EditPropertyApiRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailRequest
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.propertydetail.GetPropertyDetailResponse.PropertyDetails
@@ -28,6 +34,8 @@ import com.websinfotech.nonbrokerageadmin.MVVM.ViewModel.MainViewModel
 import com.websinfotech.nonbrokerageadmin.R
 import com.websinfotech.nonbrokerageadmin.databinding.FragmentEditPropertyBinding
 import dagger.hilt.android.AndroidEntryPoint
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -87,7 +95,12 @@ class EditPropertyFragment : BaseFragment<FragmentEditPropertyBinding>() {
         setAllAdapter()
         securityClickListenerButton()
 
-
+        binding.tvSubmit.setOnClickListener {
+            checkApiValidations()
+        }
+        binding.toolbarBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         // Fetch property details based on the passed arguments
         viewModel.adminGetPropertyDetail(GetPropertyDetailRequest(args.propertyId, args.uid))
@@ -183,8 +196,8 @@ class EditPropertyFragment : BaseFragment<FragmentEditPropertyBinding>() {
 
             // Handle environmental facilities
             handleFacilities(data.env_facilities)
-
             // Set property details to fields
+            binding.tvAvailableFromDate.text = data.property_details.avail_from
             propertyId = data.property_details.property_id
             binding.etHouseName.setText(data.property_details.pr_name)
             binding.etPhone.setText(data.property_details.phone_number)
@@ -194,12 +207,92 @@ class EditPropertyFragment : BaseFragment<FragmentEditPropertyBinding>() {
             binding.tvState.text = data.property_details.state_name
             binding.tvCity.text = data.property_details.city_name
             binding.etPincode.setText(data.property_details.pincode)
+            //end changing quantities
+            when (data.property_details.plan_type) {
+                "monthly" -> {
+                    // Set 'monthly' as selected
+                    binding.tvMonth.setBackgroundResource(R.drawable.monthlybuttoncolor)
+                    binding.tvMonth.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.white
+                        )
+                    )
+
+                    // Set 'yearly' as unselected
+                    binding.tvYear.setBackgroundResource(R.drawable.yearlybuttoncolor)
+                    binding.tvYear.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.black
+                        )
+                    )
+
+                    planType = "monthly"
+                }
+
+                "yearly" -> {
+                    // Set 'yearly' as selected
+                    binding.tvYear.setBackgroundResource(R.drawable.monthlybuttoncolor)
+                    binding.tvYear.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.white
+                        )
+                    )
+
+                    // Set 'monthly' as unselected
+                    binding.tvMonth.setBackgroundResource(R.drawable.yearlybuttoncolor)
+                    binding.tvMonth.setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.black
+                        )
+                    )
+
+                    planType = "yearly"
+                }
+            }//gurjeet//
+            binding.tvMonth.setOnClickListener {
+                // Set 'monthly' as selected
+                binding.tvMonth.setBackgroundResource(R.drawable.monthlybuttoncolor)
+                binding.tvMonth.setTextColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.white
+                    )
+                )
+
+                // Set 'yearly' as unselected
+                binding.tvYear.setBackgroundResource(R.drawable.yearlybuttoncolor)
+                binding.tvYear.setTextColor(ContextCompat.getColor(requireContext(), R.color.black))
+
+                planType = "monthly"
+            }//gurjeet//
+            binding.tvYear.setOnClickListener {
+                // Set 'yearly' as selected
+                binding.tvYear.setBackgroundResource(R.drawable.monthlybuttoncolor)
+                binding.tvYear.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
+
+                // Set 'monthly' as unselected
+                binding.tvMonth.setBackgroundResource(R.drawable.yearlybuttoncolor)
+                binding.tvMonth.setTextColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        R.color.black
+                    )
+                )
+
+                planType = "yearly"
+            }
 
             // Set rooms and facilities details
             setRoomsAndFacilities(data.property_details)
 
             // Set category and price
             handleCategorySelection(data.property_details.category)
+            // logic to show rupee sign before rent price
+            binding.etRentPrice.addTextChangedListener(CurrencyTextWatcher(binding.etRentPrice))
             binding.etRentPrice.setText(data.property_details.price)
             binding.tvFacing.setText(data.property_details.facing)
             binding.etPropertyDescription.setText(data.property_details.prop_desc)
@@ -486,5 +579,128 @@ class EditPropertyFragment : BaseFragment<FragmentEditPropertyBinding>() {
         binding.llSecurityDeposit.visibility = if (showCustom) View.VISIBLE else View.GONE
         securityCustom = showCustom
     }
+    private fun checkApiValidations() {
 
+        //Environment facility
+        val envVariables: MutableList<String> = ArrayList()
+        if (parkingLot) {
+            envVariables.add("Parking Lot")
+        }
+        if (petAllowed) {
+            envVariables.add("Pet Allowed")
+        }
+        if (garden) {
+            envVariables.add("Garden")
+        }
+        if (gym) {
+            envVariables.add("Gym")
+        }
+        if (park) {
+            envVariables.add("Park")
+        }
+        if (family) {
+            envVariables.add("Family Room")
+        }
+        //images
+        val updatedPropertyImages: MutableList<String> = mutableListOf()
+        for (i in editPropertyImgAdapter.currentList) {
+            if (!i.contains(propertyId)) {
+                updatedPropertyImages.add(getStringImage(getCapturedImage(Uri.parse(i))))
+            } else {
+                updatedPropertyImages.add(i)
+            }
+        }
+
+        if (editPropertyImgAdapter.currentList.size < 4) {
+            showErrorSnackBar("Add at-least 4 images", true)
+
+        } else if (binding.tvNoBedroom.text.toString() == "0" || binding.tvNoBathroom.text.toString() == "0"
+            || binding.tvNoBalcony.text.toString() == "0" || binding.tvNoKitchen.text.toString() == "0"
+            || binding.tvNoHall.text.toString() == "0") {
+            showErrorSnackBar("Set Quantity at least 1", true)
+        } else {
+            editPropertyCall(envVariables, updatedPropertyImages)
+        }
+
+    }
+
+    private fun editPropertyCall(
+        envVariables: MutableList<String>,
+        updatedPropertyImages: MutableList<String>)
+    {
+
+        val editPropertyRequest = EditPropertyApiRequest(
+            uid = args.uid.toString(),
+            city = city!!,
+            pincode = binding.etPincode.text.toString(),
+            state = state!!,
+            phone_number = binding.etPhone.text.toString(),
+            pr_name = binding.etHouseName.text.toString(),
+            price = getRawNumberFromEditText(binding.etRentPrice).toString(),
+            bedroom = binding.tvNoBedroom.text.toString(),
+            bathroom = binding.tvNoBathroom.text.toString(),
+            balcony = binding.tvNoBalcony.text.toString(),
+            hall = binding.tvNoHall.text.toString(),
+            kitchen = binding.tvNoKitchen.text.toString(),
+            address = binding.etAddress.text.toString(),
+            address2 = binding.etAddress2.text.toString(),
+            property_id = args.propertyId,
+            category = selectedCategory,
+            env_facility = envVariables,
+            facing = binding.tvFacing.text.toString(),
+            total_room = totalRoom,
+            list_type = "rent",
+            phone_code = binding.tvCountryCode.text.toString(),
+            plan_type = planType,
+            prop_desc = binding.etPropertyDescription.text.toString(),
+            pr_img = updatedPropertyImages,
+            secure_deposit = secureDeposit,
+            available_from = binding.tvAvailableFromDate.text.toString(),
+            furnished = "furnished"
+        )
+
+        viewModel.editPropertyApi(editPropertyRequest)
+        viewModel.editPropertyApiLiveData.observe(viewLifecycleOwner){
+            if (it.status == "success"){
+                try {
+                    showErrorSnackBar(it.msg,true)
+                    findNavController().navigate(EditPropertyFragmentDirections.actionEditPropertyFragmentToPropertyDetailsFragment(args.propertyId,args.uid))
+                }catch (e:Exception){
+
+                }
+
+            }
+        }
+
+    }
+    private class CurrencyTextWatcher(private val editText: EditText) : TextWatcher {
+        private val decimalFormat: DecimalFormat =
+            DecimalFormat.getCurrencyInstance(Locale.getDefault()) as DecimalFormat
+
+        init {
+            val symbols: DecimalFormatSymbols = decimalFormat.decimalFormatSymbols
+            symbols.currencySymbol = " ₹ "  // Set currency symbol
+            decimalFormat.decimalFormatSymbols = symbols
+            decimalFormat.isGroupingUsed = true
+            decimalFormat.minimumFractionDigits = 0
+            decimalFormat.maximumFractionDigits = 0
+        }
+
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+        override fun afterTextChanged(s: Editable?) {
+            if (s.isNullOrEmpty()) return
+
+            val unformattedString = s.toString().replace(Regex("[^\\d]"), "")
+            val amount = unformattedString.toLongOrNull() ?: 0
+            val formattedString = decimalFormat.format(amount)
+
+            editText.removeTextChangedListener(this)
+            editText.setText(formattedString)
+            editText.setSelection(formattedString.length)
+            editText.addTextChangedListener(this)
+        }
+    }
 }

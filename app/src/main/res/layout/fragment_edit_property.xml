@@ -52,6 +52,7 @@
                 android:textSize="@dimen/_15sdp" />
 
             <androidx.cardview.widget.CardView
+                android:visibility="invisible"
                 android:id="@+id/cv_toolbar_delete"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
@@ -93,15 +94,13 @@
 
 
         <EditText
-            android:layout_marginEnd="@dimen/_10sdp"
             android:id="@+id/et_property_description"
             style="@style/addPropertyEditTextStyle"
+            android:layout_marginEnd="@dimen/_10sdp"
             android:drawableStart="@drawable/bx_home"
             android:hint="3 BHK in a posh colony"
             android:inputType="textCapSentences"
             android:textColorHint="#808080" />
-
-
 
         <TextView
             style="@style/addPropertyTextStyle"
@@ -610,6 +609,7 @@
                 android:textColor="#252B5C" />
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/tv_custom"
                 android:layout_width="168.5dp"
                 android:layout_height="70dp"
@@ -633,7 +633,7 @@
             android:drawablePadding="@dimen/_10sdp"
             android:gravity="center"
             android:padding="@dimen/_8sdp"
-            android:visibility="visible">
+            android:visibility="gone">
 
             <EditText
                 android:id="@+id/et_security_deposit"

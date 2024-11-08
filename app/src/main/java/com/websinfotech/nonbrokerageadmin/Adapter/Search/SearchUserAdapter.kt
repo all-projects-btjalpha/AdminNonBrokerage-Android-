@@ -17,6 +17,7 @@ class SearchUserAdapter(val onClick: (String) -> Unit) :
             Glide.with(binding.root).load(item.profileimg).placeholder(R.drawable.dealer_img)
                 .error(R.drawable.dealer_img).into(binding.circleImageView)
             binding.tvUserName.text = item.name
+
             itemView.setOnClickListener {
                 onClick(item.uid)
             }

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
@@ -47,7 +48,7 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
 
-        loadViewPagerAdapter()
+        loadTabLayoutWithFragments()
 
 
         viewModel.adminHomePage()
@@ -63,24 +64,18 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>() {
         }
     }
 
-    private fun loadViewPagerAdapter() {
+    private fun loadTabLayoutWithFragments() {
+        // Set the initial fragment
+        replaceFragment(ActiveUserFragment(activeUserClick = {}))
 
-        binding.viewPager.adapter = pagerAdapter
-
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            when (position) {
-                0 -> tab.text = "Active"
-                1 -> tab.text = "InActive"
-
-            }
-        }.attach()
-
-
-
-
+        // Set up TabLayout
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tab?.view?.setBackgroundResource(R.drawable.selected_toggle_option)
+                when (tab?.position) {
+                    0 -> replaceFragment(ActiveUserFragment(activeUserClick = {}))
+                    1 -> replaceFragment(InActiveUserFragment(inActiveUser = {}))
+                }
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {
@@ -88,10 +83,19 @@ class CustomerManageFragment : BaseFragment<FragmentCustomerManageBinding>() {
             }
 
             override fun onTabReselected(tab: TabLayout.Tab?) {
+                // Optional: Handle reselection if needed
             }
         })
-
     }
+
+    // Function to replace fragments
+    private fun replaceFragment(fragment: Fragment) {
+        childFragmentManager.beginTransaction()
+            .replace(R.id.view_pager, fragment)
+            .commit()
+    }
+
+
 
 
 //    private fun piechartCode(homePageAdminResponse: HomePageAdminResponse) {

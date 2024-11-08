@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.ActiveIAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.InActiveUserAdapter
@@ -25,7 +26,9 @@ class InActiveUserFragment(val inActiveUser : (String) -> Unit) : BaseFragment<F
 
     private val inActiveUserAdapter by lazy {
         InActiveUserAdapter(onClick = {
-            inActiveUser(it)
+            val action =
+                CustomerManageFragmentDirections.actionCustomerManageFragmentToUserProfileFragment(it)
+            findNavController().navigate(action)
         })
     }
 

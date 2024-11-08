@@ -23,6 +23,25 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/toolbar_back"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                app:cardCornerRadius="@dimen/_100sdp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/grayRealEstate"
+                >
+
+                <ImageView
+
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_back"
+                    android:layout_gravity="center"
+                    />
+
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -36,6 +55,7 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
+                android:visibility="invisible"
                 android:id="@+id/cv_search_filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

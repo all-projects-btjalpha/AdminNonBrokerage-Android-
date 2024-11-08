@@ -74,6 +74,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_27sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
                         android:fontFamily="@font/poppins_bold"
                         android:text="500"
                         android:textColor="@color/Darkgray1"
@@ -108,10 +109,12 @@
                     android:text="Total User"
                     android:textColor="@color/Darkgray1"
                     android:textSize="@dimen/_12sdp" />
+
                 <TextView
                     android:id="@+id/total_user_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:fontFamily="@font/poppins_bold"
                     android:text="500"
@@ -119,7 +122,7 @@
                     android:textSize="@dimen/_20sdp" />
 
 
-</LinearLayout>
+            </LinearLayout>
             </LinearLayout>
 
 
@@ -162,10 +165,10 @@
         </androidx.cardview.widget.CardView>
 
 
-        <androidx.viewpager2.widget.ViewPager2
+        <FrameLayout
             android:id="@+id/view_pager"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"/>
 
 

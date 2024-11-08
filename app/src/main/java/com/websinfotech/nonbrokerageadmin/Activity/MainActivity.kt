@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -26,6 +27,9 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    lateinit var icons: List<Int>
+
+    lateinit var imageViews: List<ImageView>
 
     @Inject
     lateinit var viewModel: MainViewModel
@@ -39,6 +43,19 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         AndroidBug5497Workaround(this).addListener()
+        icons = listOf(
+            R.drawable.homebutton2,
+            R.drawable.ic_search,
+            R.drawable.ic_userss,
+            R.drawable.chat_without_back
+        )
+
+
+        imageViews = listOf(
+            binding.iccHome,
+            binding.iccSearch,
+            binding.iccAccount,
+            binding.chatPay)
 
 
         val navHost =
@@ -47,18 +64,27 @@ class MainActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.homeFragment -> {
+                R.id.customerManageFragment -> {
                     binding.llbottomnav.visibility = View.VISIBLE
+                    binding.iccHome.setImageResource(R.drawable.homebutton)
+                    outlineOthers(R.drawable.homebutton2)
+
                 }
                 R.id.searchFragment -> {
-                    binding.llbottomnav.visibility = View.VISIBLE
+                    outlineOthers(R.drawable.ic_search)
+                    binding.iccSearch.setImageResource(R.drawable.icc_search_filled)
+                    binding.llbottomnav.visibility = View.GONE
                 }
 
                 R.id.searchUserFragment -> {
-                    binding.llbottomnav.visibility = View.VISIBLE
+                    binding.llbottomnav.visibility = View.GONE
+                    binding.iccAccount.setImageResource(R.drawable.ic_user)
+                    outlineOthers(R.drawable.ic_userss)
                 }
                 R.id.allUserChatListFragment ->{
                     binding.llbottomnav.visibility = View.VISIBLE
+                    binding.chatPay.setImageResource(R.drawable.chat_color)
+                    outlineOthers(R.drawable.chat_without_back)
                 }
                 else -> {
                     binding.llbottomnav.visibility = View.GONE
@@ -110,6 +136,16 @@ class MainActivity : AppCompatActivity() {
         window.decorView.setOnApplyWindowInsetsListener { view, windowInsets ->
             windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
             view.onApplyWindowInsets(windowInsets)
+        }
+    }
+    private fun outlineOthers(safeIcon: Int) {
+        for (i in 0..3) {
+            if (icons[i] != safeIcon) {
+                imageViews[i].setImageResource(icons[i])
+
+            }else {
+
+            }
         }
     }
 }

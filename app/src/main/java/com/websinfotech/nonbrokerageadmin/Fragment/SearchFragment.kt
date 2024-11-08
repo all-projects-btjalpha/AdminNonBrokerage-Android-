@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.SearchItemAdapter
@@ -42,6 +43,15 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.toolbarBack.setOnClickListener {
+            findNavController().navigate(R.id.action_searchFragment_to_customerManageFragment)
+        }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Custom back navigation - navigate to customerManageFragment
+                findNavController().navigate(R.id.action_searchFragment_to_customerManageFragment)
+            }
+        })
 
         searchApiCall(searchKey)
         setAdapter()

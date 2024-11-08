@@ -8,8 +8,9 @@
     android:background="@color/white"
     tools:context=".Fragment.AdminChat.ChatFragment">
 
-
-
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
     <LinearLayout
         android:background="@color/green"
@@ -18,9 +19,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/baseline_arrow_back_24"/>
+
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/chatUserImage"
             app:civ_border_color="@color/white"
+            android:layout_marginStart="@dimen/_10sdp"
             app:civ_border_width="@dimen/_2sdp"
             android:src="@drawable/dealer_img"
             android:layout_width="@dimen/_50sdp"
@@ -36,12 +45,14 @@
             <TextView
                 android:id="@+id/tvChatUserName"
                 android:fontFamily="@font/poppins_bold"
+                android:textColor="@color/white"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Prince Pratap Singh"/>
 
             <TextView
                 android:id="@+id/tvChatUserNo"
+                android:textColor="@color/white"
                 android:fontFamily="@font/poppins_semibold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -50,11 +61,17 @@
         </LinearLayout>
 
 
-
-
-
-
     </LinearLayout>
+        <ImageView
+            android:id="@+id/ivCall"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="@dimen/_15sdp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/baseline_call_24"/>
+
+    </RelativeLayout>
 
     <!-- Chat messages list -->
     <androidx.recyclerview.widget.RecyclerView
