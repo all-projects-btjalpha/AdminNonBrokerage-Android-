@@ -16,6 +16,7 @@
         android:layout_weight="1"
         android:gravity="end"
         android:text="14:00"
+        android:visibility="invisible"
         android:textStyle="italic" />
 
 
