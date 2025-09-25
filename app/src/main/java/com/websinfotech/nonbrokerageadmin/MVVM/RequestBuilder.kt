@@ -68,7 +68,7 @@ object RequestBuilder {
         this.level = HttpLoggingInterceptor.Level.BODY
     }
     private val client = OkHttpClient.Builder().apply { this.addInterceptor(intercepter) }.build()
-    private const val BASE_URL = "https://nonbrokerage.in/api/"
+    private const val BASE_URL = "https://btjnonbrokerage.com/nonbro_api/"
 
     val retrofit: Retrofit =
         Retrofit.Builder().baseUrl(BASE_URL).client(client)

@@ -6,8 +6,7 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:background="@color/textAcc"
-    android:layout_marginTop="@dimen/_10sdp"
-    android:layout_marginBottom="@dimen/_10sdp">
+    android:layout_marginBottom="@dimen/_2sdp">
 
 
     <TextView

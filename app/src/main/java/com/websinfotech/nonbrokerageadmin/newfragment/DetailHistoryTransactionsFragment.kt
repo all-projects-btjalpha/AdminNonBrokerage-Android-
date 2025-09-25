@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.websinfotech.nonbrokerageadmin.Adapter.DetaiTransactionAdapter
 import com.websinfotech.nonbrokerageadmin.Adapter.PaymentAdapter
@@ -32,6 +33,9 @@ class DetailHistoryTransactionsFragment : BaseFragment<FragmentDetailHistoryTran
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.commonToolbar.toolbarBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
 
         //payment history api
@@ -39,6 +43,11 @@ class DetailHistoryTransactionsFragment : BaseFragment<FragmentDetailHistoryTran
         viewModel.paymentHistoryGetLiveData.observe(viewLifecycleOwner){
             if (it.status=="success"){
                 paymentAdapter.submitList(it.payment_history)
+            }
+            else{
+
+                binding.llNoPaymentHistory.visibility=View.VISIBLE
+                binding.recyclerDetailTransaction.visibility=View.GONE
             }
         }
 

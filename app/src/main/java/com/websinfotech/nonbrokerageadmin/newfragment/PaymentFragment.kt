@@ -3,11 +3,13 @@ package com.websinfotech.nonbrokerageadmin.newfragment
 import android.app.DatePickerDialog
 import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CalendarView
+import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.mikephil.charting.components.XAxis
@@ -16,6 +18,7 @@ import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.utils.ColorTemplate
 import com.websinfotech.nonbrokerageadmin.Adapter.PaymentAdapter
+import com.websinfotech.nonbrokerageadmin.Adapter.PaymentDateWiseAdapter
 import com.websinfotech.nonbrokerageadmin.Base.BaseFragment
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.Model
 import com.websinfotech.nonbrokerageadmin.MVVM.ApiModel.datewisepayment.DatewisePaymentRequest
@@ -29,6 +32,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
     private lateinit var paymentAdapter: PaymentAdapter
+    private lateinit var paymentDateWiseAdapter: PaymentDateWiseAdapter
     @Inject
     lateinit var viewModel : MainViewModel
 
@@ -41,7 +45,8 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
+        binding.rvpaymentrecyclerDateWise.visibility = View.GONE
+        binding.rvpaymentrecycler.visibility = View.VISIBLE
         viewModel.adminHomePage()
         viewModel.adminHomePageLiveData.observe(viewLifecycleOwner){
             if (it.status=="success"){
@@ -49,9 +54,12 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
                  binding.tvTotalFailedPayment.text = it.failed_payment_count.toString()
                  binding.tvToalSuccessPrice.text = it.total_success_price.toString()
                  binding.tvToatalSuccessPay.text = it.success_payment_count.toString()
-             }catch (e:Exception){}
-
+             }
+             catch (e:Exception){}
 //                barChart(it)
+            }
+            else{
+                Toast.makeText(requireContext(), "API Failed", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -65,6 +73,7 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
         viewModel.paymentHistoryGet()
         viewModel.paymentHistoryGetLiveData.observe(viewLifecycleOwner){
             if (it.status=="success"){
+                Log.d("PaymentHistory",it.payment_history.toString())
                 paymentAdapter.submitList(it.payment_history)
             }
         }
@@ -74,6 +83,11 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
         binding.rvpaymentrecycler.apply {
             layoutManager = LinearLayoutManager(requireContext()) // or GridLayoutManager, StaggeredGridLayoutManager as per your need
             adapter = paymentAdapter
+        }
+        paymentDateWiseAdapter = PaymentDateWiseAdapter()
+        binding.rvpaymentrecyclerDateWise.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = paymentDateWiseAdapter
         }
 
         binding.viewall.setOnClickListener {
@@ -109,13 +123,10 @@ class PaymentFragment : BaseFragment<FragmentPaymentBinding>() {
                 viewModel.dateWisePaymentApiLiveData.observe(viewLifecycleOwner){
                     if (it.status=="success"){
                         binding.rvpaymentrecyclerDateWise.visibility = View.VISIBLE
-
-//                        binding.rvpaymentrecyclerDateWise.apply {
-//                            layoutManager = LinearLayoutManager(requireContext()) // or GridLayoutManager, StaggeredGridLayoutManager as per your need
-//                            adapter = paymentAdapter
-//                        }
-
                         binding.rvpaymentrecycler.visibility = View.GONE
+
+                        showErrorSnackBar(it.msg,false)
+                        paymentDateWiseAdapter.submitList(it.payment_date_history)
                     }
                 }
 

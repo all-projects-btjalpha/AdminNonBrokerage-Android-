@@ -50,10 +50,7 @@ class ActiveUserFragment(val activeUserClick : (String) -> Unit ) : BaseFragment
                 adapter.submitList(it.active_users)
             }
         }
-
-
     }
-
     private fun setAdapter() {
         binding.recyclerActive.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerActive.adapter = adapter

@@ -47,7 +47,9 @@ class MainActivity : AppCompatActivity() {
             R.drawable.homebutton2,
             R.drawable.ic_search,
             R.drawable.ic_userss,
-            R.drawable.chat_without_back
+            R.drawable.chat_without_back,
+            R.drawable.ic_pay
+
         )
 
 
@@ -55,7 +57,8 @@ class MainActivity : AppCompatActivity() {
             binding.iccHome,
             binding.iccSearch,
             binding.iccAccount,
-            binding.chatPay)
+            binding.chatPay,
+            binding.icPayment)
 
 
         val navHost =
@@ -85,6 +88,11 @@ class MainActivity : AppCompatActivity() {
                     binding.llbottomnav.visibility = View.VISIBLE
                     binding.chatPay.setImageResource(R.drawable.chat_color)
                     outlineOthers(R.drawable.chat_without_back)
+                }
+                R.id.paymentFragment ->{
+                    binding.llbottomnav.visibility = View.VISIBLE
+                    binding.icPayment.setImageResource(R.drawable.ic_payment)
+                    outlineOthers(R.drawable.ic_pay)
                 }
                 else -> {
                     binding.llbottomnav.visibility = View.GONE
@@ -121,6 +129,9 @@ class MainActivity : AppCompatActivity() {
         binding.chatIcon.setOnClickListener {
             navigateToFragment(R.id.allUserChatListFragment)
         }
+        binding.llPayment.setOnClickListener{
+            navigateToFragment(R.id.paymentFragment)
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
@@ -139,7 +150,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun outlineOthers(safeIcon: Int) {
-        for (i in 0..3) {
+        for (i in 0..4) {
             if (icons[i] != safeIcon) {
                 imageViews[i].setImageResource(icons[i])
 

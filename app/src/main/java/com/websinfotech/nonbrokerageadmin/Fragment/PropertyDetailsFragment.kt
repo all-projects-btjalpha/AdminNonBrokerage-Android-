@@ -62,6 +62,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         setupImageClickListeners()
         approveOrDisapproveClickListeners()
         setFacilityAdapter()
+
     }
 
     private fun setListeners() {
@@ -101,6 +102,9 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         binding.tvDeleteFeature.setOnClickListener {
             deleteProperty()
         }
+        binding.tvMarkFeature.setOnClickListener {
+            toggleFeatured()
+        }
     }
 
     private fun setupAdapters() {
@@ -119,8 +123,13 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
     private fun observeLiveData() {
         viewModel.adminGetPropertyDetailLiveDate.observe(viewLifecycleOwner) { data ->
             data?.let {
-                updateUI(it)
-                loadImages(it.property_images, it.user_details.profileimg)
+                if(it.status == "success") {
+                    updateUI(it)
+                    loadImages(it.property_images, it.user_details.profileimg)
+                }
+                else{
+                    showErrorSnackBar("Api Failed,Data not found",false)
+                }
             }
         }
 
@@ -152,7 +161,8 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
             if (data.property_details.status == "1") {
                 tvApprove.visibility = View.GONE
                 tvDisapprove.visibility = View.VISIBLE
-            } else {
+            }
+            else {
                 tvApprove.visibility = View.VISIBLE
                 tvDisapprove.visibility = View.GONE
             }
@@ -201,6 +211,8 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
 //            locationTv.text = "${data.property_details.city_name}, ${data.property_details.state_name}, ${data.property_details.pincode}"
 
 //
+            tvPropertyType.text = data.property_details.furnished
+
 
         }
 
@@ -234,7 +246,7 @@ class PropertyDetailsFragment : BaseFragment<FragmentPropertyDetailsBinding>() {
         val newFeatureStatus = if (featured == "Yes") "No" else "Yes"
         viewModel.adminAddFeature(AddFeatureRename(newFeatureStatus, args.propertyId))
         featured = newFeatureStatus
-        // binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeatured" else "Mark Featured"
+        binding.tvMarkFeature.text = if (newFeatureStatus == "Yes") "Unfeatured" else "Mark Featured"
     }
 
     private fun changePropertyStatus(newStatus: String) {

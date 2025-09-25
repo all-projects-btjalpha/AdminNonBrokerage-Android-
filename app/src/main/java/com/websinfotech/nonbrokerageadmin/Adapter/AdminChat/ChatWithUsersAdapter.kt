@@ -19,12 +19,12 @@ class ChatWithUsersAdapter : ListAdapter<Message,ChatWithUsersAdapter.MyViewHold
     // ViewHolder for holding message views
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val messageText: TextView = itemView.findViewById(R.id.show_message)
-//        val timeOfSent: TextView = itemView.findViewById(R.id.timeView)
+       val timeOfSent: TextView = itemView.findViewById(R.id.timeView)
 
         // Method to bind the message data
         fun bind(message: Message) {
             messageText.text = message.message
-//            timeOfSent.text = message.time
+           timeOfSent.text = message.time
         }
     }
 

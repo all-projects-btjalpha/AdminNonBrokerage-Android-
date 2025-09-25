@@ -136,6 +136,7 @@ class UserProfileFragment : BaseFragment<FragmentUserProfileBinding>() {
                 ProfileDeleteBottomFragment(onFinishClick = {
                     // Uncomment this if you want to navigate back to the home fragment
                     // findNavController().navigate(R.id.action_userProfileFragment_to_homeFragment)
+                    findNavController().navigate(R.id.searchUserFragment)
                 }).show(childFragmentManager, "ProfileDeleteBottomFragment")
             } else {
                 showErrorSnackBar("Failed to delete profile", true)
